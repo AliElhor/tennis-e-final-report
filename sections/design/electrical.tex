@@ -1,0 +1,93 @@
+\subsection{Electrical architecture and hardware interfaces}
+
+\owner{Jarryd; coordinate implementation details with Ali}
+
+\prompt{%
+  \begin{itemize}
+    \item Electrical architecture and subsystem requirements.
+    \item Component arrangement and hardware interfaces.
+    \item Schematics and selected component references.
+  \end{itemize}
+}
+
+{
+  \small
+  \begin{table}[htbp]
+    \centering
+    \caption{Proposed actuator and interface configuration per launcher.}
+    \label{tab:actuators}
+    \begin{tabularx}{\linewidth}{@{}p{.15\linewidth}Y Y@{}}
+      \toprule
+      Function & Motor / actuator & Driver and feedback \\
+      \midrule
+      Flywheels (2) & AndyMark 775 RedLine with encoder kits & One RoboClaw 2$\times$30 A; both encoder pairs terminate at the driver. \\
+      Pitch (1) & 5840-family 12 V worm motor; exact SKU unresolved & RoboClaw 2$\times$7 A, one channel used; proposed absolute angle sensor to ESP32. \\
+      Yaw (1) & SY42STH47-1684A NEMA 17 & DRV8825 STEP/DIR; proposed home/limit inputs. \\
+      Carousel (1) & SY42STH47-1684A NEMA 17 & Separate DRV8825 STEP/DIR; proposed index feedback. \\
+      Gates (2) & FEETECH FT5320M positional servos & Separate PWM signals; regulated 6 V servo rail. \\
+      \bottomrule
+    \end{tabularx}
+  \end{table}
+}
+
+
+\subsubsection{Battery and power distribution}
+
+\prompt{%
+  \begin{itemize}
+    \item Power source and distribution arrangement.
+    \item Voltage rails, loads, wiring, and protection.
+    \item Power schematic and design rationale.
+  \end{itemize}
+}
+
+
+\subsubsection{Emergency stop, braking and restart}
+
+\prompt{%
+  \begin{itemize}
+    \item Stopping and restart behavior.
+    \item Hardware and software responsibilities.
+    \item Relevant fault conditions and verification.
+  \end{itemize}
+}
+
+
+\subsubsection{Communication protocols and signal interfaces}
+
+\prompt{%
+  \begin{itemize}
+    \item Communication links and protocols.
+    \item Signal levels, addressing, and interface definitions.
+    \item Connection diagrams and configuration.
+  \end{itemize}
+}
+
+{
+  \small
+  \begin{tabularx}{\linewidth}{@{}Y Y Y@{}}
+    \toprule
+    Connection & Protocol / signal & Purpose \\
+    \midrule
+    Pi to centre ESP32-S3 & USB serial & Shot commands and status. \\
+    Centre to left/right ESP32-S3 & ESP-NOW proposed primary; Pi Wi-Fi hotspot alternative & Coordinate remote launchers without an external router. \\
+    ESP32 to flywheel RoboClaw & Dedicated UART packet serial & Targets, telemetry, faults and readiness. \\
+    ESP32 to pitch RoboClaw & Separate UART packet serial & Pitch motor effort and status. \\
+    ESP32 to DRV8825 drivers & STEP / DIR / active-low enable & Yaw and carousel motion. \\
+    ESP32 to gate servos & PWM & Gate positioning. \\
+    ESP32 to MCP23017 & 3.3 V I$^2$C; proposed address 0x20 & Additional home, limit and optional feedback inputs. \\
+    Pitch sensor / staging sensor & ADC / conditioned digital input & Measured angle and ball presence. \\
+    \bottomrule
+  \end{tabularx}
+}
+
+
+\subsubsection{Sensor interfaces and integration provisions}
+
+\prompt{%
+  \begin{itemize}
+    \item Sensors, signal conditioning, and calibration.
+    \item Board connections and electrical compatibility.
+    \item Integration requirements and fault detection.
+  \end{itemize}
+}

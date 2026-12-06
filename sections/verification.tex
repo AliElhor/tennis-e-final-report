@@ -1,0 +1,92 @@
+\subsection{Design verification and proof of concept}
+\label{sec:verification}
+
+\owner{Ali}
+
+\prompt{%
+  \begin{itemize}
+    \item Requirement-to-evidence mapping.
+    \item Verification methods and acceptance rules.
+    \item Results and remaining verification work.
+  \end{itemize}
+}
+
+{
+  \small
+  \begin{longtable}{@{}p{.09\linewidth}p{.40\linewidth}p{.42\linewidth}@{}}
+    \caption{Requirement verification and remaining evidence.}
+    \label{tab:verification}\\
+    \toprule
+    ID & Test / evidence required & Current report status and action \\
+    \midrule
+    \endfirsthead
+    \toprule
+    ID & Test / evidence required & Current report status and action \\
+    \midrule
+    \endhead
+    R1 & Mixed three-launcher sequence with selected-origin logs & Planned; provide launch records and command matching. \\
+    R2 & Exit speed versus commanded wheel RPM & Original template simulation values need provenance; measure speed with calibrated equipment. \\
+    R3 & First-bounce error across target/speed/origin configurations & Not established by ball-exit simulation; collect court landing data. \\
+    R4/R5 & Independently labelled return/player region test set & Camera observations support hardware choice; provide classification results separately. \\
+    R6/R7 & Synchronized observation, command, READY, FIRE and exit timestamps & Full pipeline unverified; define events and quantify stage delays. \\
+    R8 & Loaded angular travel and repeated aiming error & Provide sensor calibration, homing repeatability and pitch/yaw measurements. \\
+    R9/R10 & Full 20-ball reservoir trials on all units & Log feeds, doubles, jams and interventions; verify total usable capacity. \\
+    R11 & One-person timed deployment and calibration & Define start/end state and record repeated setup trials. \\
+    R12 & Mode scenarios and logs checked against manual scoring & Demonstrate implemented features and identify deferred ones. \\
+    C1/C2 & Deployment envelope; stop and restart fault tests & Verify guards, clearances, actuator removal, coast-down and gate retention. \\
+    D1 & Pack energy and runtime at representative repeated-shot duty & 32--40 min is calculated at 250--200 W, not measured runtime. \\
+    \bottomrule
+  \end{longtable}
+}
+
+
+\subsubsection{Available simulations and prototype evidence}
+
+\prompt{%
+  \begin{itemize}
+    \item Relevant models, prototypes, and test setups.
+    \item Results and evidence references.
+    \item Scope and limitations of each result.
+  \end{itemize}
+}
+
+
+\subsubsection{Fault testing and limitations}
+
+\prompt{%
+  \begin{itemize}
+    \item Fault cases and expected responses.
+    \item Test procedures and results.
+    \item Limitations and unresolved issues.
+  \end{itemize}
+}
+
+
+\subsection{Final design summary and expected performance}
+
+\owner{Unassigned in the supplied allocation; agree a lead and obtain subsystem sign-off}
+
+\prompt{%
+  \begin{itemize}
+    \item Final configuration and design revision.
+    \item Expected and demonstrated performance.
+    \item Remaining limitations and dependencies.
+  \end{itemize}
+}
+
+{
+  \small
+  \begin{tabularx}{\linewidth}{@{}Y Y Y@{}}
+    \toprule
+    Quantity & Design baseline & Supported result / limitation \\
+    \midrule
+    Shot speed & 40--80 km/h target & \field{verified result and evidence} \\
+    Placement & 95\% within 0.5 m target & \field{bounce trials and uncertainty} \\
+    Aiming envelope & $\pm30^\circ$ yaw; $15$--$60^\circ$ pitch & \field{measured range and repeatability} \\
+    Response & At most 2 s full pipeline & \field{measured timing and conditions} \\
+    Storage & 60 total, 20 per launcher & \field{usable capacity/feed evidence} \\
+    Runtime & 30--40 min proposed target & 32--40 min estimate at 250--200 W average battery load. \\
+    Cost & \field{approved CAD ceiling} & \field{expected total and variance} \\
+    \bottomrule
+  \end{tabularx}
+}

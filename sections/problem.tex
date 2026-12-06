@@ -1,0 +1,186 @@
+\section{Introduction and problem formulation}
+
+
+\subsection{Background and Motivation}
+
+Tennis rally practive involves responding to changes in ball speed, direction and placement while preparing for the next shot. Practising with another player helps provide these situations, but requires a partner with compatible availablitlity and skill. When a suitable partner is unavailable, a recreational player has fewer opportunities to practise sustained, responsive rallies. This limitation was one motivation behind the development of Tennis-E.
+
+Commerical ball machines provide an alternative for independent practice. Programmable ball machines can vary launch conditions to create repeated drills. For example, the Spinshot Player allows speed, direction, spin and height to be configured for 6 consecutive shots~\cite{spinshotfaq}. These features support controlled practice, but a programmed sequence does not necessarily make the next shot depend on the player's previous return like in a rally. A stationary launcher also delivers shots from one physical position, even when its aiming direction changes. 
+
+Automated tennis robots are also emerging as an alternative for independent practice. For example, the Acemate S10 is designed to track incoming balls using cameras, move into position, and catch and return suitable shots~\cite{acemate}. Although these features more closely resemble practising with a partner, their pruchase cost may present a financial barrier for budget-conscious recreational players. The S10 has a listed price of US\$2499, which is a sizable investment. This motivates investigating wether responsible rally practice can be provided through a lower-cost system.
+
+The project therefore focuses on two main aspects of rally practice: responding to the player's return and varying the position from which the next ball is launched. Combining these functions would allow independent in which a player's shot influences the next shot. Tennis-E aims to provide this interaction while keeping cost, setup effort and system complexity suitable for a recreational practice system.
+
+\subsection{Needs Assessment and Stakeholders}
+The primary intended users are recreational tennis players who want to practise independently when a suitable partner is unavailable. These players need a system that provides varied shots and responds to their returns, allowing them to practise movement, positioning, and shot selection in a setting that resembles a rally. This leads to the following need statement:
+
+\begin{quote}
+  Tennis players need an affordable way to practise rallies that respond to their shots and come from different court positions when a partner is unavailable.
+\end{quote}
+
+To support this need, the system should vary shot parameters while judging the player's return to determine the next shot. Configurable drills should allow players to focus on certain skills, while tracking session data should help them review their performance and progress. Affordability is also a priority, as the cost of equipment can influence whether the system is accessible to recreational players.
+
+The player is also the operator of the system and are responsible for system setup and maintenance. Setup should therefore be manageable by one person, and the controls should make it straightforward to select and begin a practice session. Sufficient ball capacity, reliable feeding, and adequate battery life are needed to limit interruptions during practice.
+
+\subsection{Problem Formulation}
+The problem is to design an affordable tennis practice system that delivers varied shots resmembling a rally, allows players to practise independently, and records their performance over time. The system must observe the player and the returned ball to select the next shot, while providing consistent aiming and ball delivery.
+
+The project covers detecting the player and incoming return, selecting and firing the next shot, and recording session performance. It includes configurable drills and a competitive mode that uses shot selection to challenge the player. Automatic collection of returned balls will be outside the project scope.
+
+\subsection{Objectives}
+\label{sec:req}
+
+The main project objective is to provide useful rally practice that a player can complete independently. The objectives are divided into three categories: play, hardware, and software. Play objectives describe the practice experience, hardware objectives cover the physical functions needed to support it, and software objectives address ball detection, shot selection, and performance records.
+
+Table~\ref{tab:objectives} lists the objectives into specific functions and measurable targets. These targets provide the basis that is used for assessing the design through calculations, simulations, and testing later in the report.
+
+{
+  \small
+  \begin{longtable}{@{}p{.14\linewidth}p{.28\linewidth}p{.49\linewidth}@{}}
+    \caption{Project objectives and performance targets.}
+    \label{tab:objectives}
+    \label{tab:req}\\
+
+    \toprule
+    Category & Objective & Target \\
+    \midrule
+    \endfirsthead
+
+    \toprule
+    Category & Objective & Target \\
+    \midrule
+    \endhead
+
+    \textbf{Play} & Simulate returns from different court positions & Launch from left, centre, and right court positions. \\
+     & Provide adjustable shot speeds & 40--80 km/h, with at least three selectable settings and dynamic speed control. \\
+     & Provide controllable shot placement & At least 95\% of first bounces within 0.5 m of the commanded target. \\
+     & Respond to the player's return & Select the next launch area using the detected return region and release a stored ball at the scheduled simulated return time. Complete the observation-to-ball-exit process within 2 s. \\
+     & Support modes of play & Provide practice mode with drills and competitive mode with shots selected to challenge the player. \\
+
+    \midrule
+    \textbf{Hardware} & Provide consistent pitch and yaw control & Independently control pitch and yaw, keeping each within $\pm2^\circ$ of its commanded position. \\
+     & Feed stored balls reliably & No missed feeds, double feeds, or manual intervention during the defined acceptance test. \\
+     & Provide sufficient ball capacity & Store 60 balls system-wide \\
+     & Observe the incoming ball region & Provide observation coverage of the incoming ball region over the net. \\
+     & Allow practical court setup & One player can position, connect, and calibrate the system within 5 min. \\
+     & Support extended practice & Target 30--40 min of battery operation under continuous use. \\
+
+    \midrule
+    \textbf{Software} & Identify the incoming return region & Correctly classify left, centre, or right in at least 95\% of labelled test returns. \\
+     & Locate the player for competitive decisions & Correctly classify the player's left, centre, or right region in at least 95\% of test samples. \\
+     & Make timely shot decisions & Produce the next shot command within 200 ms of receiving the required observations. \\
+     & Provide configurable practice & Allow selection of mode, speed setting, target region, and sequence length. \\
+     & Record session performance & Save commanded shots and detected returns, and calculate return rate by drill or target region. \\
+
+    \bottomrule
+  \end{longtable}
+}
+
+
+\subsection{Constraints}
+The system must operate within reasonable limits, with the goal being it operating under typical tennis playing conditions. The constraints focus on the the court and surrounding environment, player safety and power. Table~\ref{tab:constraints} summarizes the operating and safety constraints. Testing must remain within these conditions so that the results reflect the system's intended use.
+
+{
+  \small
+  \begin{longtable}{@{}p{.26\linewidth}p{.68\linewidth}@{}}
+    \caption{Operating and safety constraints.}
+    \label{tab:constraints}\\
+
+    \toprule
+    Category & Constraint \\
+    \midrule
+    \endfirsthead
+
+    \toprule
+    Category & Constraint \\
+    \midrule
+    \endhead
+
+    Court and environment & Standard tennis court with launchers near the baseline; dry daylight conditions, 5--45\,$^\circ$C, and wind conditions suitable for practice. \\
+    Safety & 3 m player clearance, guarding of moving parts, and an emergency stop that removes actuator power and requires deliberate reset. Ball release must remain controlled during stopping and faults. \\
+    Aiming limits & Yaw from $-30^\circ$ to $+30^\circ$ and pitch from $15^\circ$ to $60^\circ$. \\
+    Power & Battery-powered operation; electrical loads must remain within battery, driver, wiring, and protection ratings. \\
+
+    \bottomrule
+  \end{longtable}
+}
+
+\subsection{Design Criteria}
+
+The design criteria describes how the quality of the practice experience will be evaluated. They consider whether the system can sustain rallies, deliver varied and well-placed shots, track play accurately, and provide useful
+performance feedback. Setup time is also considered because it affects how practical the system is for everyday use.
+
+Table~\ref{tab:criteria} lists the criteria and their example measurements.
+
+{
+  \small
+  \begin{longtable}{@{}p{.29\linewidth}p{.65\linewidth}@{}}
+    \caption{Design criteria and example measurements.}
+    \label{tab:criteria}\\
+
+    \toprule
+    Criterion & Example measurement \\
+    \midrule
+    \endfirsthead
+
+    \toprule
+    Criterion & Example measurement \\
+    \midrule
+    \endhead
+
+    Return accuracy & Percentage of balls successfully returned into the court. \\
+    Shot placement & Distance between the target and actual landing position. \\
+    Rally capability & Average rally length or number of consecutive returns. \\
+    Shot variety & Range of speeds, directions, and trajectories. \\
+    Player tracking & Accuracy in locating the player and ball. \\
+    Performance analysis & Ability to identify weak shot types. \\
+    Setup & Time required to deploy the system on court. \\
+
+    \bottomrule
+  \end{longtable}
+}
+
+\subsection{Patent review and implications for the design}
+
+\owner{George}
+
+\prompt{%
+  \begin{itemize}
+    \item Search scope and sources.
+    \item Relevant patent claims and comparison with the project.
+    \item Implications for the proposed design.
+  \end{itemize}
+}
+
+
+\subsubsection{US12478851B2: Tennis self-training system}
+
+\prompt{%
+  \begin{itemize}
+    \item Patent summary and relevant claims.
+    \item Similarities, differences, and design implications.
+    \item Primary reference.
+  \end{itemize}
+}
+
+
+\subsubsection{US12194342B2: Automatic ball machine apparatus}
+
+\prompt{%
+  \begin{itemize}
+    \item Patent summary and relevant claims.
+    \item Similarities, differences, and design implications.
+    \item Primary reference.
+  \end{itemize}
+}
+
+
+\subsubsection{US12011648B2: Adaptive tennis ball machine}
+
+\prompt{%
+  \begin{itemize}
+    \item Patent summary and relevant claims.
+    \item Similarities, differences, and design implications.
+    \item Primary reference.
+  \end{itemize}
+}

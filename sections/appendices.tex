@@ -1,0 +1,132 @@
+\section{Detailed calculations and simulation records}
+\label{app:calculations}
+
+\owner{Lead unassigned; Ali supplies analysis with subsystem inputs}
+
+\prompt{%
+  \begin{itemize}
+    \item Full calculations, assumptions, units, and input sources.
+    \item Model versions, simulation settings, and reproduction details.
+    \item Validation and sensitivity results.
+  \end{itemize}
+}
+
+
+\section{Bill of materials}
+\label{app:bom}
+
+\owner{Lead unassigned; group supplies costed subsystem lists}
+
+\prompt{%
+  \begin{itemize}
+    \item Complete component list and quantities.
+    \item Part numbers, suppliers, costs, and purchase status.
+    \item Consistency with assemblies and budget.
+  \end{itemize}
+}
+
+{
+  \small
+  \begin{longtable}{@{}p{.08\linewidth}p{.26\linewidth}p{.08\linewidth}p{.12\linewidth}p{.12\linewidth}p{.17\linewidth}@{}}
+    \caption{Costed BOM template; use exact part numbers and drawing references.}\\
+    \toprule
+    ID & Part / supplier SKU & Qty. & Unit CAD & Total CAD & Status / quote date \\
+    \midrule
+    \endhead
+    \field{ID} & \field{exact part and variant} & \field{qty} & \field{cost} & \field{cost} & \field{purchased/quoted} \\
+    \bottomrule
+  \end{longtable}
+}
+
+
+\section{Morphological chart and full decision matrices}
+\label{app:matrix}
+
+\owner{Lead unassigned; Izaac supplies alternatives and Jarryd supplies selection rationale}
+
+\prompt{%
+  \begin{itemize}
+    \item Function and solution combinations.
+    \item Complete scoring, weights, and supporting rationale.
+    \item Sensitivity analysis and selection results.
+  \end{itemize}
+}
+
+
+\section{Mechanical drawings and assembly package}
+\label{app:drawings}
+
+\owner{Lead unassigned; Izaac supplies feeder drawings and George supplies shooter drawings}
+
+\prompt{%
+  \begin{itemize}
+    \item Assembly and detailed part drawings.
+    \item Dimensions, tolerances, materials, and revisions.
+    \item Assembly instructions and inspection information.
+  \end{itemize}
+}
+
+{
+  \small
+  \begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+    \toprule
+    Drawing ID & Required drawing & Revision / location \\
+    \midrule
+    \field{ID} & Overall system layout, court positions and envelope & \field{rev/sheet} \\
+    \field{ID} & Frame and subsystem assembly/exploded views & \field{rev/sheet} \\
+    \field{ID} & Feeder, bevel drive and staging/gate details & \field{rev/sheet} \\
+    \field{ID} & Shooter, flywheels, pitch and yaw assemblies & \field{rev/sheet} \\
+    \field{ID} & Custom manufactured parts and critical interfaces & \field{rev/sheet} \\
+    \bottomrule
+  \end{tabularx}
+}
+
+
+\section{Electrical schematics, pinout and harness}
+\label{app:electrical}
+
+\owner{Lead unassigned; Jarryd supplies electrical drawings with Ali's firmware review}
+
+\prompt{%
+  \begin{itemize}
+    \item Electrical schematics and board connections.
+    \item Harness, connector, wire, and protection specifications.
+    \item Component variants, signal levels, and revisions.
+  \end{itemize}
+}
+
+{
+  \small
+  \begin{longtable}{@{}p{.23\linewidth}p{.28\linewidth}p{.40\linewidth}@{}}
+    \caption{Proposed ESP32-S3 GPIO allocation from the supplied electrical design; verify actual board before harness release~\cite{electrical}.}\\
+    \toprule
+    Function & GPIO / interface & Destination / note \\
+    \midrule
+    \endhead
+    Flywheel UART & TX 4 / RX 7 & RoboClaw flywheel S1 / S2; common ground. \\
+    Pitch UART & TX 6 / RX 9 & Pitch RoboClaw S1 / S2; separate link. \\
+    Yaw STEP/DIR/enable & 10 / 12 / 14 & DRV8825; enable active low. \\
+    Feeder STEP/DIR/enable & 11 / 13 / 15 & Separate DRV8825. \\
+    Upper/lower gate & 16 / 17 & PWM signals; servos supplied from 6 V. \\
+    Staging sensor & 1 & Conditioned 3.3 V-compatible digital input. \\
+    Pitch angle & 2, ADC1 & Proposed 0--3.3 V calibrated feedback. \\
+    MCP23017 & SDA 21 / SCL 41 / INTA 47 & I$^2$C expansion, proposed address 0x20. \\
+    Stepper fault & 42 & Shared open-drain fault input and pull-up. \\
+    Pi USB serial & 19 D$-$ / 20 D$+$ & Native USB; no motor assignments. \\
+    \bottomrule
+  \end{longtable}
+}
+
+
+\section{Test procedures, raw data and software configuration}
+\label{app:test}
+
+\owner{Lead unassigned; Ali supplies verification records and software details}
+
+\prompt{%
+  \begin{itemize}
+    \item Test procedures, conditions, and raw data.
+    \item Calibration and analysis records.
+    \item Software versions, configuration, and reproduction instructions.
+  \end{itemize}
+}

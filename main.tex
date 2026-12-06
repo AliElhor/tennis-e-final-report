@@ -1,0 +1,146 @@
+\documentclass[11pt,letterpaper]{article}
+
+% Fonts and page layout.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+
+% Tables, figures, equations, and references.
+\usepackage{graphicx,booktabs,tabularx,array,longtable}
+\usepackage{xcolor,pdfpages,amsmath}
+\usepackage[hidelinks]{hyperref}
+
+\usepackage{float}
+
+\definecolor{draftgray}{HTML}{43576A}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Set to \draftnotesfalse to hide prompts and owner labels.
+\newif\ifdraftnotes
+\draftnotestrue
+
+\newcommand{\prompt}[1]{%
+  \ifdraftnotes
+    \par\smallskip
+    {\color{draftgray}\itshape #1\par}
+    \smallskip
+  \fi
+}
+
+\newcommand{\owner}[1]{%
+  \prompt{Report responsibility: #1.}%
+}
+
+% Fields remain visible until replaced with the team's own content.
+\newcommand{\field}[1]{%
+  \textit{[#1]}%
+}
+
+\setcounter{tocdepth}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\renewcommand{\arraystretch}{1.2}
+
+\input{team}
+
+\begin{document}
+
+  % Cover sheet.
+  \begin{titlepage}
+    \centering
+    \vspace*{0.6cm}
+
+    % University and department.
+    {\LARGE\bfseries University of Waterloo\par}
+
+    \vspace{0.5cm}
+
+    {\large
+      Department of Mechatronics Engineering\par
+    }
+
+    \vfill
+
+    % Project, report, and course details.
+    {\Huge\bfseries Tennis-E\par}
+
+    \vspace{0.4cm}
+
+    {\LARGE Final Design Report\par}
+
+    \vspace{0.6cm}
+
+    {\large
+      MTE 481\par
+    }
+
+    \vspace{0.6cm}
+
+    {\Large \teamname\par}
+
+    \vfill
+
+    % One team member per line.
+    {\large
+      \setlength{\parskip}{9pt}
+      \teamauthors
+      \par
+    }
+
+    \vspace{0.8cm}
+
+
+    \submissiondate\par
+
+    \vspace*{0.4cm}
+  \end{titlepage}
+
+  % Front matter.
+  \pagenumbering{roman}
+
+  \section*{Executive Summary}
+  \phantomsection
+  \addcontentsline{toc}{section}{Executive Summary}
+  \input{sections/summary}
+
+  \ifdraftnotes
+    \clearpage
+    \input{sections/authoring}
+  \fi
+
+  \clearpage
+
+  {
+    \small
+    \setlength{\parskip}{0pt}
+    \tableofcontents
+    \par
+  }
+
+  \listoffigures
+  \listoftables
+  \clearpage
+
+  % Main report.
+  \pagenumbering{arabic}
+
+  \input{sections/problem}
+  \input{sections/selection}
+  \input{sections/design}
+  \input{sections/management}
+  \input{sections/conclusions}
+  \input{sections/teamwork}
+
+  % References.
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{section}{References}
+  \bibliographystyle{unsrt}
+  \bibliography{references}
+
+  % Supporting material.
+  \clearpage
+  \appendix
+  \input{sections/appendices}
+
+\end{document}

@@ -1,0 +1,26 @@
+\subsection{System architecture and interfaces}
+
+\owner{Jarryd and Ali: electrical/software integration; Izaac and George: mechanical interfaces}
+
+\prompt{%
+  \begin{itemize}
+    \item Overall architecture and subsystem roles.
+    \item Mechanical, power, and data interfaces.
+    \item System diagram and interface specifications.
+  \end{itemize}
+}
+
+{
+  \small
+  \begin{tabularx}{\linewidth}{@{}Y Y Y@{}}
+    \toprule
+    Interface & Required specification & Responsible authors \\
+    \midrule
+    Feeder to shooter & Drop position, clearance, ball envelope, pitch/yaw interference & Izaac / George \\
+    Shooter to base & Bearing, gear alignment, reaction loads and cable motion & George / Jarryd \\
+    Sensors and actuators to controller & Supply, signal levels, connectors, pinout and fault states & Jarryd / Ali \\
+    Vision to local control & Units, frames, target limits, shot IDs, timing and acknowledgements & Ali / Jarryd \\
+    Battery to repeated units & Per-unit demand, central shared load and charging access & Jarryd / Ali \\
+    \bottomrule
+  \end{tabularx}
+}

@@ -1,0 +1,80 @@
+\section{Project management}
+
+\owner{Group}
+
+
+\subsection{Manufacturing, commissioning and testing schedule}
+
+\prompt{%
+  \begin{itemize}
+    \item Tasks, owners, dates, and milestones.
+    \item Dependencies and critical path.
+    \item Contingencies and completion evidence.
+  \end{itemize}
+}
+
+{
+  \small
+  \begin{longtable}{@{}p{.16\linewidth}p{.33\linewidth}p{.42\linewidth}@{}}
+    \caption{Draft implementation schedule, dependencies and completion evidence.}
+    \label{tab:schedule}\\
+    \toprule
+    Window & Work and dependency & Completion evidence / contingency \\
+    \midrule
+    \endhead
+    Dec. 2026 & Release drawings/BOM, order hardware, print initial parts; depends on interface and sizing review & Checked parts, quotes and procurement list; prioritize long-lead drivers/camera and fit coupons. \\
+    Early Jan. 2027 & Manufacture and assemble feeder/shooter/frame; depends on inspected parts & Fit, alignment and load inspection records; allow reprint/remachining time. \\
+    Late Jan. 2027 & Commission motors, drivers, rails, sensors and stop loop; subsystem tests & Signed component checks, thermal/current data and calibrated homing; isolate faults before integration. \\
+    Late Jan. 2027 & Complete labelled data/model milestone; depends on camera setup and data quality & Held-out classification results and logged calibration; collect difficult lighting/occlusion samples if needed. \\
+    Early Feb. 2027 & Single-launcher then three-launcher integration; depends on component tests & PREPARE/READY/FIRE sequencing, timing and basic rally demonstration; bound integration scope if delayed. \\
+    Late Feb. 2027 & Integrated court tests and design iteration; depends on approved trial plan & Placement, speed, timing, setup and runtime data; prioritize failures affecting requirements. \\
+    Mar. 2027 & Final fixes, regression trials, documentation and demonstration & Repeat acceptance tests after changes; freeze CAD, firmware, schematics and BOM revisions. \\
+    \bottomrule
+  \end{longtable}
+}
+
+
+\subsection{Commissioning and data collection plan}
+
+\prompt{%
+  \begin{itemize}
+    \item Component and system commissioning steps.
+    \item Test equipment, data collection, and responsibilities.
+    \item Progression criteria and data management.
+  \end{itemize}
+}
+
+
+\subsection{Budget and expected cost}
+
+\prompt{%
+  \begin{itemize}
+    \item Cost breakdown and estimate sources.
+    \item Purchased, available, and estimated items.
+    \item Tax, shipping, contingency, and budget variance.
+  \end{itemize}
+}
+
+{
+  \small
+  \begin{table}[htbp]
+    \centering
+    \small
+    \caption{Budget roll-up in CAD; replace fields with dated quotations or receipts.}
+    \begin{tabularx}{\linewidth}{@{}Y r r Y@{}}
+      \toprule
+      Cost group & Per unit & Qty. & System subtotal \\
+      \midrule
+      Feeder and gates & \field{CAD} & 3 & \field{CAD} \\
+      Shooter, positioning and frame & \field{CAD} & 3 & \field{CAD} \\
+      Local controller, drivers and sensors & \field{CAD} & 3 & \field{CAD} \\
+      Battery and per-unit distribution & \field{CAD} & 3 & \field{CAD} \\
+      Shared Pi, camera and lens & \field{CAD} & 1 & \field{CAD} \\
+      Charger, test equipment and spares & \field{CAD} & \field{qty} & \field{CAD} \\
+      Shipping, tax and contingency & --- & --- & \field{CAD} \\
+      \midrule
+      Total / approved budget / variance & --- & --- & \field{CAD} \\
+      \bottomrule
+    \end{tabularx}
+  \end{table}
+}

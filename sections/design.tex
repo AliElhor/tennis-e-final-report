@@ -1,0 +1,45 @@
+\section{Detailed design and engineering analysis}
+\subsection{System architecture and interfaces}
+\prompt{Insert a system diagram. Follow a ball return from camera exposure to target estimate, launcher selection, staging, shot and replenishment. Label mechanical, power and data interfaces and the conditions that permit release.}
+\subsection{Mechanical design and service access}
+\prompt{Reference the Fusion assembly revision and drawing numbers. Explain hopper indexing, single-ball staging, elbow and shoe geometry, counter-rotating wheels, pitch linkage and yaw turntable. Give critical clearances, materials, tolerances, assembly order, guarding and jam-clearing access.}
+% Ali's hardware/software contribution begins here.
+\subsection{Launcher hardware and software interfaces}
+The proposed control architecture assigns vision and shot planning to a Raspberry Pi and local actuation to an ESP32-S3 at each launcher. The Pi selects a launcher and requests a shot. The local controller must coordinate four quantities before releasing the staged ball: upper and lower wheel speeds, pitch position and yaw position. The proposed command sequence is \emph{Prepare, Ready, Fire, Complete}. The Ready acknowledgement allows the Pi to wait for the selected launcher while the wheels remain spinning between shots. Wheel-speed tolerance, pointing tolerance and the time for which both must remain within bounds are commissioning parameters. The team has identified two communication options for the outer launchers: ESP-NOW through the centre controller, or Wi-Fi through a Pi hotspot~\cite{teamdesign}.
+
+Each flywheel has its own brushed motor and encoder. Both encoders connect to the dual-channel RoboClaw so that the drive can regulate the wheel speeds independently. A second RoboClaw drives the pitch gearmotor. Pitch-angle feedback is proposed; the assembly must provide an angle reference before the controller can confirm a pitch request. The yaw and feeder steppers have separate step/direction drivers, and the chute gate servos receive PWM commands. The proposed 3S battery supplies the motor drivers through the switched motor-power path; regulated rails supply the logic and servos~\cite{teamdesign}. The release analysis below assumes that a ball is already staged and both wheels have reached their requested speeds.
+
+\subsection{Calculations, simulations and component selection}
+\subsubsection{Ball deformation and energy loss}
+Ball compression determines the normal load available to transmit tangential force at the tread. A rigid sphere fitted to a floor rebound offered little evidence about this two-sided load. The MuJoCo model therefore uses the same pressurized 642-node shell in the plate, floor and launcher fixtures. Its nominal diameter is 67 mm, mass is 57.7 g, model wall thickness is 3 mm and initial gauge pressure is 82.7 kPa. The shell resists bending and stretching. A relaxing wall term represents part of the difference between the loading and unloading responses.
+
+The wall response was fitted using plate-compression data digitized from Goodwill's pressurized-ball experiments~\cite{goodwill}. At 20 mm closure, loading and unloading gave 284 and 219 N in the model, against approximately 300 and 225 N in the experiment. Agreement varied with displacement: at 10 mm the predicted loading force was 87 N against approximately 135 N. The area of the simulated held cycle was approximately 0.84 J, compared with roughly 1.12 J from the digitized cycle. A separate 2.54 m drop produced a first rebound of 2.01 m, 0.54 m above the ITF Type 2 upper limit of 1.47 m~\cite{itfball}. The model therefore provides a working estimate of squeeze force but overpredicts energy return in this low-speed floor impact. Wheel-cover friction remains a separate source of uncertainty.
+
+\subsubsection{Coasting release and direct-drive flywheels}
+The launcher fixture used the Fusion tread and guide surfaces, a centred ball initially at rest, 233.8 g per wheel, and an assumed sliding friction coefficient of 0.6. During engagement each wheel coasted freely. Ball exit speed was sampled when the entire ball cleared the downstream wheel envelope. Table~\ref{tab:shot-speeds} gives the corresponding shaft speeds for the solid-PLA wheel series. The upper wheel contacted the ball for longer and lost more speed in every run, so the drives were sized separately.
+
+\begin{table}[htbp]\centering
+\caption{Single-shot predictions at one fixed pose. All shaft speeds are magnitudes.}\label{tab:shot-speeds}
+\begin{tabular}{rrrrr}\toprule
+Initial speed & Exit speed & Upper at exit & Lower at exit & Release to exit\\
+(rpm each) & (km/h) & (rpm) & (rpm) & (ms)\\\midrule
+5000 & 59.0 & 3859 & 4216 & 156.8\\
+7500 & 74.1 & 6083 & 6708 & 152.7\\
+10000 & 81.7 & 8444 & 9206 & 152.0\\\bottomrule
+\end{tabular}
+\end{table}
+
+For direct drive, let $J$ denote the inertia of one wheel and shaft, $n$ the speed in rpm, and $T$ the available ramp time in seconds. Neglecting drag, the constant net torque required is
+\begin{equation}
+ \tau_{\mathrm{net}}=J\frac{2\pi}{60}\frac{n_{\mathrm{target}}-n_{\mathrm{start}}}{T}.
+\end{equation}
+Scaling the CAD wheel inertia to the specified mass and adding the coaxial steel shaft gave approximately $2.663\times10^{-4}$ kg\,m$^2$ per axle. Returning from 6083 to 7500 rpm in 0.50 s requires 0.079 N\,m on the upper shaft. The lower shaft requires 0.044 N\,m. Together the wheels lose about 44.6 J in this shot, equivalent to 89 W average mechanical recovery power over that interval. Motor rotor and coupler inertia, bearing losses and electrical losses increase the demand.
+
+A late change in requested shot speed governs a different load case. Accelerating one wheel from 5000 to 10000 rpm in 0.50 s requires 0.279 N\,m; shortening the ramp to 0.30 s raises this to 0.465 N\,m. Linear interpolation of the AndyMark RedLine's nominal 12 V endpoints (0.70 N\,m stall torque and 21020 rpm free speed) gives approximately 0.367 N\,m available at 10000 rpm~\cite{redline}. The half-second constant-acceleration trajectory fits this nominal curve before losses. The 0.30 s trajectory exceeds available torque near the upper endpoint.
+
+The design pairs two RedLines with a RoboClaw 2x30A. Interpolating between the motor's 3.8 A free current and 130 A stall current gives approximately 54 A of motor current per wheel at 0.279 N\,m~\cite{redline}. This exceeds the driver's nominal 30 A per-channel figure. The allowable transient duration, programmed current limit and loaded voltage of the 11.1 V nominal pack determine whether the installed pair can achieve the half-second command. The selection therefore requires a simultaneous two-channel ramp test. The 54 A figure describes motor current; battery current also depends on PWM duty and losses.
+
+\subsubsection{Pitch and yaw drives}
+The positioning study prescribed a smooth rest-to-rest move from the centre to either limit with the other axis held fixed. The sizing case allows 0.40 s for motion and reserves 0.10 s for settling. Fusion pitch limits of $10^\circ$ and $65^\circ$ give a $27.5^\circ$ leg. At the upper limit the predicted gravitational holding load reaches 0.996 N\,m at the arm. A 15 mm pitch-radius pinion driving an approximately 100 mm pitch-radius sector gives a 6.67:1 reduction. With an allowance for 36.1 g of unlocated mass, 85\% mesh efficiency and a 1.5 torque margin, the resulting selection criterion is 0.28 N\,m through 145 rpm at the pinion, including holding at rest. The proposed 12 V 5840 worm gearmotor must meet this criterion at its gearbox output. Its gear variant, loaded speed and thermal holding duty still require confirmation.
+
+The yaw ring and pinion give a 7:1 reduction. For a $26^\circ$ move in 0.50 s, raising the fixed pitch angle from $10^\circ$ to $65^\circ$ increases peak modeled yaw-axis torque from 0.290 to 0.542 N\,m. Accounting for unlocated mass, the shorter 0.40 s move, efficiency and margin gives a conservative high-pitch criterion of approximately 0.24 N\,m through 145 rpm at the pinion. The proposed SY42STH47-1684A stepper and DRV8825 must provide running torque at this speed with the selected current limit and supply voltage. Static holding torque alone cannot establish this. Both positioning criteria combine separate speed and torque maxima for screening. The calculations omit simultaneous-axis reactions from spinning flywheels.
