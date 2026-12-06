@@ -3,13 +3,7 @@
 
 \owner{Ali}
 
-\prompt{%
-  \begin{itemize}
-    \item Requirement-to-evidence mapping.
-    \item Verification methods and acceptance rules.
-    \item Results and remaining verification work.
-  \end{itemize}
-}
+Table~\ref{tab:verification} maps each requirement to its evidence and the remaining acceptance test. The release studies provide numerical predictions. The proposed bench and court trials establish how those predictions will be checked.
 
 {
   \small
@@ -25,10 +19,10 @@
     \midrule
     \endhead
     R1 & Mixed three-launcher sequence with selected-origin logs & Planned; provide launch records and command matching. \\
-    R2 & Exit speed versus commanded wheel RPM & Original template simulation values need provenance; measure speed with calibrated equipment. \\
-    R3 & First-bounce error across target/speed/origin configurations & Not established by ball-exit simulation; collect court landing data. \\
+    R2 & Exit speed versus commanded wheel RPM & Coasting runs gave 59.0, 74.1 and 81.7 km/h~\cite{tenniseruns}. Measure exit speed and pre/post wheel rpm at low, intermediate and high commands. \\
+    R3 & First-bounce error across target/speed/origin configurations & Record first bounces with calibrated court video and compare the fraction within 0.5 m with the 95\% target. \\
     R4/R5 & Independently labelled return/player region test set & Camera observations support hardware choice; provide classification results separately. \\
-    R6/R7 & Synchronized observation, command, READY, FIRE and exit timestamps & Full pipeline unverified; define events and quantify stage delays. \\
+    R6/R7 & Synchronized observation, command, READY, FIRE and exit timestamps & Release alone took 152--173 ms in the reported cases. Define the pipeline start event and check elapsed time to ball clearance against 2 s. \\
     R8 & Loaded angular travel and repeated aiming error & Provide sensor calibration, homing repeatability and pitch/yaw measurements. \\
     R9/R10 & Full 20-ball reservoir trials on all units & Log feeds, doubles, jams and interventions; verify total usable capacity. \\
     R11 & One-person timed deployment and calibration & Define start/end state and record repeated setup trials. \\
@@ -42,37 +36,27 @@
 
 \subsubsection{Available simulations and prototype evidence}
 
-\prompt{%
-  \begin{itemize}
-    \item Relevant models, prototypes, and test setups.
-    \item Results and evidence references.
-    \item Scope and limitations of each result.
-  \end{itemize}
-}
+The model was exercised in separate fixtures before the ball was introduced to the CAD guides. The compression results in the preceding section assess the fit to the experimental loading cycle. A separate high-speed check compared the integral of normal force over a 28.7 m/s impact with Goodwill's force trace~\cite{goodwill}. The finer-timestep cases gave a total impulse of 2.29--2.38 N\,s across the tested orientations and contact settings, compared with approximately 2.50 N\,s from the digitized trace. Together with the excessive drop rebound, this discrepancy limits the precision that can be assigned to individual shot predictions.
+
+The archived pose-specific release~\cite{tenniseruns} tested a release at $30^\circ$ pitch and $+15^\circ$ yaw in Fusion joint coordinates. The aiming sequence was prescribed. A separate dynamics run at the settled pose began with both wheels at 7500 rpm. The ball contacted both treads and cleared the assembly after 172.7 ms at 74.0 km/h. At clearance the upper and lower shafts retained 6062 and 6654 rpm, respectively. This establishes a simulated passage through the guides at that pose. The release interval starts after aiming and staging; camera latency, actuator settling and feeder replenishment remain outside that measurement.
+
+For the first bench series, we propose ten repeated shots at each of the three modeled wheel speeds within the mechanically approved operating range. Record ball condition, tread material, both encoder traces, loaded bus voltage and exit speed. Report the mean, spread and bias relative to Table~\ref{tab:shot-speeds}. A systematic error in wheel-speed loss would motivate checking effective wheel inertia and grip before changing the motor choice. This bench series addresses release repeatability. Court placement requires a separate trial set across launchers and target regions, with sample size and scoring rules fixed before collecting data.
+
+Commission the aiming axes with the assembled moving load. Command moves from home to both limits, measure actual angle against time, and repeat yaw reversals at high pitch. Check missed steps, backlash, pitch drift while holding, and settling within the agreed angular tolerance. Repeat with the wheels spinning to expose interactions omitted from independent-axis sizing. System commissioning must also check single-ball feed, classification accuracy, setup time and storage capacity against the team's approved criteria. The available project evidence contains no recorded prototype shot series.
 
 
 \subsubsection{Fault testing and limitations}
 
-\prompt{%
-  \begin{itemize}
-    \item Fault cases and expected responses.
-    \item Test procedures and results.
-    \item Limitations and unresolved issues.
-  \end{itemize}
-}
+During commissioning, exercise the emergency stop during wheel operation and while a ball is staged. Record drive-power removal, time to standstill and whether the gate retains the ball. Before restart, check that a fresh ready acknowledgement and fire command are required. Repeat with a lost command or missing readiness signal and log unintended releases. These are proposed fault tests; measured outcomes remain open.
 
 
 \subsection{Final design summary and expected performance}
 
-\owner{Unassigned in the supplied allocation; agree a lead and obtain subsystem sign-off}
+\owner{Ali}
 
-\prompt{%
-  \begin{itemize}
-    \item Final configuration and design revision.
-    \item Expected and demonstrated performance.
-    \item Remaining limitations and dependencies.
-  \end{itemize}
-}
+Tennis-E uses three stationary launchers to vary the origin of a return. Each stages one ball upstream of two independently driven flywheels. A geared pitch arm moves the lower wheel about the upper wheel, while a geared yaw stage turns the assembly. A central vision computer requests a shot and a local controller coordinates aiming, wheel readiness and release. This architecture allows the wheels to recover speed between shots while the next ball is prepared.
+
+At the studied fixed pose, increasing commanded wheel speed from 5000 to 7500 rpm added 15.1 km/h to predicted ball speed; the next 2500 rpm added only 7.6 km/h. The current 40--80 km/h design baseline extends below the simulated range. Confirming the low endpoint requires lower-speed trials, and operation near 80 km/h requires a repeatable command on the assembled launcher. The immediate design decisions are to retain independent wheel feedback, check the RedLine and controller together under simultaneous acceleration, and verify loaded positioning before freezing shot timing. The strongest current evidence supports the feasibility of a single staged release. Repeatable court placement and sustained rally operation depend on the flight, sensing and multi-shot tests above.
 
 {
   \small
@@ -80,11 +64,11 @@
     \toprule
     Quantity & Design baseline & Supported result / limitation \\
     \midrule
-    Shot speed & 40--80 km/h target & \field{verified result and evidence} \\
-    Placement & 95\% within 0.5 m target & \field{bounce trials and uncertainty} \\
-    Aiming envelope & $\pm30^\circ$ yaw; $15$--$60^\circ$ pitch & \field{measured range and repeatability} \\
-    Response & At most 2 s full pipeline & \field{measured timing and conditions} \\
-    Storage & 60 total, 20 per launcher & \field{usable capacity/feed evidence} \\
+    Shot speed & 40--80 km/h target & Simulated 59.0--81.7 km/h in three shots; prototype speed range open. \\
+    Placement & 95\% within 0.5 m target & Court trials pending; report hit fraction and uncertainty. \\
+    Aiming envelope & $\pm30^\circ$ yaw; $15$--$60^\circ$ pitch & Sizing covered a $52^\circ$ yaw span and $10$--$65^\circ$ pitch. Full loaded travel and repeatability remain open. \\
+    Response & At most 2 s full pipeline & 173 ms from staged release to clearance at one aimed pose; end-to-end test pending. \\
+    Storage & 60 total, 20 per launcher & Usable capacity and repeated-feed trials pending. \\
     Runtime & 30--40 min proposed target & 32--40 min estimate at 250--200 W average battery load. \\
     Cost & \field{approved CAD ceiling} & \field{expected total and variance} \\
     \bottomrule
