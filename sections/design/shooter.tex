@@ -130,16 +130,9 @@ Loading the tooth tip is the worst case, as it gives the longest lever arm to th
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=.6\linewidth]{figures/fea_pinion.png}
-  \caption{Maximum principal stress (MPa) in the 20~mm pitch pinion with 200~N on the mid-flank facet of one tooth and the shaft bore fixed.}
-  \label{fig:fea-pinion}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=.6\linewidth]{figures/fea_arm_plate.png}
-  \caption{Maximum principal stress (MPa) in arm plate R with the 20~mm sector, 200~N on the mid-flank facet of the end tooth and the pivot bore fixed. The inset zooms in on the loaded tooth.}
-  \label{fig:fea-arm}
+  \includegraphics[width=.75\linewidth]{figures/fea_von_mises.png}
+  \caption{Von Mises stress (MPa) from Fusion at the full 278~N shot reaction on the mid-flank facet, shown at actual deformation scale: (a) pinion, maximum 23.66~MPa, (b) arm plate sector, maximum 19.62~MPa, with the inset zoomed on the loaded tooth.}
+  \label{fig:fea-vm}
 \end{figure}
 
 \begin{figure}[H]
@@ -149,7 +142,7 @@ Loading the tooth tip is the worst case, as it gives the longest lever arm to th
   \label{fig:fea-sf}
 \end{figure}
 
-For lifting the arm the gears have safety factors of 24.5 and 29.6, while the shot reaction puts about 15 times more force on the teeth. At mid-flank the pinion is at 1.65 and the sector at 1.99, and the maximum principal stresses of 20.6 and 17.4~MPa (Figures~\ref{fig:fea-pinion} and~\ref{fig:fea-arm}) are under 39~MPa. Both studies were then run again directly at 278~N with the Bambu material, which gave the same safety factors in Fusion and passes a target of 1.5 (Figure~\ref{fig:fea-sf}). A contact study with both gears meshed was also tried, but the linear Fusion solver could not hold the contact between the teeth.
+For lifting the arm the gears have safety factors of 24.5 and 29.6, while the shot reaction puts about 15 times more force on the teeth. At mid-flank and the full 278~N, Fusion gives a peak von Mises stress of 23.7~MPa in the pinion and 19.6~MPa in the sector, both at the root of the loaded tooth (Figure~\ref{fig:fea-vm}), which puts them at safety factors of 1.65 and 1.99. Both studies were then run again directly at 278~N with the Bambu material, which gave the same safety factors in Fusion and passes a target of 1.5 (Figure~\ref{fig:fea-sf}). A contact study with both gears meshed was also tried, but the linear Fusion solver could not hold the contact between the teeth.
 
 Case~2 is also an upper bound, since backlash and flex in the printed parts absorb some of the 2.58~ms impulse. The pinion being the weakest part, it is checked for tooth damage after a series of shots at the highest wheel speed and replaced with a steel m2.5 pinion if it cracks. The 4.2~N\,m peak is 4.3 times the continuous rating of the gearbox, however the same gearbox is rated at 6.9~N\,m in its 280:1 version, so it is checked for slip and play in the same test.
 

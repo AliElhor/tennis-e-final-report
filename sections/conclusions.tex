@@ -15,36 +15,36 @@ The combined design and analysis form the basis for building a prototype. The ne
 
 \subsection{Recommendations and next steps}
 
-The next stage is to build the launchers and validate the assumptions that went into the design analysis. The project schedule (Section~\ref{sec:management}) details the schedule for this work. The following priorities define the areas to be investigated and how the results will feed into further development.
+Before manufacturing, the team will review the remaining design details to ensure that the drawings, component list, and calculations describe the same configuration. The recommendations below identify the checks and potential changes needed to move from the proposed design to a working prototype and provide a basis for anyone continuing the project.
 
-\subsubsection{Flywheel and launch performance}
+\subsubsection{Flywheel drive performance}
 
-Component testing scheduled for late January will evaluate both RedLine motors and the RoboClaw using the intended battery and rotating load. Measurements will include acceleration, recovery following a shot, supply-voltage drop, and component temperatures. The outcomes will determine whether the planned drive system can achieve the speed-change requirement within the specified current limits.
+The flywheel analysis indicates that the requested change from 5000 to 10,000 rpm in 0.5 s may not be feasible within the planned 30 A per-channel current limit. The motor and controller combination will therefore be tested with a representative rotating load before the full shooter is manufactured.
 
-A single launcher assembly will be used to compare the measured exit speeds and wheel speed losses with the simulation results. The trials will include different ball conditions and multiple feeds to assess the effect of grip, compression and staging on consistency. If performance doesn't meet expectations then the results will be used to tweak the drive settings, wheel design or preparation strategy prior to rolling out the design on all three launchers.
+If the drive cannot meet the requirement, the team will assess changes to controller capacity, wheel inertia, or the shot-preparation strategy. A controller change will require a corresponding review of the electrical system. Adjusting wheel inertia will require balancing acceleration demands against speed loss during a shot. Any changes will be reflected in the calculations and mounting design before the remaining launchers are built.
 
-\subsubsection{Aiming accuracy and feeding reliability}
+\subsubsection{Electrical protection and ball retention}
 
-Testing in January will also look at pitch and yaw movement with the full load and spinning flywheels. The measurements to be taken will be positioning error, homing repeatability, backlash and missed step behaviour over the operating range. Repeated feeding trials will confirm that the gates stage and release one ball at a time with no jams and no need for any manual intervention.
+The electrical design will specify component ratings for the power distribution and protection hardware. The braking circuit must remain functional during battery isolation, and the resistor mounting must allow sufficient heat dissipation without overheating nearby printed parts or wiring.
 
-The results will be used to establish the appropriate movement limits and gate times prior to integration in February. Court testing later in the month will be used to calibrate the relationship between wheel speeds, aim angles and first bounce placement.
+The gate mechanism will also be checked for ball retention when servo power is removed. The staging sensor indicates ball presence but does not confirm gate closure, so testing will establish whether the mechanism and sequence timing provide reliable separation. Guarding, travel stops, and cable clearance will be checked before powered testing.
 
-\subsubsection{Power system and fault testing}
+\subsubsection{Single-launcher assembly and validation}
 
-Before full-speed operation, the team will test the braking clamp and resistor during speed reduction and battery isolation. The team will also check emergency-stop operation, ball retention on power loss, communication timeouts and the restart sequence.
+The first assembly will be used to check fit, alignment, feeding, and aiming before manufacturing the remaining units. Component testing in January will assess flywheel acceleration and recovery, positioning error, current draw, and temperatures under load. These results will guide changes while only one launcher requires modification.
 
-The actual current demand, supply voltage stability, and component temperatures will be established through electrical measurements taken during component testing and repeated shot trials. The runtime testing in February will indicate whether the battery capacity meets the practice-duration target, particularly for the centre launcher with its extra camera and Raspberry Pi load.
+Repeated release trials will compare measured exit speeds and wheel-speed losses with the simulations. Trials will include different ball conditions and repeated feeds to identify jams, double feeds, and changes in performance. The results will establish operating settings and any necessary mechanical adjustments before the design is repeated across all three launchers.
 
-\subsubsection{Vision performance and system integration}
+\subsubsection{System calibration and integration}
 
-Following model training and evaluation through mid to late January, the team will evaluate player-region and return-region accuracy using the recordings kept separate from development. Evaluation will also measure missed returns, false triggers and processing time on the Pi.
+The completed system will need a repeatable way to define camera regions, launcher positions, aiming references, and shot settings. These procedures will be documented during integration so another person can set up the system without relying on the team's knowledge.
 
-In February, integration will connect these outputs into the full shot sequence (starting with one launcher and progressing to all three). End-to-end tests will be run to measure the time from the defined observation event to ball exit and will confirm that no delayed or duplicate commands will result in an unintended releases. This process will determine whether vision, communication, and launcher preparation can operate together within the response time requirement.
+Vision evaluation will measure player-region and return-region accuracy, missed detections, false triggers, and processing delay. February integration will then check the complete sequence from observation to ball exit, including readiness checks and recovery from lost or delayed communication. Court testing will be used to calibrate shot placement and determine whether the response-time and runtime targets are met.
 
-\subsubsection{Design refinement and final verification}
+\subsubsection{Design revisions and future development}
 
-Changes introduced as a result of the February court testing will be aimed at meeting the remaining requirements and resolving the issues which were most detrimental to reliable operation. Verification in March will involve repeating the relevant tests following the implementation of these changes and recording the performance achieved.
+Changes made during testing will be reflected in the drawings, schematics, software, and bill of materials. The final documentation will include assembly instructions, calibration settings, test conditions, and measured results so anyone continuing the project can reproduce the tested configuration.
 
-The drawings, schematics, software and bill of materials will be updated throughout assembly and testing to reflect the actual installed hardware. The final budget will be based on actual component and manufacturing costs, shipping and taxes, enabling the final system to be evaluated in terms of both its performance and its affordability.
+Further development will focus on the limitations identified during prototype testing. The March verification period will be used to repeat the relevant tests after changes and document any requirements that remain unmet, along with recommendations for addressing them.
 
 
