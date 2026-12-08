@@ -1,28 +1,7 @@
 \subsection{System overview and interfaces}
+\label{sec:system-overview}
+As per the selection in Section \ref{subsec:selected_design} Tennis-E is a combination of three launcher units, all sharing a common vision and shot planning system. Each launcher unit contains ball storage and feeding, a dual flywheel shooter, pitch and yaw mechanisms and local control electronics. The central unit also houses the camera and the Raspberry Pi which use the player and incoming return observations to determine the next shot.
 
-\owner{Jarryd and Ali: electrical/software integration; 
+The Raspberry Pi selects the launcher and the shot settings required. Each launcher's ESP32-S3 takes care of the aiming, wheel speeds and ball release. The ball is held in the staging area whilst the launcher is getting ready and is released once the correct operating conditions have been met. Each unit has its own battery so the launchers can operate without any power cables running between them.
 
-Izaac and George: mechanical interfaces}
-
-\prompt{%
-  \begin{itemize}
-    \item Overall architecture and subsystem roles.
-    \item Mechanical, power, and data interfaces.
-    \item System diagram and interface specifications.
-  \end{itemize}
-}
-
-{
-  \small
-  \begin{tabularx}{\linewidth}{@{}Y Y Y@{}}
-    \toprule
-    Interface & Required specification & Responsible authors \\
-    \midrule
-    Feeder to shooter & Drop position, clearance, ball envelope, pitch/yaw interference & Izaac / George \\
-    Shooter to base & Bearing, gear alignment, reaction loads and cable motion & George / Jarryd \\
-    Sensors and actuators to controller & Supply, signal levels, connectors, pinout and fault states & Jarryd / Ali \\
-    Vision to local control & Units, frames, target limits, shot IDs, timing and acknowledgements & Ali / Jarryd \\
-    Battery to repeated units & Per-unit demand, central shared load and charging access & Jarryd / Ali \\
-    \bottomrule
-  \end{tabularx}
-}
+The primary mechanical interfaces are the ball transfer from the feeder to the shooter and the mounting of both the feeder and the shooter to the frame. It's absolutely vital that these interfaces maintain alignment and provide clearance over the full aiming range. The electrical and software interfaces are what link the shot command to motor operation and sensor feedback, enabling the selected launcher to report ready prior to release. The following sections go into detail regarding these subsystems and interfaces.

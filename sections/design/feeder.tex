@@ -67,15 +67,36 @@ Figure~\ref{fig:railing_piece} shows another perspective of the design, highligh
 
 \subsubsection{Staging and single-ball release}
 
-There is a upper gate the blocks the ball from entering the staging area and the ball continues to rotate with the carousel. Inside the staging area are IR break beam sensors which break connection when a ball is inside the staging area. When the link between sensors is broken, the upper gate is commanded close. The bottom gate is in charge of releasing the ball into the feeder and is controlled by the Raspberry Pi. Once the bottom gate is commanded to open, the sensors connect again, and once the bottom gate is closed again the upper gate is commanded open until the connection between the sensors breaks again.
+An upper gate blocks balls from entering the staging area, so while it is closed the balls continue to rotate with the carousel. Inside the staging area, a pair of IR break-beam sensors detects when a ball is present, since the ball interrupts the connection between them. When the link is broken, the upper gate is commanded to close. The bottom gate releases the ball into the feeder and is controlled by the Raspberry Pi. Once the bottom gate is commanded to open, the ball leaves and the sensors reconnect. When the bottom gate closes again, the upper gate is commanded to open until the connection between the sensors breaks again.
 
-Here is section cut of the staging area:
+Figure~\ref{fig:Staging_Section_Cut.png} shows a section cut of the staging area.
 
-Both gates are controlled by FEETECH FT5320M positional servo motors. The upper gate mechanism is simple, the motor is propped up so the shaft faces the upwards and is held down by a 3D printed holder. The motor shaft directly connects the motor and gate. The bottom gate mechanism is more complicated, the motor lays on its side and the motor shaft is parallel to the horizontal plane. Connected to the end of the motor shaft is a bevel gear mechanism which converts the motion from a horizontal rotation to a vertical rotation. The second bevel pinion is supported above by a bearing attached to a support. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=.81\linewidth]{figures/Staging_Section_Cut.png}
+\caption{Section cut of the staging area}
+\label{fig:Staging_Section_Cut.png}
+\end{figure}
 
-Below is a figure that helps with the visualization of how this works:
+Both gates are driven by FEETECH FT5320M positional servo motors. The upper gate mechanism is simple: the motor is mounted upright with its shaft facing upward and is held down by a 3D printed holder, and the shaft connects directly to the gate.
 
-The main staging area unit is a hallowed out cylinder with a few cuts to allow for the bottom gate to come through and a couple more smaller cuts for the mounting of the IR break beam sensors. The unit is mounted to the bottom staging area support which sits on top of the upper base of the entire system. 
+The bottom gate mechanism is more complicated. The motor lies on its side, with its shaft parallel to the horizontal plane. A bevel gear mechanism on the end of the shaft converts this horizontal rotation into a vertical one, and the second bevel pinion is supported by a bearing mounted to a support above it. Figures~\ref{fig:Staging_2.png} and~\ref{fig:Bevel_Mechanism.png} help visualize how this works.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.81\linewidth]{figures/Staging_2.png}
+\caption{Section cut of the staging unit}
+\label{fig:Staging_2.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.81\linewidth]{figures/Bevel_Mechanism.png}
+\caption{Section cut of the bevel mechanism}
+\label{fig:Bevel_Mechanism.png}
+\end{figure}
+
+The main staging unit is a hollowed-out cylinder with a few cuts that allow the bottom gate to pass through, and a couple of smaller cuts for mounting the IR break-beam sensors. The unit is mounted to the bottom staging area support, which sits on top of the upper base of the entire system.
 
 \prompt{%
   \begin{itemize}

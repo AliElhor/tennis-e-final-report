@@ -38,6 +38,39 @@
   \end{longtable}
 }
 
+% Preamble: \usepackage{longtable,booktabs,array}
+% Optional shading: \usepackage[table]{xcolor}
+
+\small
+\begin{longtable}{@{}p{.08\linewidth}p{.26\linewidth}p{.08\linewidth}p{.12\linewidth}p{.12\linewidth}p{.17\linewidth}@{}}
+  \caption{Costed bill of materials.}\\
+  \toprule
+  ID & Part / supplier SKU & Qty. & Unit CAD & Total CAD & Status/quote date \\
+  \midrule
+  \endhead
+
+  % ---------- Group 1 ----------
+  \multicolumn{6}{@{}l}{\textbf{Ball Storage/Feeder and Camera}} \\
+  \midrule
+  F-01 & NEMA 17 stepper motor, SKU ... & 1 & 18.50 & 18.50 & Purchased \\
+  F-02 & FEETECH FT5320M servo & 2 & 42.00 & 84.00 & Quoted, 2026-12-01 \\
+  F-03 & Arducam IMX296 camera & 1 & 0.00 & 0.00 & Quoted \\
+
+  % ---------- Group 2 ----------
+  \midrule
+  \multicolumn{6}{@{}l}{\textbf{Shooter}} \\
+  \midrule
+  S-01 & Flywheel motor, SKU ... & 2 & 0.00 & 0.00 & Quoted \\
+
+  % ---------- Group 3 ----------
+  \midrule
+  \multicolumn{6}{@{}l}{\textbf{Base and Electronics}} \\
+  \midrule
+  B-01 & Raspberry Pi, SKU ... & 1 & 0.00 & 0.00 & Purchased \\
+
+  \bottomrule
+\end{longtable}
+
 
 \section{Morphological chart and full decision matrices}
 \label{app:matrix}

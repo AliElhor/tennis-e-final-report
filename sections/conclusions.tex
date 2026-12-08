@@ -1,25 +1,50 @@
 \section{Conclusions and recommendations}
-
-\owner{Unassigned in the supplied allocation; agree a lead}
-
+\label{sec:conclusions}
 
 \subsection{Conclusions}
 
-\prompt{%
-  \begin{itemize}
-    \item Response to the original problem and need.
-    \item Main design outcomes and supporting evidence.
-    \item Requirements met and remaining limitations.
-  \end{itemize}
-}
+Tennis-E is designed to support independent tennis practice by responding to player shots and varying the location of subsequent shots. The system has three fixed launchers, each equipped with dedicated feeding, shooting, electrical, and control subsystems. A central camera and a Raspberry Pi will determine the next shot based on the player's return and the selected practice mode.
 
+The detailed design specifies the integration of the various subsystems. Ball storage and staging takes place between shots and there are independent flywheel drives as well as pitch and yaw mechanisms to provide precise control of the launch conditions. The electrical and comms architecture will link the shot planning to the local motor control and sensor feedback.
+
+The simulation results show the shooter is capable of guiding and launching a staged ball. At the pose in question, wheel speeds of 5000, 7500 and 10,000 rpm gave predicted exit speeds of 59.0, 74.1 and 81.7 km/h respectively. The observed differences in speed loss between the wheels is consistent with the use of individual motors and encoder feedback. This is the basis upon which the physical launcher will be tested and calibrated in the coming weeks, including the determination of the lower bound of the intended 40-80 km/h range.
+
+The analysis has established the operating limits which will be used to inform the implementation. Further work is required to establish whether the 0.5s flywheel speed change target is achievable within the motor current limits. Battery calculations suggest 32-40 minutes of operation at average loads of 250-200W, with the actual run time to be confirmed by actual demand measured during practice.
+
+The combined design and analysis form the basis for building a prototype. The next stage will be to establish how well the assembled system performs in terms of shot consistency and placement, ball feeding, and response time.
 
 \subsection{Recommendations and next steps}
 
-\prompt{%
-  \begin{itemize}
-    \item Recommended next steps.
-    \item Reasons and priorities.
-    \item Expected outcomes or completion criteria.
-  \end{itemize}
-}
+The next stage is to build the launchers and validate the assumptions that went into the design analysis. The project schedule (Section~\ref{sec:management}) details the schedule for this work. The following priorities define the areas to be investigated and how the results will feed into further development.
+
+\subsubsection{Flywheel and launch performance}
+
+Component testing scheduled for late January will evaluate both RedLine motors and the RoboClaw using the intended battery and rotating load. Measurements will include acceleration, recovery following a shot, supply-voltage drop, and component temperatures. The outcomes will determine whether the planned drive system can achieve the speed-change requirement within the specified current limits.
+
+A single launcher assembly will be used to compare the measured exit speeds and wheel speed losses with the simulation results. The trials will include different ball conditions and multiple feeds to assess the effect of grip, compression and staging on consistency. If performance doesn't meet expectations then the results will be used to tweak the drive settings, wheel design or preparation strategy prior to rolling out the design on all three launchers.
+
+\subsubsection{Aiming accuracy and feeding reliability}
+
+Testing in January will also look at pitch and yaw movement with the full load and spinning flywheels. The measurements to be taken will be positioning error, homing repeatability, backlash and missed step behaviour over the operating range. Repeated feeding trials will confirm that the gates stage and release one ball at a time with no jams and no need for any manual intervention.
+
+The results will be used to establish the appropriate movement limits and gate times prior to integration in February. Court testing later in the month will be used to calibrate the relationship between wheel speeds, aim angles and first bounce placement.
+
+\subsubsection{Power system and fault testing}
+
+Before full-speed operation, the team will test the braking clamp and resistor during speed reduction and battery isolation. The team will also check emergency-stop operation, ball retention on power loss, communication timeouts and the restart sequence.
+
+The actual current demand, supply voltage stability, and component temperatures will be established through electrical measurements taken during component testing and repeated shot trials. The runtime testing in February will indicate whether the battery capacity meets the practice-duration target, particularly for the centre launcher with its extra camera and Raspberry Pi load.
+
+\subsubsection{Vision performance and system integration}
+
+Following model training and evaluation through mid to late January, the team will evaluate player-region and return-region accuracy using the recordings kept separate from development. Evaluation will also measure missed returns, false triggers and processing time on the Pi.
+
+In February, integration will connect these outputs into the full shot sequence (starting with one launcher and progressing to all three). End-to-end tests will be run to measure the time from the defined observation event to ball exit and will confirm that no delayed or duplicate commands will result in an unintended releases. This process will determine whether vision, communication, and launcher preparation can operate together within the response time requirement.
+
+\subsubsection{Design refinement and final verification}
+
+Changes introduced as a result of the February court testing will be aimed at meeting the remaining requirements and resolving the issues which were most detrimental to reliable operation. Verification in March will involve repeating the relevant tests following the implementation of these changes and recording the performance achieved.
+
+The drawings, schematics, software and bill of materials will be updated throughout assembly and testing to reflect the actual installed hardware. The final budget will be based on actual component and manufacturing costs, shipping and taxes, enabling the final system to be evaluated in terms of both its performance and its affordability.
+
+
