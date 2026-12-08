@@ -1,4 +1,4 @@
-\subsection{Engineering analysis and component selection}
+\section{Engineering analysis and component selection}
 \label{sec:analysis}
 
 \owner{Ali; obtain geometry/load inputs from Izaac and George and electrical ratings from Jarryd}
@@ -12,7 +12,7 @@
 }
 
 
-\subsubsection{Ball characterization and contact model}
+\subsection{Ball characterization and contact model}
 
 The flywheel sizing calculation depends on the angular momentum transferred from each wheel as the ball passes through the launcher. As the wheels squeeze the ball, its resistance to deformation determines the normal force at each contact. Friction can then transmit a tangential force that accelerates the ball and slows the wheel. Using the same ball dimensions, mass and wall properties in the test fixtures and the Fusion launcher model allowed each benchmark to address a different aspect of the shot. Rebound height indicated how much energy the ball returned after impact, while compression between plates more closely represented the opposing loads imposed by the wheels.
 
@@ -33,7 +33,7 @@ To capture this loss, the revised wall model assigned each mesh edge a tensile f
 
 Figure~\ref{fig:ball-plate-cycle} shows why a single stiffness value would be misleading. At 20 mm of closure, the fitted model gave 284 N on loading and 219 N on unloading, close to the experimental readings of 300 and 225 N. At 10 mm it gave only 87 N on loading against about 135 N experimentally. The simulated cycle dissipated approximately 0.84 J, compared with about 1.12 J estimated from the published curve. As an independent low-speed check, dropping the same model from 2.54 m produced a 2.01 m rebound, 0.54 m above the upper limit of the ITF Type 2 range~\cite{itfball}. Agreement in both force magnitude and the difference between loading and unloading at 20 mm supported using the shell to estimate wheel loads. The shallow-compression error, excessive rebound and unmeasured friction between felt and wheel surface limit the precision of the predicted exit speeds.
 
-\subsubsection{Flywheel dynamics, exit speed and motor selection}
+\subsection{Flywheel performance and motor selection}
 
 The first launcher fixture isolated the effect of compression by varying the spacing between two cylindrical wheels whose centres remained fixed during each shot. The subsequent release model incorporated the wheel contact surfaces and seven fixed guide or support surfaces from Fusion, including the feed elbow and shoe. This geometry allowed the upper wheel to engage the ball before it reached the lower wheel. Each run began with the ball at rest in the centre of the inlet and both wheels at the same prescribed speed. Both wheels then coasted freely, so the change in shaft speed reflected the angular momentum lost during contact. The model used a nominal mass of 233.8 g per wheel and an assumed sliding friction coefficient of 0.6 at the wheel and guide contacts~\cite{tenniseruns}.
 
@@ -61,7 +61,7 @@ A late change in requested shot speed governs a different load case. Acceleratin
 The design pairs two RedLines with a RoboClaw 2x30A. Interpolating between the motor's 3.8 A free current and 130 A stall current gives approximately 54 A of motor current per wheel at 0.279 N\,m~\cite{redline}. This exceeds the driver's nominal 30 A per-channel figure. The allowable transient duration, programmed current limit and loaded voltage of the 11.1 V nominal pack determine whether the installed pair can achieve the half-second command. The selection therefore requires a simultaneous two-channel ramp test. The 54 A figure describes motor current, whereas battery current depends on PWM duty and losses.
 
 
-\subsubsection{Pitch, yaw and feeder sizing}
+\subsection{Pitch, yaw and feeder sizing}
 
 The positioning study prescribed a smooth rest-to-rest move from the centre to either limit with the other axis held fixed. The sizing case allows 0.40 s for motion and reserves 0.10 s for settling. Fusion pitch limits of $10^\circ$ and $65^\circ$ give a $27.5^\circ$ leg. At the upper limit the predicted gravitational holding load reaches 0.996 N\,m at the arm. A 15 mm pitch-radius pinion driving an approximately 100 mm pitch-radius sector gives a 6.67:1 reduction. With an allowance for 36.1 g of unlocated mass, 85\% mesh efficiency and a 1.5 torque margin, the resulting selection criterion is 0.28 N\,m through 145 rpm at the pinion, including holding at rest. The proposed 12 V 5840 worm gearmotor must meet this criterion at its gearbox output. Meeting this criterion depends on the chosen gear ratio, the speed under load and the duration for which the motor can hold the arm without overheating.
 
@@ -70,18 +70,238 @@ The yaw ring and pinion give a 7:1 reduction. For a $26^\circ$ move in 0.50 s, r
 
 Feeder indexing is a separate load case. Its required torque under a loaded reservoir and its jam behaviour remain to be measured.
 
-\subsubsection{Battery energy, current and converter sizing}
+\subsection{Electrical power requirements}
+\label{sec:electrical-calculations}
 
-\prompt{%
-  \begin{itemize}
-    \item Load cases, duty cycles, and assumptions.
-    \item Energy, current, and converter calculations.
-    \item Selection rationale and operating margins.
-  \end{itemize}
-}
+The power system is designed for one launcher because each unit has its own battery. The centre launcher has the highest electrical load, as it also supplies the Raspberry Pi and camera. 
+
+Two main conditions were considered when doing power calculations. The first was the average consumption over a practice session, which determines runtime. The second was short periods of high demand, which determined the required current capacity of the drivers, converters and wiring. The calculations use the selected 3S, 15 Ah battery, a conservative usable-energy allowance, and the load assumptions identified below. 
+
+\subsubsection{Battery capacity and estimated runtime}
+
+The nominal energy stored in one battery pack is
+\begin{equation}
+  E_{\mathrm{nom}}
+  = V_{\mathrm{nom}} C
+  = (11.1\,\mathrm{V})(15\,\mathrm{Ah})
+  = 166.5\,\mathrm{Wh}.
+  \label{eq:battery-energy}
+\end{equation}
+When doing planning an allowance of 80\% of nominal energy was used, leaving a reserve for variation in usable capacity. This gives
+\begin{equation}
+  E_{\mathrm{use}}
+  = 0.80 E_{\mathrm{nom}}
+  = 133.2\,\mathrm{Wh}.
+\end{equation}
+Converter and motor-driver losses are included in the battery-side load, so they are not applied again as a second efficiency factor in the runtime calculation.
+
+For average battery power $\overline{P}_{\mathrm{batt}}$, the estimated operating time is
+\begin{equation}
+  t_{\mathrm{run}}
+  = \frac{E_{\mathrm{use}}}{\overline{P}_{\mathrm{batt}}},
+  \label{eq:battery-runtime}
+\end{equation}
+where time is in hours when energy is in watt-hours. Table~\ref{tab:runtime-estimate} shows how runtime changes with assumed average load.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Estimated runtime per launcher at assumed average battery loads.}
+  \label{tab:runtime-estimate}
+  \begin{tabular}{@{}rrr@{}}
+    \toprule
+    Average battery power & Current at 11.1 V & Estimated runtime \\
+    \midrule
+    200 W & 18.0 A & 40.0 min \\
+    250 W & 22.5 A & 32.0 min \\
+    300 W & 27.0 A & 26.6 min \\
+    400 W & 36.0 A & 20.0 min \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+To reach 30 minutes, average consumption must remain below approximately $133.2/0.5=266.4$ W. Reaching 40 minutes requires approximately $133.2/(40/60)=199.8$ W or less. Equivalently, the required capacity for a specified duration is
+\begin{equation}
+  C_{\mathrm{req}}
+  = \frac{\overline{P}_{\mathrm{batt}}\,t_{\mathrm{req}}}
+         {0.80 V_{\mathrm{nom}}}.
+\end{equation}
+At 250 W, a 30-minute session requires 14.1 Ah, while a 40-minute session requires 18.8 Ah. The selected 15 Ah pack therefore supports the proposed 30--40 minute range only if the measured average load is sufficiently low. All three packs together store 499.5 Wh nominally, but energy is not shared between launchers. The centre unit may reach its discharge limit first because it also powers the vision computer.
+
+\subsubsection{Power converter sizing}
+
+The motor drivers receive power directly from the battery through the switched motor supply. The remaining components need lower, regulated voltages. 6 V is required for the chute servos and 5 V for the sensors and microcontrollers. The centre launcher also has a separate 5 V converter for the Raspberry Pi and camera.
+
+Each converter must supply enough current to its connected components. Its current draw from the battery is different from its output current because it reduces the voltage. Accounting for converter efficiency, the battery current is
+\begin{equation}
+  I_{\mathrm{in}}
+  = \frac{V_{\mathrm{out}} I_{\mathrm{out}}}
+         {V_{\mathrm{batt}} \eta},
+  \label{eq:converter-input}
+\end{equation}
+where $V_{\mathrm{out}}I_{\mathrm{out}}$ is the power delivered to the components and $\eta$ is the converter efficiency.
+
+The calculations use a battery voltage of 10.5 V to represent operation below the pack's nominal voltage. A converter efficiency of 85\% is based upon the manufacturers' published typical ranges, although actual efficiency depends on voltage and load~\cite{pololu6vreg,pololu5vlogic,pololupireg}.
+
+At 6 V, each FT5320M servo has a specified rated current of 0.8 A. Both servos operating at this load would therefore require 1.6 A from the 6 V converter. Adding a 25\% allowance gives a continuous output requirement of
+\begin{equation}
+  I_{\mathrm{servo,design}}
+  = 2(0.8)(1.25)
+  = 2.0\,\mathrm{A}.
+\end{equation}
+This allowance provides room for variation in operating load.
+
+A servo draws more current if its movement is blocked. The specified stall current is 2.3 A per servo at 6 V~\cite{ft5320mdatasheet}. If both gates become blocked at the same time, the combined current and power demand would be
+\begin{equation}
+  I_{\mathrm{servo,stall}}
+  = 2(2.3)
+  = 4.6\,\mathrm{A},
+  \qquad
+  P_{\mathrm{servo,stall}}
+  = 6(4.6)
+  = 27.6\,\mathrm{W}.
+\end{equation}
+Using Equation~\ref{eq:converter-input}, this corresponds to a battery current of
+\begin{equation}
+  I_{\mathrm{servo,in}}
+  = \frac{27.6}{10.5(0.85)}
+  = 3.09\,\mathrm{A}.
+\end{equation}
+The converter therefore needs to supply 4.6 A at its 6 V output during this fault case, while drawing approximately 3.09 A from the higher-voltage battery. 
+
+The selected D36V50F6 converter supplies the servo branch. Its advertised 5.5 A output rating applies at a 36 V input; available continuous current varies with input voltage and cooling conditions~\cite{pololu6vreg}. Testing with the actual battery and gates will check that the supply remains stable during normal movement and short periods of increased load.
+
+A 1.0 A allowance is assigned to the 5 V supply for the ESP32-S3 board, input expander and sensors. This is an estimated design budget that will be checked during testing. It gives 
+\begin{equation}
+  P_{\mathrm{logic}}
+  = 5(1.0)
+  = 5.0\,\mathrm{W},
+  \qquad
+  I_{\mathrm{logic,in}}
+  = \frac{5.0}{10.5(0.85)}
+  = 0.56\,\mathrm{A}.
+\end{equation}
+Adding a 25\% allowance means the converter must provide at least 1.25 A continuously at 5 V. The selected D36V50F5 converter supplies this branch, and its output will be checked with the sensors and wireless communication active~\cite{pololu5vlogic}.
+
+The centre launcher uses a dedicated D24V90F5 converter for the Raspberry Pi 5, camera and associated peripherals. A combined 5 V, 5 A budget is used for this branch, consistent with the Raspberry Pi's full-power supply requirements~\cite{raspberrypi5power}. The corresponding output power and battery current are
+\begin{equation}
+  P_{\mathrm{Pi}}
+  = 5(5)
+  = 25\,\mathrm{W},
+  \qquad
+  I_{\mathrm{Pi,in}}
+  = \frac{25}{10.5(0.85)}
+  = 2.80\,\mathrm{A}.
+\end{equation}
+The 25 W value is for sizing purposes only. The Pi and camera may not continuously consume this amount.
+
+The D24V90F5 is selected for this supply, with its usable current capacity depending on input voltage and temperature~\cite{pololupireg}. The USB-C connection must also support the required power and allow the Pi to recognize the supply correctly. Testing will check the voltage at the Pi while the camera and image-processing software are running.
+
+Table~\ref{tab:converter-sizing} summarizes the load cases. The output current is the current supplied to the components; the battery input is the current drawn from the 10.5 V battery at the assumed 85\% efficiency.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Converter load cases at 10.5 V battery voltage
+    and 85\% efficiency.}
+  \label{tab:converter-sizing}
+  \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+    \toprule
+    Load case & Supply & Output current
+      & Output power & Battery current \\
+    \midrule
+    Two servos at rated load
+      & 6 V & 1.60 A & 9.6 W & 1.08 A \\
+    Two servos stalled
+      & 6 V & 4.60 A & 27.6 W & 3.09 A \\
+    Local electronics budget
+      & 5 V & 1.00 A & 5.0 W & 0.56 A \\
+    Pi and camera budget
+      & 5 V & 5.00 A & 25.0 W & 2.80 A \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 
-\subsubsection{Regeneration, thermal checks and structural analysis}
+\subsubsection{Converter heating and protection}
+
+Some of the power drawn from the battery is lost as heat during conversion. This loss is estimated from
+\begin{equation}
+  P_{\mathrm{loss}}
+  = P_{\mathrm{out}}
+    \left(\frac{1}{\eta}-1\right).
+  \label{eq:converter-loss}
+\end{equation}
+For example, supplying the Pi branch's full 25 W budget
+at 85\% efficiency produces
+\begin{equation}
+  P_{\mathrm{loss,Pi}}
+  = 25\left(\frac{1}{0.85}-1\right)
+  = 4.41\,\mathrm{W}.
+\end{equation}
+The same calculation gives 4.87 W for the servo stall case and 0.88 W for the local electronics budget.
+
+These values describe heat generation at the stated loads, rather than the temperatures the converters will reach. Temperature also depends on airflow, mounting and enclosure conditions. Loaded testing will check that the converters maintain their output voltages without overheating.
+
+Each converter branch has a planned 5 A fuse on its battery input. These fuses are compared with the battery-side currents in Table~\ref{tab:converter-sizing}, rather than the output currents. Protection checks must also account for start-up current, fuse operating characteristics and the current capacity of the wiring.
+
+\subsubsection{Current demand and power distribution}
+The battery and main wiring must support the combined demand of the motors and electronics. The current budget uses the selected limits of 30 A for each flywheel motor and 5 A for the pitch motor.
+
+The motor controllers adjust motor power using pulse-width modulation (PWM). As a result, motor current is not always equal to the current drawn from the battery. Battery current generally increases as the controller applies power for a greater proportion of each switching cycle~\cite{roboclawmanual}. For this calculation, the full motor-current limits are included to represent a high-demand condition rather than normal average consumption.
+
+An additional 2 A of battery current is allowed for each stepper-motor branch. This is a planning allowance rather than a measured value. The DRV8825 regulates current in the motor windings, so its battery demand cannot be found by simply adding the winding currents~\cite{pololudrv8825}. Loaded yaw and feeder tests will check this allowance.
+
+The centre launcher also supplies the chute servos, local electronics, Raspberry Pi and camera. Using the battery-side currents calculated in the previous section gives
+\begin{equation}
+  \begin{split}
+    I_{\mathrm{total}}
+      &= I_{\mathrm{flywheels}}
+       + I_{\mathrm{pitch}}
+       + I_{\mathrm{steppers}} \\
+      &\quad + I_{\mathrm{servos}}
+       + I_{\mathrm{electronics}}
+       + I_{\mathrm{Pi}} \\
+      &= 2(30)+5+2(2)+3.09+0.56+2.80 \\
+      &= 75.45\,\mathrm{A}.
+  \end{split}
+  \label{eq:bus-current-budget}
+\end{equation}
+The outer launchers do not supply the Raspberry Pi and camera, so their corresponding allowance is
+\begin{equation}
+  I_{\mathrm{outer}}
+  = 75.45-2.80
+  = 72.65\,\mathrm{A}.
+\end{equation}
+
+An 80 A target is used to size the main power-distribution path. This is approximately 6\% above the centre launcher's calculated allowance, leaving limited room for additional losses and small loads. It represents a high-demand sizing case, not the average current used to estimate battery runtime.
+
+The battery leads, connectors, distribution block and contactor must support the expected current without excessive heating or voltage drop. The planned 80 A main fuse protects the wiring against excessive current, but its rating alone does not
+establish the current capacity of the other components. The distribution layout is shown in Appendix~\ref{app:electrical}.
+
+Wire resistance causes both a voltage drop and heat generation. For an illustrative main power path with 1 m of total 8 AWG copper wire, including the positive and return conductors, the resistance is approximately
+$2.06\,\mathrm{m\Omega}$. At the 80 A design target,
+the voltage drop is
+\begin{equation}
+  \Delta V
+  = IR
+  = 80(0.00206)
+  \approx 0.165\,\mathrm{V}.
+\end{equation}
+The power lost as heat in that wire is
+\begin{equation}
+  P_{\mathrm{wire}}
+  = I^2R
+  = 80^2(0.00206)
+  \approx 13.2\,\mathrm{W}.
+\end{equation}
+
+These values exclude losses in connectors and terminals. They show why the high-current wiring should be kept short and connections made securely. The final wiring checks will also consider insulation, routing and temperature during
+loaded operation.
+
+
+
+\subsection{Regenerative braking}
 
 \prompt{%
   \begin{itemize}
@@ -92,7 +312,7 @@ Feeder indexing is a separate load case. Its required torque under a loaded rese
 }
 
 
-\subsubsection{Timing budget and model limitations}
+\subsection{System response time}
 
 \prompt{%
   \begin{itemize}

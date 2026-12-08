@@ -1,18 +1,85 @@
+\clearpage
 \section{Alternative solutions and design selection}
 
 
-\subsection{Proposed Designs}
+%\subsection{Proposed designs}
 \label{subsec:proposed_designs}
 
-\owner{Izaac}
+% Requires \usepackage{enumitem} only if you want to tweak list spacing (optional).
+% Adjust \subsection to \section / \subsubsection to match your report's heading level.
 
-\prompt{%
-  \begin{itemize}
-    \item Functions addressed by each alternative.
-    \item Overview of the concepts considered.
-    \item Advantages, limitations, and comparable sketches.
-  \end{itemize}
-}
+The proposed designs were developed differently from most groups. Rather than settling on a single idea per subsystem, two candidate designs were first created for each of three subsystems: the shooting position, the shooting mechanism, and the detection method. Each pair was then compared, and the pros and cons of every design were identified.
+
+\subsection{Proposed Designs}
+
+\subsubsection{Shooting Position}
+
+\textbf{Dynamic robot:} The first design was inspired by Acemate. The robot would move laterally along the baseline, following the movement of the tennis ball. Unlike Acemate's product~\cite{acemate}, this design would be limited to lateral movement and would not attempt to catch the ball. A downward-facing camera would detect the baseline, and mecanum wheels mounted to the bottom of the robot would allow it to correct for misalignment as it moves. Each wheel would require its own motor to enable this error-correcting motion.
+
+\textbf{Three stationary robots:} The second design uses three separate, stationary robots placed along the baseline at the left boundary, the center of the court, and the right boundary. The center robot acts as the master, sending commands over a wireless or wired connection to tell the others when to shoot and where to aim.
+
+\subsubsection{Shooting Mechanism}
+
+\textbf{Dual flywheel:} In the first design, the ball is fed between two fast-spinning wheels, one above and one below it. The wheels compress the ball and launch it using friction. Because each wheel is driven by its own motor, spin can be applied to the ball: if the bottom wheel spins faster than the top, the ball receives backspin, and if the top wheel spins faster, it receives topspin.
+
+\textbf{Spring-loaded piston:} The second design works similarly to a pinball plunger and was inspired by an YouTube video~\cite{springloaded}. A motor attached to a lead screw draws a spring back, and a second motor releases the spring from the lead screw. A block on the end of the spring then drives into the ball and launches it out of the robot.
+
+\subsubsection{Detection Method}
+
+\textbf{Camera:} The first design mounts a camera on top of the robot, facing the player. By combining image processing techniques with a neural network, the system would detect the ball's position and predict where it will land. This would let the robot shoot at approximately the same time a person would return the ball naturally.
+
+\textbf{Doppler radar:} The second design uses a pair of Doppler radars mounted on either side of the robot. They cannot determine the ball's position, but they can accurately measure its speed in close proximity. Using this speed estimate, a rough estimate of when the ball passes the robot can be made.
+
+\subsection{Comparison of Designs}
+
+\subsubsection{Shooting Position}
+
+The main appeal of the dynamic robot is that it can follow the ball and return it from a very similar position, which would make a rally feel realistic. However, it is considerably more complex to implement, for three reasons:
+
+\begin{itemize}
+    \item Tennis is fast-paced, so the robot must decide immediately which direction to move and then travel quickly across the baseline.
+    \item Since a variable shooting position was a requirement, the shooting mechanism would also need to pitch and yaw while the robot is moving laterally.
+    \item The robot would need constant error checking to stay aligned with the baseline and avoid frequent recalibration.
+\end{itemize}
+
+The three stationary shooters would not feel as realistic, but they are much less complex to fabricate and implement. Their main drawback is that three shooters must be built, which is not necessarily difficult but takes more time and money.
+
+\subsubsection{Shooting Mechanism}
+
+The dual flywheel offers one major advantage that the piston mechanism cannot: spin. If the controls perform as expected, it should also produce more accurate shots. Because the flywheels spin so quickly, even a 100~RPM change creates a small, controllable difference between shots, whereas the spring-loaded mechanism would need to be far more precise to achieve the same fine adjustments.
+
+The result is not an overwhelming win for the flywheels, though:
+
+\begin{itemize}
+    \item \textbf{Power consumption:} Spinning a motor at 8000~RPM and holding that speed consumes much more power than the spring-loaded mechanism, so on the same battery the dual-flywheel shooter would have significantly less playing time.
+    \item \textbf{Recovery time:} The wheel speed drops with each shot. The size of the drop depends on the flywheel design and motor selected, but the recovery time may limit how quickly the pace of a rally can change.
+    \item \textbf{Pace control:} A spring-loaded mechanism could start a rally slowly and follow with a very fast shot, whereas a rally with the dual flywheels would take a little longer to build up.
+\end{itemize}
+
+\subsubsection{Detection Method}
+
+The camera offers better tracking and would more reliably select the correct robot in the three-stationary-robot design. It can also detect the ball earlier, since Doppler radar only works reliably at close range~\cite{radartennis}, so the timing of the shot would be more realistic.
+
+The Doppler radar has advantages of its own:
+
+\begin{itemize}
+    \item \textbf{Lighting independence:} Unlike a camera, it is unaffected by lighting conditions, which is useful on very bright or very dim days.
+    \item \textbf{Lower processing demand:} It uses less energy, whereas a good prediction model for the camera would most likely involve a neural network that requires significant computing power.
+\end{itemize}
+
+\subsection{Combined Designs}
+\label{subsec:combined_designs}
+
+The subsystem designs were then combined to create four full designs, each including one design from every subsystem. The four full designs are shown below:
+
+%\prompt{%
+ % \begin{itemize}
+  %  \item Functions addressed by each alternative.
+   % \item Overview of the concepts considered.
+   % \item Advantages, limitations, and comparable sketches.
+  %\end{itemize}
+%}
+
 
 {
   \small
@@ -32,12 +99,11 @@
 \subsection{Decision matrix and selection rationale}
 \label{subsec:decision_matrix}
 
-A weighted decision matrix was used to compare the four design concepts presented in Section \ref{subsec:proposed_designs} against the main priorities of the project. Table~\ref{tab:selection} below summarizes the scores. Each desogm was rated on a five-point scale, where 1 represents poor performance, 3 represents moderate performance, and 5 represents strong performance. The ratings reflect the predicted strengths and limitations of each concept at the design stage.
+A weighted decision matrix was used to compare the four design concepts presented in Section \ref{subsec:combined_designs} against the main priorities of the project. Table~\ref{tab:selection} below summarizes the scores. Each design was rated on a five-point scale, where 1 represents poor performance, 3 represents moderate performance, and 5 represents strong performance. The ratings reflect the predicted strengths and limitations of each concept at the design stage.
 
-Rally realism received the highest weight at 30\% because the main objective of the project is to recreate aspects of a rally that are missing from fixed, programmed drills. Responding to the player's return and varying shot origin are therefore core to the system. Shot placement and control received 25\% because the design is only useful if the
-system can deliver shots consistently to the intended areas of the court.
+Rally realism received the highest weight at 30\% because the project's main objective is to recreate aspects of a rally missing from fixed, programmed drills. Responding to the player's return and varying shot origin are therefore core to the system. Shot placement and control received 25\% because the design is only useful if the system can deliver shots consistently to the intended areas of the court.
 
-Expected prototype cost received 20\%, reflecting the goal of making responsive practice more accessible to recreational players. Build and integration feasibility received 15\% because the design must be achievable with the team's available time and experience. Court setup and safety received 10\% to account for user convenience and general player safety deploying. This lower weight does not make safety optional: every concept must meet the safety constraints, regardless of its overall score.
+Expected prototype cost received 20\%, reflecting the goal of making responsive practice more accessible to recreational players. Build and integration feasibility received 15\% because the design must be achievable with the team's available time and experience. Court setup and safety received 10\% to account for users' convenience and general player safety during deployment. This lower weight does not make safety optional: every concept must meet the safety requirements, regardless of its overall score.
 
 
 
@@ -66,26 +132,24 @@ Expected prototype cost received 20\%, reflecting the goal of making responsive 
 
 Design A received the highest rally realism score of 5 because a mobile robot could change its position across the court, providing more variation in shot origin than fixed positions. Design B received a score of 4 because it keeps the shooters in main court positions (the left, centre, and right) but cannot reproduce the same range of movement as a mobile robot. Concepts C and D each received a score of 3. Design C's limited spin control reduces shot variety, while Design D's radar-based sensing was less suited to using both player and return positions to guide a rally.
 
-For shot placement and control, Design B received the highest score of 4.5. The dual flywheels provide control over launch speed and spin, while the fixed launched positions simplify aiming, calibration and recoil control. The camera also provides a way to locate both the player and the incoming return easily. Design D received a score of 5 becuase it keeps mainly the same arrangement as B, however using the radar for sensing would require more work to provide the necessary info required for shot selection. Design A received a score of 3 because counteracting momentum from the movement of the mobile robot's position would introduce additional aiming and calibration demands. Design C received a score of  2.5 because the piston shooting mechanism offers less control over speed and spin than the dual flywheel alternatives.
+For shot placement and control, Design B received the highest score of 4.5. The dual flywheels provide control over launch speed and spin, while the fixed launch positions simplify aiming, calibration and recoil control. The camera also makes it easy to locate both the player and the incoming return. Design D received a score of 5 because it keeps mainly the same arrangement as B; however, using the radar for sensing would require more work to provide the information required for shot selection. Design A received a score of 3 because counteracting momentum from the mobile robot's movement would create additional aiming and calibration demands. Design C received a score of 2.5 because the piston-shooting mechanism offers less control over speed and spin than the dual-flywheel alternatives.
 
-Design A received a score of 2 for build and integration feasibility because mobile positioning adds driving hardware, motion control, and coordination between travel and launching. The three stationary concepts each received a score 3. They avoid these movement requirements, but still require multiple launchers, reliable feeding, sensing, and coordinated firing. The equal scores reflect a similar overall level of integration effort, although the main challenges differ between concepts.
+Design A received a score of 2 for build and integration feasibility because mobile positioning adds driving hardware, motion control, and coordination between travel and launching. The three stationary concepts each received a score of 3. They avoid these movement requirements, but still require multiple launchers, reliable feeding, sensing, and coordinated firing. The equal scores reflect a similar overall level of integration effort, although the main challenges differ between concepts.
 
-Design C received the highest expected-cost score of 4 because its piston mechanism was considered a potentially simpler,
-lower-cost launch option. Designs B and D each received 3 because both require three complete dual-flywheel launcher
-units, and a high end camera and radar were of a similar price point. Design A received 2 because the mobile robot adds additional parts for controlling the robot's movement. These cost scores are estimates based off some research off parts from browsing online.
+Design C received the highest expected-cost score of 4 because its piston mechanism was considered a potentially simpler, lower-cost launch option. Designs B and D each received 3 because both require three complete dual-flywheel launcher units, and a high-end camera and radar were of a similar price point. Design A received 2 because the mobile robot adds additional parts for controlling the robot’s movement. These cost scores are estimates based on research from browsing online parts.
 
-For court setup and safety, Designs B, C, and D each received a score 3 because their fixed positions allow for a repeatable court setup, although all three units must be positioned and prepared. Design A received 2 because a moving robots introduces additional requirements for defining its travel area and preventing unintended movement near court users. It also requires safety mechanisms from running into players or other obstacles that may appear on the tennis court.
+For court setup and safety, Designs B, C, and D each received a score of 3 because their fixed positions allow for a repeatable court setup, although all three units must be positioned and prepared. Design A received a 2 because a moving robot adds requirements for defining its travel area and preventing unintended movement near court users. It also requires safety measures to prevent running into players or other obstacles that may appear on the tennis court.
 
 Overall, Design B received the highest weighted score because it combined responsive shot selection and controllable ball
 delivery with a stationary arrangement. It did not score highest in every category, but its advantages in rally realism and shot control outweighed the cost and assembly effort of using three launcher units.
 
 \subsection{Selected solution and accepted trade-offs}
 
-As identified in Section \ref{subsec:decision_matrix}, Design B had the overall highest score and thus was chosen to be the basis for the final design. The arrangement of three stationary launchers positioned near the baseline allows shots to come from the left, centre, or right side of the court without waiting for a launcer to move between positions. Each launcher can adjust its flywheel speeds, pitch, and yaw to vary the speed, spin, and placement of the tennis ball. The camera on the cetnre unit observes the player and incoming return, providing the necessary information needed to selected teh next launcher and target. Together, these functions allow the system to respond to the player's shots while offering more variation than a single stationary ball machine.
+As identified in Section \ref{subsec:decision_matrix}, Design B had the highest overall score and was chosen as the basis for the final design. The arrangement of three stationary launchers near the baseline allows shots from the left, centre, or right side of the court without waiting for a launcher to move between positions. Each launcher can adjust its flywheel speeds, pitch, and yaw to vary the speed, spin, and placement of the tennis ball. The camera on the center unit observes the player and incoming return, providing the necessary information needed to select the next launcher and target. Together, these functions allow the system to respond to the player’s shots while offering more variation than a single stationary ball machine. 
 
-The main trade-off is the need to build and operate three complete launcher units. Each require its own feeding and shooting mechanisms which increases the number of components to purchase, assemble and maintain. The units must also have reliable communication to ensure that the correct launhcer fires at the intended time. The tradeoffs of requiring additional hardware and coordination between launchers were accepted to avoid the movement and positioning requirements of a mobile robot. Using repeated launcher designs also allows the similar assembly and testing procedures to be applied across all three units.
+The main trade-off is building and operating three complete launcher units. Each requires its own feeding and shooting mechanisms, increasing the number of components to purchase, assemble, and maintain. The units must also have reliable communication to ensure that the correct launcher fires at the intended time. The tradeoffs of requiring additional hardware and coordination between launchers were accepted to avoid the movement and positioning requirements of a mobile robot. Using repeated launcher designs also allows the similar assembly and testing procedures to be applied across all three units. 
 
 Another tradeoff is that the fixed arrangement limits shot origin to three positions, so it cannot reproduce the full range of movement available with a mobile robot. This limitation was accepted because switching between the left, centre, and right positions still provides variation in shot origin without requiring a robot to travel, stop, and reposition before each shot. Fixed positions also make aiming and calibration more repeatable, reducing the control work needed to prepare the next shot.
 
-Camera sensing may be affected by lighting, motion blur, and obstructed views. These limitations were accepted because a camera can provide information about both the player and incoming ball within the same view, supporting return-region detection and competitive shot selection. The intended daylight operating conditions along with suitable camera placement and exposure settings, provide a way to manage the effects of poor conditions.
+Camera sensing may be affected by lighting, motion blur, and obstructed views. These limitations were accepted because a camera can provide information about both the player and incoming ball within the same view, supporting return-region detection and competitive shot selection. The intended daylight operating conditions, along with suitable camera placement and exposure settings, help manage the effects of poor conditions.
 

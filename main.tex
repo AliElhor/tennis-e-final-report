@@ -9,8 +9,10 @@
 \usepackage{graphicx,booktabs,tabularx,array,longtable}
 \usepackage{xcolor,pdfpages,amsmath}
 \usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
 
 \usepackage{float}
+\usepackage{pdfpages}
 
 \definecolor{draftgray}{HTML}{43576A}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
@@ -18,6 +20,20 @@
 % Set to \draftnotesfalse to hide prompts and owner labels.
 \newif\ifdraftnotes
 \draftnotestrue
+
+\usepackage{caption}
+\captionsetup[figure]{
+  skip=4pt,
+  font={small,stretch=1}
+}
+
+\usepackage{titlesec}
+\titleformat{\paragraph}[block]
+  {\normalfont\normalsize\bfseries}
+  {}{0pt}{}
+
+\titlespacing*{\paragraph}
+  {0pt}{1em}{0.4em}
 
 \newcommand{\prompt}[1]{%
   \ifdraftnotes
@@ -36,6 +52,7 @@
   \textit{[#1]}%
 }
 
+\setcounter{secnumdepth}{3}
 \setcounter{tocdepth}{2}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt plus 1pt}
@@ -74,11 +91,11 @@
       MTE 481\par
     }
 
-    \vspace{0.6cm}
-
+    \vfill
+   
     {\Large \teamname\par}
 
-    \vfill
+    \vspace{0.6cm}
 
     % One team member per line.
     {\large
@@ -103,11 +120,6 @@
   \addcontentsline{toc}{section}{Executive Summary}
   \input{sections/summary}
 
-  \ifdraftnotes
-    \clearpage
-    \input{sections/authoring}
-  \fi
-
   \clearpage
 
   {
@@ -116,8 +128,10 @@
     \tableofcontents
     \par
   }
-
+  
+  \clearpage
   \listoffigures
+  \clearpage
   \listoftables
   \clearpage
 
@@ -127,6 +141,8 @@
   \input{sections/problem}
   \input{sections/selection}
   \input{sections/design}
+  \input{sections/design/analysis}
+  \input{sections/verification}
   \input{sections/management}
   \input{sections/conclusions}
   \input{sections/teamwork}

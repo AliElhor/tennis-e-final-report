@@ -1,93 +1,128 @@
-\subsection{Electrical architecture and hardware interfaces}
+\subsection{Electrical system design}
+\label{sec:Electrical}
 
-\owner{Jarryd; coordinate implementation details with Ali}
+The electrical system supplies power to all hardware in the launcher and connects the motors, sensors, and controllers. Each launcher has its own battery, ESP32-S3 microcontroller, motor drivers, and power converter. The centre launcher also has the Raspberry Pi and camera. 
 
-\prompt{%
-  \begin{itemize}
-    \item Electrical architecture and subsystem requirements.
-    \item Component arrangement and hardware interfaces.
-    \item Schematics and selected component references.
-  \end{itemize}
-}
-
-{
-  \small
-  \begin{table}[htbp]
-    \centering
-    \caption{Proposed actuator and interface configuration per launcher.}
-    \label{tab:actuators}
-    \begin{tabularx}{\linewidth}{@{}p{.15\linewidth}Y Y@{}}
-      \toprule
-      Function & Motor / actuator & Driver and feedback \\
-      \midrule
-      Flywheels (2) & AndyMark 775 RedLine with encoder kits & One RoboClaw 2$\times$30 A; both encoder pairs terminate at the driver. \\
-      Pitch (1) & 5840-family 12 V worm motor; exact SKU unresolved & RoboClaw 2$\times$7 A, one channel used; proposed absolute angle sensor to ESP32. \\
-      Yaw (1) & SY42STH47-1684A NEMA 17 & DRV8825 STEP/DIR; proposed home/limit inputs. \\
-      Carousel (1) & SY42STH47-1684A NEMA 17 & Separate DRV8825 STEP/DIR; proposed index feedback. \\
-      Gates (2) & FEETECH FT5320M positional servos & Separate PWM signals; regulated 6 V servo rail. \\
-      \bottomrule
-    \end{tabularx}
-  \end{table}
-}
-
+At a high level, the Raspberry Pi handles image processing and runs the software that determines which launcher should fire and the required launch settings. Each ESP32-S3 receives the shot settings and controls its own aiming, flywheels and feeding systems accordingly. Motor drivers supply the current the motors need, while sensor inputs provide information about ball feeding/staging and the launcher’s angle. This separates the higher-current motor circuits from the controller’s signal connections. Each component of the electrical and hardware systems will be discussed in more detail within the subsections of Section \ref{sec:Electrical}. Detailed electrical schematics and the GPIO allocation are also provided in Appendix~\ref{app:electrical}.
 
 \subsubsection{Battery and power distribution}
 
-\prompt{%
-  \begin{itemize}
-    \item Power source and distribution arrangement.
-    \item Voltage rails, loads, wiring, and protection.
-    \item Power schematic and design rationale.
-  \end{itemize}
-}
+The proposed power source is one 3S, 15 Ah lithium polymer battery per launcher. Each pack has a nominal voltage of 11.1 V and reaches 12.6 V when fully charged. Separate batteries are used to avoid running power cables between the launchers and to allow slightly more freedom in launcher placement on the court. The batteries are also rechargeable, allowing users to charge them between training sessions.
 
+Battery power passes through a main fuse and a DC isolator before branching into different electrical paths. The fuse protects the main wiring against excessive current, while the isolator allows safe disconnection of the battery for maintenance. For the branching, power is divided between the electronics supply and the switched motor supply. Each branch has its own fuse, selected to suit its wiring and load, as shown in the power distribution schematic in Appendix~\ref{app:electrical}.
 
-\subsubsection{Emergency stop, braking and restart}
+The motor drivers receive power from the battery through the emergency-stop contactor. Their supply voltage changes as the battery discharges, so motor performance must be checked at lower battery levels as well as at full charge. The control settings must also account for the fully charged pack voltage being higher than the nominal 12 V motor rating.
 
-\prompt{%
-  \begin{itemize}
-    \item Stopping and restart behavior.
-    \item Hardware and software responsibilities.
-    \item Relevant fault conditions and verification.
-  \end{itemize}
-}
+DC-to-DC converters provide the lower voltages needed by the remaining hardware. The chute servos use a regulated 6 V supply, while the ESP32-S3 board uses a 5 V input supply. Its on-board regulator provides 3.3 V for the controller and compatible low-power inputs. The centre launcher has a dedicated 5 V converter for the Raspberry Pi 5, sized for the selected board and camera.
 
+The battery capacity is intended to meet the 30- to 40-minute operating time target. The actual duration will vary based on shot frequency, motor loading, and electronics power consumption, so it must be verified in real testing later. Battery sizing and load calculations are included in Section~\ref{sec:analysis}.
 
-\subsubsection{Communication protocols and signal interfaces}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]
+    {figures/TennisE_Power_Overview.pdf}
+  \caption{Battery power distribution for each launcher.}
+  \label{fig:electrical-power}
+\end{figure}
 
-\prompt{%
-  \begin{itemize}
-    \item Communication links and protocols.
-    \item Signal levels, addressing, and interface definitions.
-    \item Connection diagrams and configuration.
-  \end{itemize}
-}
+\subsubsection{Motor control and connections}
+
+Each launcher contains seven motors: two flywheel motors, a pitch motor, yaw and feeder steppers, and two chute servos. Each motor uses a different interface because it has different power and control requirements. Table~\ref{tab:motors} summarizes their connections. with detailed wiring shown in Appendix~\ref{app:electrical}.
 
 {
   \small
-  \begin{tabularx}{\linewidth}{@{}Y Y Y@{}}
+  \begin{longtable}{@{}p{.10\linewidth}p{.40\linewidth}p{.41\linewidth}@{}}
+    \caption{Actuators, drivers, and feedback connections per launcher.}
+    \label{tab:motors}\\
+
     \toprule
-    Connection & Protocol / signal & Purpose \\
+    Function & Motor & Driver and interface \\
     \midrule
-    Pi to centre ESP32-S3 & USB serial & Shot commands and status. \\
-    Centre to left/right ESP32-S3 & ESP-NOW proposed primary; Pi Wi-Fi hotspot alternative & Coordinate remote launchers without an external router. \\
-    ESP32 to flywheel RoboClaw & Dedicated UART packet serial & Targets, telemetry, faults and readiness. \\
-    ESP32 to pitch RoboClaw & Separate UART packet serial & Pitch motor effort and status. \\
-    ESP32 to DRV8825 drivers & STEP / DIR / active-low enable & Yaw and carousel motion. \\
-    ESP32 to gate servos & PWM & Gate positioning. \\
-    ESP32 to MCP23017 & 3.3 V I$^2$C; proposed address 0x20 & Additional home, limit and optional feedback inputs. \\
-    Pitch sensor / staging sensor & ADC / conditioned digital input & Measured angle and ball presence. \\
+    \endfirsthead
+
+    \toprule
+    Function & Motor & Driver and interface \\
+    \midrule
+    \endhead
+
+    Flywheels & Two AndyMark 775 RedLine brushed DC motors with encoder kits & One RoboClaw 2$\times$30 A controller; separate motor channels and encoder inputs. \\
+    Pitch & E-S Motor 5840WG-555PM-17-EN, 12 V; 17:1 internal reduction & One channel of a RoboClaw 2$\times$7 A controller; proposed angle feedback to the ESP32-S3. \\
+    Yaw & SY42STH47-1684A NEMA 17 stepper & DRV8825 driver with STEP, DIR, and enable signals. \\
+    Feeder & SY42STH47-1684A NEMA 17 stepper & Separate DRV8825 driver with STEP, DIR, and enable signals. \\
+    Chute gates & Two FEETECH FT5320M positional servos & Separate PWM signals from the ESP32-S3 and a regulated 6 V supply. \\
+
     \bottomrule
-  \end{tabularx}
+  \end{longtable}
 }
 
+Both flywheel motors connect to one RoboClaw 2$\times$30 A, with a separate channel for each wheel. Their encoders connect directly to the RoboClaw, which uses the measured speed to regulate each motor. The ESP32-S3 sends the required wheel speeds and reads back motor speed, current, and faults. This allows the two wheels to run at different speeds without the ESP32-S3 handling their speed-control loops.
 
-\subsubsection{Sensor interfaces and integration provisions}
+The selected pitch motor uses a 17:1 worm gearbox and drives the pitch pinion. Its rated output is 230 rpm at 0.981 N\,m; the listed 450 rpm is the no-load speed~\cite{espitchdatasheet}. The internal gearbox and the external 6.67:1 pitch gearing are separate reductions.
 
-\prompt{%
-  \begin{itemize}
-    \item Sensors, signal conditioning, and calibration.
-    \item Board connections and electrical compatibility.
-    \item Integration requirements and fault detection.
-  \end{itemize}
+One channel of the RoboClaw 2$\times$7 A controls the pitch motor, with a 5 A current limit. The motor's specified stall current is below 13 A and is not a continuous operating rating~\cite{espitchdatasheet,roboclawmanual}. A separate angle sensor measures the pitch position for the ESP32-S3. The motor's built-in incremental encoder is not used in the selected control arrangement, so its leads are left disconnected. Sensor calibration and current-limit performance will be checked during commissioning.
+
+\input{snippets/pitch_figure}
+
+The yaw and feeder steppers each use a DRV8825 driver. The ESP32-S3 sends step, direction, and enable signals, while the driver supplies current to the motor windings. Each motor's current limit and acceleration settings will be adjusted during testing to avoid overheating or missed steps.
+
+The chute servos have their own internal motor drivers. Each receives a PWM position command from the ESP32-S3 and power from the 6 V converter. The converter must support both servos moving at once, and gate travel must be set so the servos do not push against their mechanical stops. The motor-driver connections and actuator wiring are shown in Figure~\ref{fig:appendix-wiring}.
+
+\subsubsection{Emergency stop and circuit protection}
+
+The emergency stop opens a contactor that disconnects power from the motor drivers and servo supply. The electronics remain powered so the controller can report the fault and system status. Releasing the stop does not restart the motors; the system requires a deliberate reset before it can operate again.
+
+The flywheels may continue spinning after power is removed. The chute gates must therefore hold the stored ball in place during a power loss. The pitch mechanism must also hold its position safely. These behaviours will be tested on the assembled hardware.
+
+Slowing the flywheels can return energy to the motor supply and raise its voltage. A voltage clamp and dump resistor are included to absorb this energy. They remain connected on the motor side of the contactor so they can work when the battery is disconnected. Braking tests will verify that the clamp controls the supply voltage and that the resistor remains within its temperature limits.
+
+Fuses protect the wiring, while the motor drivers limit current to the motors. Fuse ratings, wire sizes, and connectors match the expected loads. Cell-level battery monitoring stops operation before a cell reaches its discharge limit, providing protection independently of any built-in pack electronics.
+
+\subsubsection{Controller communication}
+
+The Raspberry Pi connects to the centre ESP32-S3 through USB serial. The centre controller then communicates with the outer launchers via ESP-NOW, while also controlling its own launcher. This avoids the need for an external router at the court. A Wi-Fi network hosted by the Raspberry Pi provides an alternative configuration. ESP-NOW is the primary route, and each launcher accepts commands through only one route at a time.
+
+\input{snippets/control_figure}
+
+Within each unit, separate UART connections link the ESP32-S3 to the flywheel and pitch RoboClaws. The stepper drivers use step and direction signals, the servos use PWM, and an I$^2$C input expander provides additional sensor connections. Table~\ref{tab:hardwareinterfaces} summarizes the interfaces and a more detailed view of the controller connections and signal assignments are shown in Appendix~\ref{app:electrical}.
+
+{
+  \small
+  \begin{longtable}{@{}p{.33\linewidth}p{.23\linewidth}p{.35\linewidth}@{}}
+    \caption{Controller and hardware interfaces.}
+    \label{tab:hardwareinterfaces}\\
+
+    \toprule
+    Connection & Interface & Information or function \\
+    \midrule
+    \endfirsthead
+
+    \toprule
+    Connection & Interface & Information or function \\
+    \midrule
+    \endhead
+
+    Pi to centre ESP32-S3 & USB serial & Shot settings and launcher status. \\
+    Centre to outer ESP32-S3 units & ESP-NOW & Remote commands, readiness, and fault status. \\
+    ESP32-S3 to each RoboClaw & Separate UART packet-serial links & Motor commands and driver telemetry. \\
+    ESP32-S3 to DRV8825 drivers & STEP, DIR, and enable & Yaw and feeder movement. \\
+    ESP32-S3 to chute servos & PWM & Gate position commands. \\
+    ESP32-S3 to MCP23017 & 3.3 V I$^2$C & Additional digital inputs. \\
+    Staging sensor to ESP32-S3 & Conditioned digital input & Ball presence in the staging area. \\
+    Proposed pitch sensor to ESP32-S3 & Analog input & Calibrated pitch-angle feedback. \\
+
+    \bottomrule
+  \end{longtable}
 }
+
+Commands identify the launcher and specify its pitch, yaw, and wheel speeds. The launcher returns its readiness and fault status. Communication timeouts and motor-driver watchdogs are part of the control design so that a lost connection prevents further firing. The shot sequence is covered in the software section.
+
+\subsubsection{Sensor connections and wiring}
+
+The staging sensor connects directly to the ESP32-S3 and indicates whether a ball is present. Its output is conditioned for the controller's 3.3 V inputs. This sensor alone cannot confirm that exactly one ball is staged or that a ball has left the launcher.
+
+The pitch sensor provides an analog angle signal to the ESP32-S3. The MCP23017 input expander connects the home, travel-limit, and feeder-index sensors. Additional inputs are reserved for gate-position and ball-exit feedback; these signals are not used to confirm gate closure or shot completion in the selected design. Sensor response, angle calibration, and limit-switch operation will be verified on the assembled launcher.
+
+The wiring uses a common power-return point, with separate return paths for the motors and electronics. Motor current must not pass through the controller ground wiring. Motor leads are kept away from sensor and encoder cables, and capacitors near the stepper drivers and servo connections help manage short changes in supply demand.
+
+The USB connection must also prevent the Pi and the externally powered ESP32-S3 from feeding power into one another. Signal connections need to be checked when motor power is off but the electronics remain on. Appendix~\ref{app:electrical} contains the board connections and harness details, which will be matched to the actual board versions before assembly.
+

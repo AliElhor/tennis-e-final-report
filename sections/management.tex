@@ -1,80 +1,340 @@
+\clearpage
 \section{Project management}
+\label{sec:management}
 
-\owner{Group}
+With the main design of the project completed, the next phase of the project will focus on building the launchers and testing how well they meet the project requirements. This includes manufacturing and 3D printing the mechanical parts, assembling the electrical system, and developing the control and vision software. The planned schedule is shown in Figure~\ref{fig:project-timeline}, with the main stages described below. Note that data collection and model training will run alongside manufacturing, assembly, and component testing.
+
+\subsection{Project timeline}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        milestone/.style={
+            circle,
+            fill=blue!65!black,
+            minimum size=7pt,
+            inner sep=0pt
+        },
+        date/.style={
+            anchor=east,
+            font=\small\bfseries
+        },
+        stage/.style={
+            anchor=west,
+            text width=7cm,
+            align=left,
+            font=\small
+        }
+    ]
+
+    % Entries are arranged by their planned start dates.
+    \draw[blue!35, line width=2pt]
+        (0,0) -- (0,-14.4);
+
+    \foreach \y in {
+        0,-1.8,-3.6,-5.4,-7.2,-9.0,-10.8,-12.6,-14.4
+    }{
+        \node[milestone] at (0,\y) {};
+    }
+
+    \node[date] at (-0.35,0)
+        {Early December 2026};
+    \node[stage] at (0.4,0)
+        {\textbf{Design review and parts ordering}\\
+        Confirm interfaces, release drawings, and order components.};
+
+    \node[date] at (-0.35,-1.8)
+        {\shortstack[r]{Early December 2026\\
+        through the holiday break}};
+    \node[stage] at (0.4,-1.8)
+        {\textbf{Data collection and labelling}\\
+        Record court footage and label data for model training
+        and evaluation.};
+
+    \node[date] at (-0.35,-3.6)
+        {Late December 2026};
+    \node[stage] at (0.4,-3.6)
+        {\textbf{3D printing}\\
+        Complete all printed parts for assembly in early January.};
+
+    \node[date] at (-0.35,-5.4)
+        {\shortstack[r]{Late December 2026\\
+        to mid--late January 2027}};
+    \node[stage] at (0.4,-5.4)
+        {\textbf{Model training and evaluation}\\
+        Train the vision model and evaluate detection using
+        held-out recordings.};
+
+    \node[date] at (-0.35,-7.2)
+        {Early January 2027};
+    \node[stage] at (0.4,-7.2)
+        {\textbf{Manufacturing and assembly}\\
+        Assemble printed parts and complete remaining manufacturing.};
+
+    \node[date] at (-0.35,-9.0)
+        {Late January 2027};
+    \node[stage] at (0.4,-9.0)
+        {\textbf{Component testing}\\
+        Check power rails, motors, sensors, and emergency-stop
+        operation.};
+
+    \node[date] at (-0.35,-10.8)
+        {Early February 2027};
+    \node[stage] at (0.4,-10.8)
+        {\textbf{Full system integration}\\
+        Complete the shot sequence on one launcher, then
+        integrate all three.};
+
+    \node[date] at (-0.35,-12.6)
+        {Late February 2027};
+    \node[stage] at (0.4,-12.6)
+        {\textbf{Court testing and performance data collection}\\
+        Measure shot speed, placement, response time,
+        feeding reliability, and runtime.};
+
+    \node[date] at (-0.35,-14.4)
+        {March 2027};
+    \node[stage] at (0.4,-14.4)
+        {\textbf{Final verification and demonstration}\\
+        Address remaining issues, repeat tests, and finalize
+        documentation.};
+
+    \end{tikzpicture}
+
+    \caption{Planned project timeline}
+    \label{fig:project-timeline}
+\end{figure}
 
 
-\subsection{Manufacturing, commissioning and testing schedule}
+\subsubsection{Design review and parts ordering}
 
-\prompt{%
-  \begin{itemize}
-    \item Tasks, owners, dates, and milestones.
-    \item Dependencies and critical path.
-    \item Contingencies and completion evidence.
-  \end{itemize}
-}
+In early December, the team will complete the necessary design checks to begin manufacturing
+and procuring parts. These checks include verifying dimensions between connected components, confirming motor and driver requirements, and reviewing the component list. Parts with longer delivery times will be ordered first to reduce the chances of bottlenecks in January. Small fit samples will also be printed in cases where it is necessary to check the connections or clearances prior to the full parts being manufactured.
 
-{
-  \small
-  \begin{longtable}{@{}p{.16\linewidth}p{.33\linewidth}p{.42\linewidth}@{}}
-    \caption{Draft implementation schedule, dependencies and completion evidence.}
-    \label{tab:schedule}\\
-    \toprule
-    Window & Work and dependency & Completion evidence / contingency \\
-    \midrule
-    \endhead
-    Dec. 2026 & Release drawings/BOM, order hardware, print initial parts; depends on interface and sizing review & Checked parts, quotes and procurement list; prioritize long-lead drivers/camera and fit coupons. \\
-    Early Jan. 2027 & Manufacture and assemble feeder/shooter/frame; depends on inspected parts & Fit, alignment and load inspection records; allow reprint/remachining time. \\
-    Late Jan. 2027 & Commission motors, drivers, rails, sensors and stop loop; subsystem tests & Signed component checks, thermal/current data and calibrated homing; isolate faults before integration. \\
-    Late Jan. 2027 & Complete labelled data/model milestone; depends on camera setup and data quality & Held-out classification results and logged calibration; collect difficult lighting/occlusion samples if needed. \\
-    Early Feb. 2027 & Single-launcher then three-launcher integration; depends on component tests & PREPARE/READY/FIRE sequencing, timing and basic rally demonstration; bound integration scope if delayed. \\
-    Late Feb. 2027 & Integrated court tests and design iteration; depends on approved trial plan & Placement, speed, timing, setup and runtime data; prioritize failures affecting requirements. \\
-    Mar. 2027 & Final fixes, regression trials, documentation and demonstration & Repeat acceptance tests after changes; freeze CAD, firmware, schematics and BOM revisions. \\
-    \bottomrule
-  \end{longtable}
-}
+\subsubsection{Data collection and labelling}
 
+Data collection and labelling are currently underway, beginning in early December and continuing through the holiday break. The team is collecting court footage covering different player positions, return regions, and lighting conditions. The footage is being reviewed and labelled to prepare the data needed for training and evaluating the vision model.
 
-\subsection{Commissioning and data collection plan}
+The recordings will be divided into training, validation, and test sets. Footage from the same recording will remain in one set to reduce overlap between them. Data collection and labelling will continue as model training begins, allowing the team to add examples of situations that are missing or underrepresented in the initial data.
 
-\prompt{%
-  \begin{itemize}
-    \item Component and system commissioning steps.
-    \item Test equipment, data collection, and responsibilities.
-    \item Progression criteria and data management.
-  \end{itemize}
-}
+\subsubsection{3D printing}
 
+The objective for late December is to complete all 3D printed components during the Christmas break, ensuring readiness for assembly in early January. Printing will start with parts whose dimensions have been verified, allowing sufficient time to reprint any parts exhibiting defects or fit issues.
+
+\subsubsection{Model training and evaluation}
+
+Model training is planned to begin in late December using the labelled data available at that point. Training and evaluation will continue into January, with the goal of completing this stage by mid to late January.
+
+The validation set will be used to assess the model during development and guide adjustments. Once these adjustments are complete, the model will be evaluated using the separate test set to check its performance on recordings that were not used for training or model selection.
+
+The trained model will then be connected to the shot-planning software so that its outputs can be used to select a launcher and determine the next shot during system integration.
+
+\subsubsection{Manufacturing and assembly}
+
+Assembly will begin in early January using the parts printed over the holiday break. Any remaining manufacturing will take place alongside assembly of the feeder, shooter, and frame. Each assembly will be inspected individually before integration into a complete launcher. This approach will make it easier to identify parts that need adjustment and check that moving components have sufficient clearance. Time will be allocated for reprinting components and implementing necessary assembly modifications.
+
+\subsubsection{Component testing}
+
+Component testing will take place in late January. Before powering the motors, the team will check the wiring, supply voltages, and electrical protection. Motors and sensors will then be tested individually to confirm their operation and identify any connection or configuration issues.
+
+Testing will continue with the components installed in the launcher. This will include checking flywheel speed, pitch and yaw movement, ball feeding, current draw, and temperatures during operation. The emergency stop and communication-loss response will also be checked before firing tests begin.
+
+\subsubsection{Vision development}
+
+The vision software will be developed alongside the mechanical and electrical work. The camera will be calibrated, and images will be collected to test detection in varied lighting conditions and player positions. Detection performance will be evaluated using separately labelled test data. 
+
+Once the detection outputs are working consistently, they will be connected to the shot-planning software. This will allow camera observations to be used when selecting a launcher and determining the next shot.
+
+\subsubsection{Full system integration}
+
+In early February, the team will bring the subsystems together on one launcher. The first goal will be to complete a consistent shot sequence, including staging a ball, setting the launch direction, reaching the requested wheel speeds, and releasing the ball. The remaining launchers will then be assembled and tested before introducing coordination between all three units.
+
+Integration depends on the readiness of each subsystem. If this stage requires additional time, planned, the team will first resolve issues on one launcher before repeating the design across the other two.
+
+\subsubsection{Court testing and data collection}
+
+Testing on a physical tennis court will begin in late February. The team will measure key objectives, including shot speed, placement accuracy and others listed in Section . The team will compare these measurements with the requirements using the tests described in Section~\ref{sec:verification}.
+
+The team will record the launcher settings, test conditions, and results for each trial. Logs and measurements will help identify the causes of inconsistent performance. The team will utilize these results to implement necessary modifications and subsequently repeat the relevant tests.
+
+\subsubsection{Final verification and demonstration}
+
+The remaining time in March will be used to complete changes, repeat testing, and prepare the system for the final demonstration. The drawings, schematics, software, and bill of materials will also be updated so that the documentation corresponds to the completed launchers.
 
 \subsection{Budget and expected cost}
 
-\prompt{%
-  \begin{itemize}
-    \item Cost breakdown and estimate sources.
-    \item Purchased, available, and estimated items.
-    \item Tax, shipping, contingency, and budget variance.
-  \end{itemize}
-}
+Table~\ref{tab:budget} organizes the expected hardware costs by subsystem. Quantities reflect the complete three-launcher system, not one individual shooter. The Raspberry Pi and camera are shared, while each launcher requires its own local controller, motor drivers, battery, and distribution hardware.
+
+All prices are recorded in Canadian dollars. Shipping, applicable taxes, are not included in the calculations budget below.
 
 {
-  \small
-  \begin{table}[htbp]
-    \centering
-    \small
-    \caption{Budget roll-up in CAD; replace fields with dated quotations or receipts.}
-    \begin{tabularx}{\linewidth}{@{}Y r r Y@{}}
-      \toprule
-      Cost group & Per unit & Qty. & System subtotal \\
-      \midrule
-      Feeder and gates & \field{CAD} & 3 & \field{CAD} \\
-      Shooter, positioning and frame & \field{CAD} & 3 & \field{CAD} \\
-      Local controller, drivers and sensors & \field{CAD} & 3 & \field{CAD} \\
-      Battery and per-unit distribution & \field{CAD} & 3 & \field{CAD} \\
-      Shared Pi, camera and lens & \field{CAD} & 1 & \field{CAD} \\
-      Charger, test equipment and spares & \field{CAD} & \field{qty} & \field{CAD} \\
-      Shipping, tax and contingency & --- & --- & \field{CAD} \\
-      \midrule
-      Total / approved budget / variance & --- & --- & \field{CAD} \\
-      \bottomrule
-    \end{tabularx}
-  \end{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{longtable}{
+    @{}
+    p{0.16\linewidth}
+    p{0.40\linewidth}
+    >{\raggedleft\arraybackslash}p{0.12\linewidth}
+    >{\centering\arraybackslash}p{0.07\linewidth}
+    >{\raggedleft\arraybackslash}p{0.13\linewidth}
+    @{}
 }
+
+\caption{Expected costs (in CAD).}
+\label{tab:budget}\\
+
+\toprule
+Subsystem & Part & Unit price & Qty. & Subtotal \\
+\midrule
+\endfirsthead
+
+\multicolumn{5}{l}{\textit{Table \thetable{} continued}}\\
+\toprule
+Subsystem & Part & Unit price & Qty. & Subtotal \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{5}{r}{\textit{Continued on next page}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Shooter
+& AndyMark 775 RedLine motor, no pinion
+& 35.71 & 6 & 214.26 \\
+
+& RedLine encoder kit, am-3773a
+& 72.00 & 6 & 432.00 \\
+
+& RoboClaw 2$\times$30 A, IMC413
+& 192.79 & 3 & 578.37 \\
+
+& Flywheel materials and contact surfaces
+& TBD & 6 & TBD \\
+
+\midrule
+
+Positioning
+& E-S Motor 5840WG-555PM-17-EN, 12 V
+& 35.75 & 3 & 107.25 \\
+
+& RoboClaw 2$\times$7 A, IMC404
+& 114.21 & 3 & 342.63 \\
+
+& SY42STH47-1684A yaw stepper
+& 26.71 & 3 & 80.13 \\
+
+& DRV8825 driver with heat sink*
+& 5.99 & 3 & 17.97 \\
+
+& Gears, bearings, and shafts
+& TBD & 3 sets & TBD \\
+
+\midrule
+
+Feeder
+& SY42STH47-1684A feeder stepper
+& 26.71 & 3 & 80.13 \\
+
+& DRV8825 driver with heat sink*
+& 5.99 & 3 & 17.97 \\
+
+& FEETECH FT5320M gate servo
+& 22.26 & 6 & 133.56 \\
+
+& Reservoir and feeder materials
+& TBD & 3 sets & TBD \\
+
+\midrule
+
+Control and sensing
+& ESP32-S3 development board,
+Canada Robotix SKU 5218*
+& 17.99 & 3 & 53.97 \\
+
+& MCP23017 expansion board,
+ABRA MOD-MCP23017*
+& 9.75 & 3 & 29.25 \\
+
+& DFRobot SEN0503 break-beam sensor pair*
+& 6.43 & 3 & 19.29 \\
+
+& Pitch-angle sensor
+& TBD & 3 & TBD \\
+
+& Home, limit, and feeder-index sensors
+& TBD & TBD & TBD \\
+
+\midrule
+
+Vision
+& Raspberry Pi 5, 4 GB*
+& 156.85 & 1 & 156.85 \\
+
+& Raspberry Pi Camera Module 3 Wide
+& 50.95 & 1 & 50.95 \\
+
+& Pi 5 Standard--Mini camera cable,
+200 mm
+& 2.95 & 1 & 2.95 \\
+
+& microSD card and active cooling
+& TBD & 1 set & TBD \\
+
+\midrule
+
+Power
+& Gens Ace Bashing Pro,
+3S 15 Ah LiPo, GEA15K3S100E5*
+& 117.99 & 3 & 353.97 \\
+
+& Regulated logic and servo supplies
+& TBD & 3 sets & TBD \\
+
+& Main fuses, holders, and isolators
+& TBD & 3 sets & TBD \\
+
+& Contactors and emergency-stop hardware
+& TBD & 3 sets & TBD \\
+
+& Voltage clamps and braking resistors
+& TBD & 3 sets & TBD \\
+
+& Battery cell monitoring
+& TBD & 3 sets & TBD \\
+
+& Wiring, connectors, and distribution hardware
+& TBD & 3 sets & TBD \\
+
+& Compatible balance charger
+& TBD & TBD & TBD \\
+
+\midrule
+
+Structure
+& Frame and enclosure materials
+& TBD & 3 sets & TBD \\
+
+& Filament for printed parts
+& TBD & TBD & TBD \\
+
+& Fasteners and mounting hardware
+& TBD & 3 sets & TBD \\
+
+\midrule
+
+Testing
+& Test supplies and replacement parts
+& TBD & 1 allowance & TBD \\
+
+\midrule
+\multicolumn{4}{r}{\textbf{Total expected expenditure}} &
+\textbf{TBD} \\
+
+\end{longtable}
+}
+\noindent\textit{* Proposed part used for budgeting; final selection and provider needs to be confirmed.}

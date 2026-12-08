@@ -1,32 +1,67 @@
-\section{Teamwork effort}
+\section{Teamwork Effort}
+\label{sec:teamwork}
 
-\owner{Section lead unassigned; all members provide evidence of actual work}
+\subsection{Team structure and roles}
 
-\prompt{%
-  \begin{itemize}
-    \item Team structure and actual contributions.
-    \item Coordination, reviews, and decision-making.
-    \item Examples of collaboration and subsystem handoffs.
-  \end{itemize}
-}
+The team divided the work by subsystem, with members taking the lead in different areas while contributing to the overall design. Izaac and George are the mechanical leads, Jarryd leads the electrical work and control, and Ali leads control and software. All four members contribute to software development. Ali and Jarryd also share project management responsibilities, including coordinating tasks and tracking the schedule.
 
-{
-  \small
-  \begin{table}[htbp]
+Table~\ref{tab:team} summarizes the roles and responsibilities of each member.
+
+\begin{table}[htbp]
     \centering
     \small
-    \caption{Assigned report contributions.}
+    \renewcommand{\arraystretch}{1.2}
+    \caption{Team roles and responsibilities.}
     \label{tab:team}
-    \begin{tabularx}{\linewidth}{@{}l Y Y@{}}
-      \toprule
-      Member & Assigned report content & Key handoffs to document \\
-      \midrule
-      Jarryd & Front matter, background/problem, selected solution, electrical/hardware/software interfaces & Mechanical loads to power/driver selection; Pi/ESP32 protocol with Ali. \\
-      Izaac & Alternatives and feeder design & Staging geometry to shooter; torque and feeding assumptions to Ali. \\
-      George & Patents and shooter design & Wheel/gear geometry and inertia to analysis; mounting and drop interface with Izaac. \\
-      Ali & Hardware/software design, analysis, verification and proof of concept & Controls and vision evidence; operating points and test results with subsystem owners. \\
-      Group & Schedule and budget & Procurement, integration dependencies, acceptance tests and cost reconciliation. \\
-      \bottomrule
+    \begin{tabularx}{\linewidth}{@{}p{0.15\linewidth}YY@{}}
+        \toprule
+        Member & Lead roles & Responsibilities \\
+        \midrule
+
+        Jarryd
+        & Electrical; project management with Ali.
+        & Electrical design, 3D printing, software contributions,
+        and project coordination. \\
+
+        Ali
+        & Controls and software; project management with Jarryd.
+        & Simulation, control development, software model and
+        decision-making logic, and project coordination. \\
+
+        George
+        & Mechanical with Izaac.
+        & Shooter design, software model, and decision-making
+        logic. \\
+
+        Izaac
+        & Mechanical with George.
+        & Ball feeder design, manufacturing, software model,
+        and decision-making logic. \\
+
+        \bottomrule
     \end{tabularx}
-  \end{table}
-}
+\end{table}
+
+\subsection{Work completed}
+
+Jarryd completed the electrical design and the control and communication architecture, including the power distribution, motor-driver connections, and interfaces between controllers and sensors. Jarryd also designed the robot frame to support the mechanical assemblies and accommodate the electrical components.
+
+Ali completed the simulation work used to evaluate the design and support component selection. George completed the full shooter design, while Izaac completed the full ball feeder assembly design. These contributions establish the main subsystems that will be manufactured, assembled, and tested during the next phase of the project.
+
+\subsection{Future work breakdown}
+
+For the next phase of the project, Jarryd will be responsible for 3D printing the parts, while George and Izaac will handle data collection and labelling. All members will contribute to model training and evaluation, parts ordering, manufacturing, and assembly. Each member will take the lead in their assigned area while working with the rest of the team to bring the subsystems together and resolve issues during testing.
+
+\subsection{Coordination and collaboration}
+
+Although team members lead different areas, each subsystem depends on work completed by others. The shooter and feeder designs establish the geometry and motor requirements used in the electrical design and simulation. The frame must accommodate both assemblies while providing space for mounting components and routing wires. Software development also requires coordination between the vision model, shot-selection logic, and local motor control.
+
+Changes that affect these connections need to be discussed with the members responsible for the affected subsystems. During assembly, the whole team will check that the parts, wiring, and control interfaces work together as intended.
+
+Ali and Jarryd coordinate the overall schedule, but keeping the project on track is a shared responsibility. Every member is responsible for following up on progress, identifying delays, and helping ensure that the others have the information needed to complete their work. This is particularly important when one task must be completed before another can begin.
+
+\subsection{Decision-making process}
+
+Project decisions require agreement from a majority of the team, meaning at least three of the four members. Members bring forward proposed changes and discuss their effects on performance, cost, manufacturing, and the schedule before deciding how to proceed.
+
+The member leading the affected area explains the technical considerations, while the other members consider how the decision affects their work and the overall system. If a proposal does not receive majority agreement, the team continues discussing the options or gathers further information before making a decision.

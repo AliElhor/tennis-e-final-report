@@ -85,20 +85,12 @@
 \section{Electrical schematics, pinout and harness}
 \label{app:electrical}
 
-\owner{Lead unassigned; Jarryd supplies electrical drawings with Ali's firmware review}
-
-\prompt{%
-  \begin{itemize}
-    \item Electrical schematics and board connections.
-    \item Harness, connector, wire, and protection specifications.
-    \item Component variants, signal levels, and revisions.
-  \end{itemize}
-}
+\input{snippets/appendix_e_diagrams}
 
 {
   \small
   \begin{longtable}{@{}p{.23\linewidth}p{.28\linewidth}p{.40\linewidth}@{}}
-    \caption{Proposed ESP32-S3 GPIO allocation from the supplied electrical design; verify actual board before harness release~\cite{electrical}.}\\
+    \caption{Proposed ESP32-S3 GPIO allocation}\\
     \toprule
     Function & GPIO / interface & Destination / note \\
     \midrule

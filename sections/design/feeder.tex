@@ -1,27 +1,81 @@
 \subsection{Ball storage and feeder design}
 
-\owner{Izaac}
+The purpose of the ball storage and feed mechanism is to supply a ball to the shooting mechanism whenever the robot is ready to return a shot.
 
-\prompt{%
-  \begin{itemize}
-    \item Subsystem purpose and requirements.
-    \item Assembly overview and interfaces.
-  \end{itemize}
-}
+Balls are held in a storage unit above a rotating carousel. The carousel contains four circular holes, each slightly larger than a tennis ball. As the carousel slowly rotates, balls fall into the holes one at a time. Below the carousel is a floor with a single circular hole. When a carousel hole aligns with the floor hole, the ball drops through and moves onto the staging area.
+
+The staging area is a cylindrical tube that holds one tennis ball at a time before releasing it into the shooting mechanism.
+
+\subsubsection{Carousel, Storage and Drive Arrangement}
+
+The staging area was designed before the storage unit was sized, since it determines how small the storage unit can be. With the staging area fully designed, the minimum diameter of the storage unit was found to be 42~cm. Because 3D printing a 42~cm cylinder is impractical, the storage unit was instead built from a modified plastic flower pot from Flexhub~\cite{flextub}, which has an inner diameter of 44~cm and a height of 33~cm. Part of the carousel mechanism sits inside the storage unit, so only 75\% of the height is usable. The effective height used to calculate capacity is therefore $0.75h$.
+
+The volumes of the storage unit and a single tennis ball are:
+
+\begin{align}
+    V_{\text{storage}} &= \pi r^2 (0.75h) = 37{,}633~\text{cm}^3 \\
+    V_{\text{ball}} &= \tfrac{4}{3}\pi r_{\text{ball}}^3 = 157~\text{cm}^3
+\end{align}
+
+where $r_{\text{ball}} = 3.35$~cm.
+
+The packing factor of ideally packed spheres is 0.74, but for random packing, which better reflects balls dropped into a container, it is approximately 0.635~\cite{spherepacking}. The number of balls that fit in the storage unit is therefore:
+
+\begin{equation}
+    N = \frac{0.635 \cdot V_{\text{storage}}}{V_{\text{ball}}} = \frac{0.635 \cdot 37{,}633}{157} \approx 152
+\end{equation}
+
+This capacity of 152 balls is far above the minimum requirement of 20 balls. The height of the storage unit could be trimmed down, although the extra space may make it easier to fill the unit with balls.
+
+% Requires \usepackage{graphicx}.
+
+The carousel completes one full rotation every 6 seconds, which delivers a ball to the staging area every 1.5 seconds. A ball will never be returned this quickly from release in a full-court rally, so this speed is more than fast enough to keep a ball ready in the staging area at all times. It is also slow enough for balls to fall easily into the holes of the carousel.
+
+The holes in the carousel are tapered. The top of each hole has a filleted edge with a diameter of 9.5~cm, narrowing to a bottom diameter of 7~cm. This size allows a ball to drop in easily while preventing two balls from entering the same hole. To make sure the balls flow toward the edge of the carousel, a rounded mound at the center pushes them outward. A small railing piece attached to the side of the storage unit then prevents balls from getting stuck along the edge and helps guide them into the holes.
+
+To make sure only one ball falls through the hole in the floor, the carousel thickness was chosen so that a ball sitting in a hole is flush with the top face of the carousel. Directly above the hole in the floor, a hood attached to the storage unit prevents a second ball from resting on top of the first and falling through with it.
+
+A Lazy Susan bearing is attached to the bottom of the carousel and mounted to a support fixed to the floor. A thick cylindrical support holds up the middle of the floor. A motor shaft passes through the center of the bearing, the floor, and both supports, connecting the carousel to the NEMA~17 motor that drives it.
+
+Figure~\ref{fig:ball_feeder} shows a section cut of the ball storage and feeder design with the components described above.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.81\linewidth]{figures/ball_feeder.png}
+\caption{Section view of the ball storage and feeder design}
+\label{fig:ball_feeder}
+\end{figure}
+
+Figure~\ref{fig:railing_piece} shows another perspective of the design, highlighting the railing piece that guides balls into the carousel holes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.81\linewidth]{figures/railing_piece.png}
+\caption{Top view of the ball storage and feeder design}
+\label{fig:railing_piece}
+\end{figure}
 
 
-\subsubsection{Carousel, storage and drive arrangement}
-
-\prompt{%
-  \begin{itemize}
-    \item Geometry, capacity, and drive arrangement.
-    \item Materials, dimensions, and relevant clearances.
-    \item Supporting drawings and design rationale.
-  \end{itemize}
-}
+%\prompt{%
+  %\begin{itemize}
+   % \item Geometry, capacity, and drive arrangement.
+   % \item Materials, dimensions, and relevant clearances.
+  %  \item Supporting drawings and design rationale.
+ % \end{itemize}
+%}
 
 
 \subsubsection{Staging and single-ball release}
+
+There is a upper gate the blocks the ball from entering the staging area and the ball continues to rotate with the carousel. Inside the staging area are IR break beam sensors which break connection when a ball is inside the staging area. When the link between sensors is broken, the upper gate is commanded close. The bottom gate is in charge of releasing the ball into the feeder and is controlled by the Raspberry Pi. Once the bottom gate is commanded to open, the sensors connect again, and once the bottom gate is closed again the upper gate is commanded open until the connection between the sensors breaks again.
+
+Here is section cut of the staging area:
+
+Both gates are controlled by FEETECH FT5320M positional servo motors. The upper gate mechanism is simple, the motor is propped up so the shaft faces the upwards and is held down by a 3D printed holder. The motor shaft directly connects the motor and gate. The bottom gate mechanism is more complicated, the motor lays on its side and the motor shaft is parallel to the horizontal plane. Connected to the end of the motor shaft is a bevel gear mechanism which converts the motion from a horizontal rotation to a vertical rotation. The second bevel pinion is supported above by a bearing attached to a support. 
+
+Below is a figure that helps with the visualization of how this works:
+
+The main staging area unit is a hallowed out cylinder with a few cuts to allow for the bottom gate to come through and a couple more smaller cuts for the mounting of the IR break beam sensors. The unit is mounted to the bottom staging area support which sits on top of the upper base of the entire system. 
 
 \prompt{%
   \begin{itemize}

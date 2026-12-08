@@ -3,27 +3,27 @@
 
 \subsection{Background and Motivation}
 
-Tennis rally practive involves responding to changes in ball speed, direction and placement while preparing for the next shot. Practising with another player helps provide these situations, but requires a partner with compatible availablitlity and skill. When a suitable partner is unavailable, a recreational player has fewer opportunities to practise sustained, responsive rallies. This limitation was one motivation behind the development of Tennis-E.
+Tennis rally practice involves responding to changes in ball speed, direction and placement while preparing for the next shot. Practising with another player helps provide these situations, but requires a partner with compatible availability and skill. When a suitable partner is unavailable, a recreational player has fewer opportunities to practise sustained, responsive rallies. This limitation motivated the development of Tennis-E.
 
-Commerical ball machines provide an alternative for independent practice. Programmable ball machines can vary launch conditions to create repeated drills. For example, the Spinshot Player allows speed, direction, spin and height to be configured for 6 consecutive shots~\cite{spinshotfaq}. These features support controlled practice, but a programmed sequence does not necessarily make the next shot depend on the player's previous return like in a rally. A stationary launcher also delivers shots from one physical position, even when its aiming direction changes. 
+Commercial ball machines provide an alternative for independent practice. Programmable ball machines can vary launch conditions to create repeated drills. For example, the Spinshot Player allows you to configure speed, direction, spin, and height for 6 consecutive shots~\cite{spinshotfaq}. These features support controlled practice, but a programmed sequence does not necessarily make the next shot depend on the player's previous return like in a rally. A stationary launcher also delivers shots from one physical position, even when its aiming direction changes. 
 
-Automated tennis robots are also emerging as an alternative for independent practice. For example, the Acemate S10 is designed to track incoming balls using cameras, move into position, and catch and return suitable shots~\cite{acemate}. Although these features more closely resemble practising with a partner, their pruchase cost may present a financial barrier for budget-conscious recreational players. The S10 has a listed price of US\$2499, which is a sizable investment. This motivates investigating wether responsible rally practice can be provided through a lower-cost system.
+Automated tennis robots are also emerging as an alternative for independent practice. For example, the Acemate S10 is designed to track incoming balls using cameras, move into position, and catch and return suitable shots~\cite{acemate}. Although these features more closely resemble practising with a partner, their purchase cost may present a financial barrier for budget-conscious recreational players. The S10 has a listed price of US\$2499, which is a sizable investment. This motivates investigating whether a lower-cost system can provide responsible rally practice.
 
-The project therefore focuses on two main aspects of rally practice: responding to the player's return and varying the position from which the next ball is launched. Combining these functions would allow independent in which a player's shot influences the next shot. Tennis-E aims to provide this interaction while keeping cost, setup effort and system complexity suitable for a recreational practice system.
+The project therefore focuses on two main aspects of rally practice: responding to the player's return and varying the position from which the next ball is launched. Combining these functions would allow independent rally practice in which a player's shot influences the next shot. Tennis-E aims to provide this interaction while keeping cost, setup effort and system complexity suitable for a recreational practice system.
 
-\subsection{Needs Assessment and Stakeholders}
+\subsection{Needs assessment and stakeholders}
 The primary intended users are recreational tennis players who want to practise independently when a suitable partner is unavailable. These players need a system that provides varied shots and responds to their returns, allowing them to practise movement, positioning, and shot selection in a setting that resembles a rally. This leads to the following need statement:
 
 \begin{quote}
   Tennis players need an affordable way to practise rallies that respond to their shots and come from different court positions when a partner is unavailable.
 \end{quote}
 
-To support this need, the system should vary shot parameters while judging the player's return to determine the next shot. Configurable drills should allow players to focus on certain skills, while tracking session data should help them review their performance and progress. Affordability is also a priority, as the cost of equipment can influence whether the system is accessible to recreational players.
+To support this need, the system should vary shot parameters while judging the player’s return to determine the next shot. Configurable drills should let players focus on specific skills, while session data tracking should help them review their performance and progress. Affordability is also a priority, as equipment costs can affect whether the system is accessible to recreational players.
 
-The player is also the operator of the system and are responsible for system setup and maintenance. Setup should therefore be manageable by one person, and the controls should make it straightforward to select and begin a practice session. Sufficient ball capacity, reliable feeding, and adequate battery life are needed to limit interruptions during practice.
+The player also operates the system and is responsible for setup and maintenance. Setup should therefore be manageable by one person, and the controls should make it straightforward to select and begin a practice session. Sufficient ball capacity, reliable feeding, and adequate battery life are needed to limit interruptions during practice.
 
-\subsection{Problem Formulation}
-The problem is to design an affordable tennis practice system that delivers varied shots resmembling a rally, allows players to practise independently, and records their performance over time. The system must observe the player and the returned ball to select the next shot, while providing consistent aiming and ball delivery.
+\subsection{Problem formulation}
+The problem is to design an affordable tennis practice system that delivers varied shots resembling a rally, allows players to practise independently, and records their performance over time. The system must track the player and the return ball to select the next shot while providing consistent aiming and ball delivery.
 
 The project covers detecting the player and incoming return, selecting and firing the next shot, and recording session performance. It includes configurable drills and a competitive mode that uses shot selection to challenge the player. Automatic collection of returned balls will be outside the project scope.
 
@@ -32,7 +32,7 @@ The project covers detecting the player and incoming return, selecting and firin
 
 The main project objective is to provide useful rally practice that a player can complete independently. The objectives are divided into three categories: play, hardware, and software. Play objectives describe the practice experience, hardware objectives cover the physical functions needed to support it, and software objectives address ball detection, shot selection, and performance records.
 
-Table~\ref{tab:objectives} lists the objectives into specific functions and measurable targets. These targets provide the basis that is used for assessing the design through calculations, simulations, and testing later in the report.
+Table~\ref{tab:objectives} lists the objectives as specific functions and measurable targets. These targets provide the basis for assessing the design through calculations, simulations, and testing later in the report.
 
 {
   \small
@@ -59,7 +59,7 @@ Table~\ref{tab:objectives} lists the objectives into specific functions and meas
 
     \midrule
     \textbf{Hardware} & Provide consistent pitch and yaw control & Independently control pitch and yaw, keeping each within $\pm2^\circ$ of its commanded position. \\
-     & Feed stored balls reliably & No missed feeds, double feeds, or manual intervention during the defined acceptance test. \\
+     & Feed stored balls reliably & No missed feeds, double feeds, or manual intervention required \\
      & Provide sufficient ball capacity & Store 60 balls system-wide \\
      & Observe the incoming ball region & Provide observation coverage of the incoming ball region over the net. \\
      & Allow practical court setup & One player can position, connect, and calibrate the system within 5 min. \\
@@ -78,7 +78,7 @@ Table~\ref{tab:objectives} lists the objectives into specific functions and meas
 
 
 \subsection{Constraints}
-The system must operate within reasonable limits, with the goal being it operating under typical tennis playing conditions. The constraints focus on the the court and surrounding environment, player safety and power. Table~\ref{tab:constraints} summarizes the operating and safety constraints. Testing must remain within these conditions so that the results reflect the system's intended use.
+The system must operate within reasonable limits, with the goal being it operating under ordinary tennis playing conditions. The constraints focus on the the court and surrounding environment, player safety and power. Table~\ref{tab:constraints} summarizes the operating and safety constraints. Testing must remain within these conditions so that the results reflect the system's intended use.
 
 {
   \small
@@ -105,7 +105,7 @@ The system must operate within reasonable limits, with the goal being it operati
   \end{longtable}
 }
 
-\subsection{Design Criteria}
+\subsection{Design criteria}
 
 The design criteria describes how the quality of the practice experience will be evaluated. They consider whether the system can sustain rallies, deliver varied and well-placed shots, track play accurately, and provide useful
 performance feedback. Setup time is also considered because it affects how practical the system is for everyday use.
@@ -140,47 +140,73 @@ Table~\ref{tab:criteria} lists the criteria and their example measurements.
   \end{longtable}
 }
 
-\subsection{Patent review and implications for the design}
+\subsection{Patent review}
 
-\owner{George}
+Patent reseearch was completed by finding active patents on Google Patents that were for tennis ball machines that respond to the player and/or use cameras to direct shots. There were three active patents found that had overlap with Tennis-E, as each of the either use a camera or a wheel-based launcher components for a tennis machine that reacts to the player. Table~\ref{tab:patents} summarizes the comparison with the selected design, comparing them and giving a brief description on the design effect.
 
-\prompt{%
-  \begin{itemize}
-    \item Search scope and sources.
-    \item Relevant patent claims and comparison with the project.
-    \item Implications for the proposed design.
-  \end{itemize}
+{
+  \small
+  \begin{longtable}{@{}p{.17\linewidth}p{.25\linewidth}p{.25\linewidth}p{.25\linewidth}@{}}
+    \caption{Patent comparison with the selected design.}
+    \label{tab:patents}\\
+
+    \toprule
+    Patent & Overlap with Tennis-E & Key difference & Effect on design \\
+    \midrule
+    \endfirsthead
+
+    \toprule
+    Patent & Overlap with Tennis-E & Key difference & Effect on design \\
+    \midrule
+    \endhead
+
+    US12478851B2~\cite{patentkweon} & Camera predicts the return and sets the next launch. & Tennis-E launchers are fixed and only classify left, centre or right. & Little impact; a mobile launcher (Design~A) would sit closer. \\
+    US12194342B2~\cite{patentweinlader} & Flywheel launcher with a camera watching the court. & Two wheels instead of three; no landing-based aim correction. & Placement target relies on pitch and yaw calibration alone. \\
+    US12011648B2~\cite{patentmughal} & Wheel speed and spin control; difficulty adapts to the player. & Claims include a drone; Tennis-E uses court regions, not return rate. & Competitive mode should not adapt on return rate alone. \\
+
+    \bottomrule
+  \end{longtable}
 }
-
 
 \subsubsection{US12478851B2: Tennis self-training system}
 
-\prompt{%
-  \begin{itemize}
-    \item Patent summary and relevant claims.
-    \item Similarities, differences, and design implications.
-    \item Primary reference.
-  \end{itemize}
-}
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[page=14, trim={88bp 40bp 470bp 66bp}, clip, height=7cm]{figures/Final_PDP.pdf}
+  \caption{Tennis self-training system, Figure~1 of US12478851B2~\cite{patentkweon}.}
+  \label{fig:patent-kweon}
+\end{figure}
+
+
+This patent, assigned to Curinginnos Inc., uses cameras to record play, locate the player and the ball machine, and predict where the player's shot will land~\cite{patentkweon}. The system then works out a launch position and a target spot, and the ball machine drives to that position and fires. \field{independent claim number and wording summary}
+
+The overlap with Tennis-E is the use of a camera to observe the player's return and decide where the next shot comes from. The difference is that Tennis-E's launchers are fixed and never drive to a new position, and the camera only classifies the return into a coarse left, centre or right region instead of predicting the full ball and player trajectory. The launcher assigned to that region then fires. Thus, the patent has little impact on the selected design. A mobile launcher like Design~A, which travels to a chosen position before firing, would sit much closer to this patent.
 
 \subsubsection{US12194342B2: Automatic ball machine apparatus}
 
-\prompt{%
-  \begin{itemize}
-    \item Patent summary and relevant claims.
-    \item Similarities, differences, and design implications.
-    \item Primary reference.
-  \end{itemize}
-}
+\begin{figure}[H]
+  \centering
+  \includegraphics[page=15, trim={25bp 27bp 461bp 66bp}, clip, height=7cm]{figures/Final_PDP.pdf}
+  \caption{Automatic ball machine apparatus, Figure~1 of US12194342B2~\cite{patentweinlader}.}
+  \label{fig:patent-weinlader}
+\end{figure}
 
+This patent, assigned to Volley LLC, describes a ball machine with a three-flywheel launcher and a camera that detects where each ball lands and corrects the aim of the next shot~\cite{patentweinlader}. \field{independent claim number and wording summary}
+
+The overlap is flywheel launching and the use of a camera to watch the court. Tennis-E uses two flywheels instead of three, and the camera is used to choose which launcher fires based on the player's return, not to correct aim from where the previous ball landed. Since Tennis-E will not use landing-based aim correction, the placement target of 95\% of first bounces within 0.5~m has to be met through calibration of the pitch and yaw axes and consistent wheel speed control alone. This puts more weight on the repeatability of the shooter, which is covered in Section~\ref{sec:shooter}.
 
 \subsubsection{US12011648B2: Adaptive tennis ball machine}
 
-\prompt{%
-  \begin{itemize}
-    \item Patent summary and relevant claims.
-    \item Similarities, differences, and design implications.
-    \item Primary reference.
-  \end{itemize}
-}
+\begin{figure}[H]
+  \centering
+  \includegraphics[page=16, trim={13bp 88bp 362bp 86bp}, clip, width=.75\linewidth]{figures/Final_PDP.pdf}
+  \caption{Adaptive tennis ball machine court layout, from US12011648B2~\cite{patentmughal}.}
+  \label{fig:patent-mughal}
+\end{figure}
+
+This patent describes a ball machine with wheels that set the speed and spin of the ball, paired with a drone that collects data on the ball in flight~\cite{patentmughal}. An algorithm adjusts the difficulty of the shots based on the player's return rate. \field{independent claim number and wording summary}
+
+The overlap is wheel-based speed and spin control and adapting the shots to the player. The claims include the drone, which Tennis-E does not use, so the selected design does not fall under this patent. However, if the team were to patent Tennis-E, the competitive mode should not adjust difficulty based on return rate alone. The current plan selects shots based on the player's court region and the return region, which is a different input than return rate.
+
+In short, none of the three patents block the selected design. The fixed launchers, the coarse region classification and the region-based shot selection are what separate Tennis-E from the prior art, and the shooter's aiming accuracy has to carry the placement target without help from landing feedback.
