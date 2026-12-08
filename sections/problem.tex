@@ -142,7 +142,8 @@ Table~\ref{tab:criteria} lists the criteria and their example measurements.
 
 \subsection{Patent review}
 
-Patent reseearch was completed by finding active patents on Google Patents that were for tennis ball machines that respond to the player and/or use cameras to direct shots. There were three active patents found that had overlap with Tennis-E, as each of the either use a camera or a wheel-based launcher components for a tennis machine that reacts to the player. Table~\ref{tab:patents} summarizes the comparison with the selected design, comparing them and giving a brief description on the design effect.
+
+Patent research was completed on Google Patents by searching for active patents on tennis ball machines that respond to the player or use cameras to direct shots. Three active patents were found that overlap with Tennis-E, as each one uses a camera or a wheel-based launcher in a machine that reacts to the player. Table~\ref{tab:patents} compares them with the selected design and gives the effect on the design.
 
 {
   \small
@@ -179,9 +180,9 @@ Patent reseearch was completed by finding active patents on Google Patents that 
 \end{figure}
 
 
-This patent, assigned to Curinginnos Inc., uses cameras to record play, locate the player and the ball machine, and predict where the player's shot will land~\cite{patentkweon}. The system then works out a launch position and a target spot, and the ball machine drives to that position and fires. \field{independent claim number and wording summary}
+This patent, assigned to Curinginnos Inc., uses cameras to record play, locate the player and the ball machine, and predict where the player's shot will land~\cite{patentkweon}. The system then works out a launch position and a target spot, and the ball machine drives to that position and fires. The independent claims are claims 1 and 9. Claim 1 covers a control device that records the game, locates the player and the ball machine, and finds where the ball lands from the moment its vertical direction changes. It then calculates a launch position and an arrival position and sends them to the ball machine, which moves to the launch position and fires.
 
-The overlap with Tennis-E is the use of a camera to observe the player's return and decide where the next shot comes from. The difference is that Tennis-E's launchers are fixed and never drive to a new position, and the camera only classifies the return into a coarse left, centre or right region instead of predicting the full ball and player trajectory. The launcher assigned to that region then fires. Thus, the patent has little impact on the selected design. A mobile launcher like Design~A, which travels to a chosen position before firing, would sit much closer to this patent.
+The overlap with Tennis-E is the use of a camera to observe the player's return and decide where the next shot comes from. The difference is that the Tennis-E launchers are fixed, and the camera only classifies the return as left, centre or right instead of predicting the full trajectory. Thus, the patent has little impact on the selected design. A mobile launcher like Design~A would sit much closer to it.
 
 \subsubsection{US12194342B2: Automatic ball machine apparatus}
 
@@ -192,7 +193,7 @@ The overlap with Tennis-E is the use of a camera to observe the player's return 
   \label{fig:patent-weinlader}
 \end{figure}
 
-This patent, assigned to Volley LLC, describes a ball machine with a three-flywheel launcher and a camera that detects where each ball lands and corrects the aim of the next shot~\cite{patentweinlader}. \field{independent claim number and wording summary}
+This patent, assigned to Volley LLC, describes a ball machine with a three-flywheel launcher and a camera that detects where each ball lands and corrects the aim of the next shot~\cite{patentweinlader}. The independent claims are claims 1 and 11. Claim 1 covers an imaging system, a ball launching system and a controller that sets the launch parameters for a ball, detects where that ball landed, and adjusts the parameters of the next ball to reduce the error from the intended spot.
 
 The overlap is flywheel launching and the use of a camera to watch the court. Tennis-E uses two flywheels instead of three, and the camera is used to choose which launcher fires based on the player's return, not to correct aim from where the previous ball landed. Since Tennis-E will not use landing-based aim correction, the placement target of 95\% of first bounces within 0.5~m has to be met through calibration of the pitch and yaw axes and consistent wheel speed control alone. This puts more weight on the repeatability of the shooter, which is covered in Section~\ref{sec:shooter}.
 
@@ -205,8 +206,8 @@ The overlap is flywheel launching and the use of a camera to watch the court. Te
   \label{fig:patent-mughal}
 \end{figure}
 
-This patent describes a ball machine with wheels that set the speed and spin of the ball, paired with a drone that collects data on the ball in flight~\cite{patentmughal}. An algorithm adjusts the difficulty of the shots based on the player's return rate. \field{independent claim number and wording summary}
+This patent describes a ball machine with wheels that set the speed and spin of the ball, paired with a drone that collects data on the ball in flight~\cite{patentmughal}. An algorithm adjusts the difficulty of the shots based on the player's return rate. The independent claims are claims 1, 11 and 18. Claim 1 covers a set of wheels that control the trajectory and speed of the ball, a processor, and a drone that gathers data on the ball, with the processor controlling the wheels based on a set of parameters and the drone data.
 
-The overlap is wheel-based speed and spin control and adapting the shots to the player. The claims include the drone, which Tennis-E does not use, so the selected design does not fall under this patent. However, if the team were to patent Tennis-E, the competitive mode should not adjust difficulty based on return rate alone. The current plan selects shots based on the player's court region and the return region, which is a different input than return rate.
+The overlap is wheel-based speed and spin control and adapting the shots to the player. The claims include the drone, which Tennis-E does not use, so the selected design does not fall under this patent. Additionally, competitive mode selects shots based on the player's court region and return region rather than return rate, which keeps it clear of the adaptive difficulty claims.
 
-In short, none of the three patents block the selected design. The fixed launchers, the coarse region classification and the region-based shot selection are what separate Tennis-E from the prior art, and the shooter's aiming accuracy has to carry the placement target without help from landing feedback.
+Ultimately, none of the three patents block the selected design. Since Tennis-E has no landing feedback like US12194342B2, the aiming accuracy of the shooter has to meet the placement target on its own.

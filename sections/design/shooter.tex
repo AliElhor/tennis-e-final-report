@@ -1,8 +1,6 @@
 \subsection{Shooter and positioning mechanisms}
 \label{sec:shooter}
 
-\owner{George}
-
 The shooter takes a ball from the feeder, launches it between two flywheels and aims it using a pitch arm and a yaw turntable. All three launchers use the same shooter, as the stationary concept relies on identical units at the left, centre and right positions. It has to cover $\pm30^\circ$ of yaw and $15^\circ$ to $60^\circ$ of pitch (Table~\ref{tab:constraints}) while holding each axis within $\pm2^\circ$ (Table~\ref{tab:objectives}). The wheel speeds for the 40--80~km/h range are covered in Section~\ref{sec:analysis}.
 
 The assembly is split into three groups based on what moves. The fixed group is the base plate, the bottom race of the turntable and the yaw stepper. The yaw group turns on the turntable and carries the side plates, the feed elbow, the top flywheel and the pitch motor, while the pitch arm pivots inside it and carries the bottom flywheel and the shoe. The shooter connects to the feeder at the elbow, to the frame at the base plate and to the electronics bay below the base plate. Each shooter has 15 printed parts and uses only M3 and M4 fasteners, with the drawings in Appendix~\ref{app:drawings} and the costed parts list in Appendix~\ref{app:bom}.
@@ -96,27 +94,25 @@ The printed parts are Bambu PLA Basic at 100\% infill, which has a tensile stren
 
 \paragraph{Load cases.} Case~1 is lifting and positioning the arm, which Section~\ref{sec:analysis} sizes at 0.28~N\,m at the pinion including margin, or 18.7~N on the teeth. Case~2 is the shot reaction. In the release simulation the bottom wheel slowed from 7500 to 6708~rpm over 2.58~ms (Table~\ref{tab:shot-speeds}), which is 205~N of friction force on the ball. This force acts 135.6~mm from the pivot, giving 27.8~N\,m on the arm, 278~N on the sector teeth and 4.2~N\,m on the gearbox. The nip squeeze passes through the pivot, so it adds no moment.
 
-\paragraph{Gear FEA.} The pinion and the arm plate were each run as a linear static stress study in Fusion, with the bore fixed and 200~N applied to one tooth (Figure~\ref{fig:fea-setup}). The first runs with the original 10~mm gears gave 55.0 and 35.2~MPa, which fails the shot case. Thus, the shooter base was widened by 10~mm on each side so both gears could be widened to a 20~mm face, and the slot behind the end tooth of the sector was filled in. A sweep through the full pitch and yaw travel found no new collisions. Since the study is linear, the results for both load cases are found by scaling the 200~N result (Table~\ref{tab:shooter-fea}).
+\paragraph{Gear FEA.} The pinion and the arm plate were each run as a linear static stress study in Fusion with the Bambu PLA Basic properties, the bore fixed and the tooth force applied to one tooth (Figure~\ref{fig:fea-setup}). The shot study uses the 278~N found from the release simulation, and the material, load and mesh are taken from the Fusion study reports in Figure~\ref{fig:fea-report}. Since the study is linear, the lifting case follows directly from the same model at 18.7~N (Table~\ref{tab:shooter-fea}).
 
-Loading the tooth tip is the worst case, as it gives the longest lever arm to the tooth root. In the real mesh the worst point where a single tooth carries the load is closer to the pitch circle, at 15.2~mm radius on the pinion and 99.8~mm on the sector, so both parts were also run with the load on this part of the flank. These mid-flank results are the ones used for the design.
+The load is placed on the flank instead of the tooth tip, as in the real mesh the worst point where a single tooth carries the whole load is close to the pitch circle. For this 12 to 80 tooth pair this point is at 15.2~mm radius on the pinion and 99.8~mm on the sector, so the force is applied to the flank facet covering it.
 
 {
   \small
-  \begin{longtable}{@{}p{.2\linewidth}p{.17\linewidth}p{.13\linewidth}p{.13\linewidth}p{.13\linewidth}p{.13\linewidth}@{}}
-    \caption{Peak tooth-root stress and safety factor against the 39~MPa tensile strength of Bambu PLA Basic.}
+  \begin{longtable}{@{}p{.24\linewidth}p{.17\linewidth}p{.16\linewidth}p{.17\linewidth}p{.16\linewidth}@{}}
+    \caption{Peak von Mises stress at the tooth root and safety factor against the 39~MPa tensile strength of Bambu PLA Basic.}
     \label{tab:shooter-fea}\\
     \toprule
-    Part & FEA at 200~N (MPa) & Case 1: 18.7~N (MPa) & Case 1 safety factor & Case 2: 278~N (MPa) & Case 2 safety factor \\
+    Part & Case 1: 18.7~N (MPa) & Case 1 safety factor & Case 2: 278~N (MPa) & Case 2 safety factor \\
     \midrule
     \endfirsthead
     \toprule
-    Part & FEA at 200~N (MPa) & Case 1: 18.7~N (MPa) & Case 1 safety factor & Case 2: 278~N (MPa) & Case 2 safety factor \\
+    Part & Case 1: 18.7~N (MPa) & Case 1 safety factor & Case 2: 278~N (MPa) & Case 2 safety factor \\
     \midrule
     \endhead
-    R08 pinion, 20~mm face, tip load & 26.1 & 2.4 & 16.0 & 36.3 & 1.07 \\
-    R08 pinion, 20~mm face, mid-flank load & 17.0 & 1.6 & 24.5 & 23.6 & 1.65 \\
-    A02 sector, 20~mm face, tip load & 17.3 & 1.6 & 24.2 & 24.0 & 1.63 \\
-    A02 sector, 20~mm face, mid-flank load & 14.1 & 1.3 & 29.6 & 19.6 & 1.99 \\
+    R08 pinion & 1.6 & 24.5 & 23.7 & 1.65 \\
+    A02 arm plate sector & 1.3 & 29.6 & 19.6 & 1.99 \\
     \bottomrule
   \end{longtable}
 }
@@ -124,25 +120,32 @@ Loading the tooth tip is the worst case, as it gives the longest lever arm to th
 \begin{figure}[H]
   \centering
   \includegraphics[width=.8\linewidth]{figures/fea_setup.png}
-  \caption{Constraints and loads for the mid-flank studies: (a) pinion shaft bore fixed, (b) 200~N on the pinion flank facet between 15.25 and 16.38~mm radius, (c) arm plate pivot bore fixed, (d) 200~N on the end-tooth flank facet between 99.7 and 100.6~mm radius.}
+  \caption{Constraints and loads for the gear studies: (a) pinion shaft bore fixed, (b) tooth force on the pinion flank facet between 15.25 and 16.38~mm radius, (c) arm plate pivot bore fixed, (d) tooth force on the end-tooth flank facet between 99.7 and 100.6~mm radius.}
   \label{fig:fea-setup}
 \end{figure}
 
 \begin{figure}[H]
   \centering
+  \includegraphics[width=.85\linewidth]{figures/fea_report.png}
+  \caption{Excerpts from the Fusion study reports for the 278~N shot case: load and mesh for (a) the pinion and (b) the arm plate, and the Bambu PLA Basic material used for both.}
+  \label{fig:fea-report}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
   \includegraphics[width=.75\linewidth]{figures/fea_von_mises.png}
-  \caption{Von Mises stress (MPa) from Fusion at the full 278~N shot reaction on the mid-flank facet, shown at actual deformation scale: (a) pinion, maximum 23.66~MPa, (b) arm plate sector, maximum 19.62~MPa, with the inset zoomed on the loaded tooth.}
+  \caption{Von Mises stress (MPa) from Fusion at the full 278~N shot reaction on the loaded flank, shown at actual deformation scale: (a) pinion, maximum 23.66~MPa, (b) arm plate sector, maximum 19.62~MPa, with the inset zoomed on the loaded tooth.}
   \label{fig:fea-vm}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=.75\linewidth]{figures/fea_safety_factor.png}
-  \caption{Fusion safety factor at the full 278~N shot reaction on the mid-flank facet, using a Bambu PLA Basic material (2680~MPa, 39~MPa strength) and a target of 1.5: (a) pinion, minimum 1.65, (b) arm plate sector, minimum 1.99.}
+  \caption{Fusion safety factor at the full 278~N shot reaction on the loaded flank, using a Bambu PLA Basic material (2680~MPa, 39~MPa strength) and a target of 1.5: (a) pinion, minimum 1.65, (b) arm plate sector, minimum 1.99.}
   \label{fig:fea-sf}
 \end{figure}
 
-For lifting the arm the gears have safety factors of 24.5 and 29.6, while the shot reaction puts about 15 times more force on the teeth. At mid-flank and the full 278~N, Fusion gives a peak von Mises stress of 23.7~MPa in the pinion and 19.6~MPa in the sector, both at the root of the loaded tooth (Figure~\ref{fig:fea-vm}), which puts them at safety factors of 1.65 and 1.99. Both studies were then run again directly at 278~N with the Bambu material, which gave the same safety factors in Fusion and passes a target of 1.5 (Figure~\ref{fig:fea-sf}). A contact study with both gears meshed was also tried, but the linear Fusion solver could not hold the contact between the teeth.
+For lifting the arm the gears have safety factors of 24.5 and 29.6, while the shot reaction puts about 15 times more force on the teeth. At 278~N, Fusion gives a peak von Mises stress of 23.7~MPa in the pinion and 19.6~MPa in the sector, both at the root of the loaded tooth (Figure~\ref{fig:fea-vm}). This puts them at safety factors of 1.65 and 1.99, which pass a target of 1.5 in Fusion (Figure~\ref{fig:fea-sf}).
 
 Case~2 is also an upper bound, since backlash and flex in the printed parts absorb some of the 2.58~ms impulse. The pinion being the weakest part, it is checked for tooth damage after a series of shots at the highest wheel speed and replaced with a steel m2.5 pinion if it cracks. The 4.2~N\,m peak is 4.3 times the continuous rating of the gearbox, however the same gearbox is rated at 6.9~N\,m in its 280:1 version, so it is checked for slip and play in the same test.
 

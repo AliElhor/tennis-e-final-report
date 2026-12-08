@@ -15,76 +15,228 @@
 \section{Bill of materials}
 \label{app:bom}
 
-\owner{Lead unassigned; group supplies costed subsystem lists}
-
-\prompt{%
-  \begin{itemize}
-    \item Complete component list and quantities.
-    \item Part numbers, suppliers, costs, and purchase status.
-    \item Consistency with assemblies and budget.
-  \end{itemize}
-}
-
-{
-  \small
-  \begin{longtable}{@{}p{.08\linewidth}p{.26\linewidth}p{.08\linewidth}p{.12\linewidth}p{.12\linewidth}p{.17\linewidth}@{}}
-    \caption{Costed BOM template; use exact part numbers and drawing references.}\\
-    \toprule
-    ID & Part / supplier SKU & Qty. & Unit CAD & Total CAD & Status / quote date \\
-    \midrule
-    \endhead
-    \field{ID} & \field{exact part and variant} & \field{qty} & \field{cost} & \field{cost} & \field{purchased/quoted} \\
-    \bottomrule
-  \end{longtable}
-}
-
-% Preamble: \usepackage{longtable,booktabs,array}
-% Optional shading: \usepackage[table]{xcolor}
-
+\begingroup
 \small
-\begin{longtable}{@{}p{.08\linewidth}p{.26\linewidth}p{.08\linewidth}p{.12\linewidth}p{.12\linewidth}p{.17\linewidth}@{}}
-  \caption{Costed bill of materials.}\\
-  \toprule
-  ID & Part / supplier SKU & Qty. & Unit CAD & Total CAD & Status/quote date \\
-  \midrule
-  \endhead
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
 
-  % ---------- Group 1 ----------
-  \multicolumn{6}{@{}l}{\textbf{Ball Storage/Feeder and Camera}} \\
-  \midrule
-  F-01 & NEMA 17 stepper motor, SKU ... & 1 & 18.50 & 18.50 & Purchased \\
-  F-02 & FEETECH FT5320M servo & 2 & 42.00 & 84.00 & Quoted, 2026-12-01 \\
-  F-03 & Arducam IMX296 camera & 1 & 0.00 & 0.00 & Quoted \\
+\begin{longtable}{
+    @{}
+    >{\raggedright\arraybackslash}p{.08\linewidth}
+    >{\raggedright\arraybackslash}p{.36\linewidth}
+    >{\centering\arraybackslash}p{.08\linewidth}
+    >{\raggedleft\arraybackslash}p{.11\linewidth}
+    >{\raggedleft\arraybackslash}p{.11\linewidth}
+    >{\raggedright\arraybackslash}p{.16\linewidth}
+    @{}
+}
 
-  % ---------- Group 2 ----------
-  \midrule
-  \multicolumn{6}{@{}l}{\textbf{Shooter}} \\
-  \midrule
-  S-01 & Flywheel motor, SKU ... & 2 & 0.00 & 0.00 & Quoted \\
+\caption{Costed bill of materials.}
+\label{tab:bom}\\
 
-  % ---------- Group 3 ----------
-  \midrule
-  \multicolumn{6}{@{}l}{\textbf{Base and Electronics}} \\
-  \midrule
-  B-01 & Raspberry Pi, SKU ... & 1 & 0.00 & 0.00 & Purchased \\
+\toprule
+ID & Part / supplier SKU & Qty. & Unit CAD & Total CAD & Status / cost basis \\
+\midrule
+\endfirsthead
 
-  \bottomrule
+\multicolumn{6}{l}{\textit{Table \thetable{} continued}}\\
+\toprule
+ID & Part / supplier SKU & Qty. & Unit CAD & Total CAD & Status / cost basis \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{6}{r}{\textit{Continued on next page}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+% ---------- Ball storage, feeder and camera ----------
+
+\multicolumn{6}{@{}l}{\textbf{Ball Storage/Feeder and Camera}}\\
+\midrule
+
+F-01 & Arducam IMX296 colour global-shutter camera, B0445, RobotShop RB-Adu-261 & 1 & 121.41 & 121.41 & Listed price \\
+F-02 & Raspberry Pi Standard--Mini camera cable, 200 mm, spare & 1 & 2.95 & 2.95 & Budget price \\
+F-03 & SY42STH47-1684A feeder stepper & 3 & 26.71 & 80.13 & Budget price \\
+F-04 & FEETECH FT5320M servo & 6 & 22.26 & 133.56 & Budget price \\
+F-05 & Ball bearing, McMaster-Carr 60355K124 & 3 & 5.76 & 17.28 & Listed price \\
+F-06 & Lazy Susan bearing, McMaster-Carr 6031K17 & 3 & 5.92 & 17.76 & Listed price \\
+F-07 & Screw set (M2, M3, M4, M5) & 1 & 28.99 & 28.99 & Listed price \\
+
+
+\midrule
+\multicolumn{6}{@{}l}{\textit{Feeder printed parts for three launchers; PLA at \$20.00/kg.}}\\
+\midrule
+
+F-P01 & Carousel & 3 & 29.68 & 89.04 & Estimate \\
+F-P02 & Bevel support 2 & 6 & 0.08 & 0.48 & Estimate \\
+F-P03 & Bevel support 1 & 3 & 0.05 & 0.15 & Estimate \\
+F-P04 & Ball helper & 3 & 0.42 & 1.26 & Estimate \\
+F-P05 & Carousel hood & 3 & 0.72 & 2.16 & Estimate \\
+F-P06 & Staging unit & 3 & 1.36 & 4.08 & Estimate \\
+F-P07 & Storage floor 1 & 3 & 8.67 & 26.01 & Estimate \\
+F-P08 & Storage floor 2 & 3 & 5.95 & 17.85 & Estimate \\
+F-P09 & Carousel support 2 & 3 & 7.63 & 22.89 & Estimate \\
+F-P10 & Bottom gate & 3 & 0.06 & 0.18 & Estimate \\
+F-P11 & Upper gate & 3 & 0.04 & 0.12 & Estimate \\
+F-P12 & Motor holder, upper gate & 3 & 0.31 & 0.93 & Estimate \\
+F-P13 & Motor holder, bottom gate & 3 & 0.18 & 0.54 & Estimate \\
+F-P14 & Carousel motor holder & 3 & 1.61 & 4.83 & Estimate \\
+F-P15 & Carousel flange coupler & 3 & 0.39 & 1.17 & Estimate \\
+F-P16 & Carousel support 1 & 3 & 2.68 & 8.04 & Estimate \\
+F-P17 & IR sensor holders & 6 & 0.06 & 0.36 & Estimate \\
+F-P18 & Bottom gate motor shaft & 3 & 0.07 & 0.21 & Estimate \\
+F-P19 & Upper gate motor shaft & 3 & 0.09 & 0.27 & Estimate \\
+F-P20 & Bevel gears & 6 & 0.04 & 0.24 & Estimate \\
+F-P21 & Bottom holder & 3 & 22.75 & 68.25 & Estimate \\
+
+
+multicolumn{4}{r}{\textbf{Feeder and camera subtotal}} & \textbf{651.14} & \\
+
+% ---------- Shooter ----------
+
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Shooter}}\\
+\midrule
+
+\multicolumn{6}{@{}l}{\textit{Quantities are for all three shooters.}}\\
+
+S-01 & AndyMark 775 RedLine flywheel motor, am-3775a & 6 & 35.71 & 214.26 & Quoted, Dec.~7 \\
+S-02 & RedLine encoder kit, am-3773a & 6 & 72.00 & 432.00 & Quoted, Dec.~7 \\
+S-03 & E-S Motor 5840WG-555PM-17-EN pitch gearmotor & 3 & 35.75 & 107.25 & Quoted, Dec.~7 \\
+S-04 & SY42STH47-1684A yaw stepper & 3 & 26.71 & 80.13 & Quoted, Dec.~7 \\
+S-05 & Printed parts, 14 types, Bambu PLA Basic (100\% infill) & 3 sets & 102.84 & 308.52 & Quoted, Dec.~7 \\
+S-06 & Turntable 6.06~in square, McMaster 1544T21 & 3 & 57.31 & 171.93 & Quoted, Dec.~7 \\
+S-07 & Ball bearing 6808 (arm pivot), McMaster 6656K132 & 6 & 42.95 & 257.70 & Quoted, Dec.~7 \\
+S-08 & Ball bearing 696ZZ (wheel shafts), EZO 696ZZP6MC3SRL & 12 & 6.68 & 80.16 & Quoted, Dec.~7 \\
+S-09 & 6~mm steel shaft, 400~mm (cut 158 + 138), McMaster 4138N72 & 3 & 30.73 & 92.19 & Quoted, Dec.~7 \\
+S-10 & Shaft collar, 6~mm, McMaster 6056N14 & 6 & 2.54 & 15.24 & Quoted, Dec.~7 \\
+S-11 & Clamping coupler, 5 to 6~mm, ServoCity 4002-0005-0006 & 6 & 9.95 & 59.70 & Quoted, Dec.~7 \\
+S-12 & M3/M4 screws, nuts and set screws (8 packs), McMaster & 1 lot & 81.36 & 81.36 & Quoted, Dec.~7 \\
+S-13 & Butyl bicycle inner tube, cut into flywheel grip liners & 6 & 10.00 & 60.00 & Estimate \\
+
+\multicolumn{4}{r}{\textbf{Shooter subtotal}} & \textbf{1960.44} & \\
+
+% ---------- Electronics and control ----------
+
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Electronics and Control}}\\
+\midrule
+
+B-01 & Raspberry Pi 5, 4 GB, PiShop SKU 4GB-9024 & 1 & 156.85 & 156.85 & Listed price; not purchased \\
+B-02 & SanDisk High Endurance microSD card, 32 GB & 1 & 18.00 & 18.00 & Estimate \\
+B-03 & Official Raspberry Pi 5 Active Cooler & 1 & 10.00 & 10.00 & Estimate \\
+B-04 & USB-A to USB-C data cable, 1 m & 1 & 8.00 & 8.00 & Estimate \\
+B-05 & RoboClaw $2\times30$ A motor controller, IMC413 & 3 & 192.79 & 578.37 & Budget price \\
+B-06 & RoboClaw $2\times7$ A motor controller, IMC404 & 3 & 114.21 & 342.63 & Budget price \\
+B-07 & DRV8825 stepper driver carrier with heat sink, yaw and feeder & 6 & 5.99 & 35.94 & Budget price \\
+B-08 & ESP32-S3 development board, Canada Robotix SKU 5218 & 3 & 17.99 & 53.97 & Budget price \\
+B-09 & MCP23017 expansion board, ABRA MOD-MCP23017 & 3 & 9.75 & 29.25 & Budget price \\
+B-10 & DFRobot SEN0503 break-beam sensor pair & 3 & 6.43 & 19.29 & Budget price \\
+B-11 & Bourns PDB181-K420K-103B, $10\,\mathrm{k}\Omega$ linear potentiometer for pitch feedback & 3 & 5.00 & 15.00 & Estimate \\
+B-12 & Omron SS-5GL lever microswitch; five per launcher for home, travel limits, and feeder index & 15 & 4.00 & 60.00 & Estimate \\
+
+\multicolumn{4}{r}{\textbf{Electronics and control subtotal}} & \textbf{1327.30} & \\
+
+% ---------- Power, charging and protection ----------
+
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Power, Charging, and Protection}}\\
+\midrule
+
+P-01 & Gens Ace Bashing Pro 3S 15 Ah LiPo battery, GEA15K3S100E5 & 3 & 117.99 & 353.97 & Budget price \\
+P-02 & Hobbywing UBEC 10A V2, 30603003, set to 6 V for gate servos & 3 & 34.24 & 102.72 & Listed price; proposed \\
+P-03 & Pololu D24V22F5, 5 V logic regulator, product 2858 & 3 & 32.88 & 98.64 & Listed price; proposed \\
+P-04 & Pololu D24V90F5, dedicated Raspberry Pi regulator, product 2866 & 1 & 57.07 & 57.07 & Listed price \\
+P-05 & Fused Raspberry Pi power harness, 18 AWG wire and locking terminals & 1 & 12.00 & 12.00 & Estimate \\
+P-06 & Gens Ace iMars Mini 2--4S balance charger with 65 W USB-C power supply & 1 & 62.99 & 62.99 & Listed price; proposed \\
+P-07 & XT60-to-EC5 charge lead, 12 AWG & 1 & 12.00 & 12.00 & Estimate \\
+P-08 & Littelfuse MIDI 80 A main fuse with matching bolt-down holder & 3 sets & 20.00 & 60.00 & Estimate \\
+P-09 & Littelfuse MIDI 60 A flywheel-branch fuse with matching holder & 3 sets & 20.00 & 60.00 & Estimate \\
+P-10 & Eaton Bussmann 15600-06-20 six-circuit blade fuse panel with branch fuses & 3 sets & 25.00 & 75.00 & Estimate \\
+P-11 & Blue Sea Systems m-Series battery isolation switch, 6006 & 3 & 55.00 & 165.00 & Estimate \\
+P-12 & Altran Magnetics ALEV100-BAH, 100 A DC contactor, 12 V coil and auxiliary contact & 3 & 63.27 & 189.81 & Listed price; proposed \\
+P-13 & Schneider Electric XB5AS542 latching emergency-stop pushbutton, two NC contacts & 3 & 55.00 & 165.00 & Estimate \\
+P-14 & Schneider Electric XB5AA31 green reset pushbutton, one NO contact & 3 & 20.00 & 60.00 & Estimate \\
+P-15 & Omron G2R-2-SN DC12 relay with P2RF-08-E socket for reset control circuit & 3 sets & 25.00 & 75.00 & Estimate \\
+P-16 & Basicmicro VClamp regenerative voltage clamp, IMC603 & 3 & 30.00 & 90.00 & Estimate \\
+P-17 & Basicmicro IMC608, $1\,\Omega$, 100 W chassis resistor; proposed bank of three per launcher, pending pulse and thermal verification & 9 & 12.00 & 108.00 & Estimate \\
+P-18 & ISDT BG-8S battery cell monitor and low-voltage alarm; monitoring only, without automatic load isolation & 3 & 45.00 & 135.00 & Estimate \\
+
+\multicolumn{4}{r}{\textbf{Power and protection subtotal}} & \textbf{1882.20} & \\
+
+% ---------- Wiring and electrical assembly hardware ----------
+
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Wiring and Electrical Assembly Hardware}}\\
+\midrule
+
+W-01 & Flexible silicone-insulated copper wire, 8 AWG, red/black, 10 m total & 1 lot & 50.00 & 50.00 & Estimate \\
+W-02 & Flexible silicone-insulated copper wire, 12 AWG, red/black, 12 m total & 1 lot & 36.00 & 36.00 & Estimate \\
+W-03 & Stranded hookup wire, 18 AWG, assorted colours, 20 m total & 1 lot & 25.00 & 25.00 & Estimate \\
+W-04 & Stranded hookup wire, 22 AWG, assorted colours, 30 m total & 1 lot & 20.00 & 20.00 & Estimate \\
+W-05 & EC5 male/female connector pair & 6 pairs & 6.00 & 36.00 & Estimate \\
+W-06 & Covered negative distribution busbar, minimum 100 A rating & 3 & 15.00 & 45.00 & Estimate \\
+W-07 & JST-XH connector assortment, insulated ferrules, and tinned copper ring terminals & 1 lot & 40.00 & 40.00 & Estimate \\
+W-08 & FR-4 plated prototype board, approximately $100\times160$ mm & 3 & 8.00 & 24.00 & Estimate \\
+W-09 & Resistor and ceramic-capacitor assortment for ADC dividers, pull-ups, and input filtering & 1 kit & 20.00 & 20.00 & Estimate \\
+W-10 & Panasonic FR-series electrolytic capacitor, $1000\,\mu\mathrm{F}$, 35 V & 6 & 3.00 & 18.00 & Estimate \\
+W-11 & M16 nylon cable gland with locknut & 12 & 1.50 & 18.00 & Estimate \\
+W-12 & Adhesive-lined heat-shrink tubing and cable ties & 1 kit & 15.00 & 15.00 & Estimate \\
+W-13 & M3 brass standoffs, screws, and nuts & 1 kit & 15.00 & 15.00 & Estimate \\
+W-14 & ABS electronics enclosure, approximately $200\times150\times75$ mm, for local control electronics & 3 & 20.00 & 60.00 & Estimate \\
+
+\multicolumn{4}{r}{\textbf{Wiring and electrical hardware subtotal}} & \textbf{422.00} & \\
+
+% ---------- Base and enclosure ----------
+
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Base and Enclosure}}\\
+\midrule
+
+\multicolumn{6}{@{}l}{\textit{Quantities cover all three aluminium extrusion bases.}}\\
+
+BA-01 & Natural-finish 3030 T-slot aluminium extrusion, 6063-T5, DIY CNC SKU 5834; estimated 10.5 m per base & 31.5 m & 18.50/m & 582.75 & Estimate \\
+BA-02 & Zivon 3030 silver corner-bracket kit; 12 brackets, 24 M6 T-nuts, and 24 M6 screws per kit & 8 kits & 19.99 & 159.92 & Listed price; proposed \\
+BA-03 & Additional M6 T-nuts for 3030 extrusion with 8 mm slots, 100-piece allowance & 1 lot & 20.00 & 20.00 & Estimate \\
+BA-04 & Additional M6$\times$12 mm button-head screws, 100-piece allowance & 1 lot & 10.00 & 10.00 & Estimate \\
+BA-05 & M6 flat washers, 100-piece allowance & 1 lot & 5.00 & 5.00 & Estimate \\
+BA-06 & Sanded plywood, 18 mm, $1220\times2440$ mm sheet, for feeder and shooter mounting decks & 1 sheet & 75.00 & 75.00 & Estimate \\
+BA-07 & Plywood, 6 mm, $1220\times2440$ mm sheet, for removable enclosure panels and gussets & 2 sheets & 40.00 & 80.00 & Estimate \\
+BA-08 & Bolt-on rubber foot, approximately 40 mm diameter & 12 & 2.00 & 24.00 & Estimate \\
+BA-09 & 3030 extrusion end-mount plate with M8 threaded hole for foot attachment & 12 & 3.00 & 36.00 & Estimate \\
+BA-10 & Aluminium plate, approximately $300\times200\times3$ mm, for braking-resistor mounting and heat spreading & 3 & 15.00 & 45.00 & Estimate \\
+BA-11 & PETG filament, 1.75 mm, 1 kg spool, for camera clamps, cable covers, and fittings & 1 spool & 25.00 & 25.00 & Estimate \\
+BA-12 & Hook-and-loop battery retention strap, approximately $25\times400$ mm & 6 & 3.00 & 18.00 & Estimate \\
+BA-13 & Bolt-on carry handle, approximately 120 mm mounting spacing & 6 & 4.00 & 24.00 & Estimate \\
+
+\multicolumn{4}{r}{\textbf{Base subtotal: three launchers}} & \textbf{1104.67} & \\
+\multicolumn{4}{r}{\textbf{Estimated cost per base}} & \textbf{368.22} & \\
+
+% ---------- Cost summary ----------
+
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Cost Summary}}\\
+\midrule
+
+\multicolumn{4}{r}{Feeder actuation, printed parts, and camera} & 618.38 & \\
+\multicolumn{4}{r}{Shooter} & 1960.44 & \\
+\multicolumn{4}{r}{Electronics and control} & 1327.30 & \\
+\multicolumn{4}{r}{Power, charging, and protection} & 1882.20 & \\
+\multicolumn{4}{r}{Wiring and electrical assembly hardware} & 422.00 & \\
+\multicolumn{4}{r}{Bases and enclosure hardware} & 1104.67 & \\
+
+\midrule
+\multicolumn{4}{r}{\textbf{Subtotal of listed components}} & \textbf{7314.99} & \\
+
+\midrule
+\multicolumn{6}{@{}p{.95\linewidth}@{}}{\footnotesize Estimated allowances are not confirmed supplier quotations. Tax, shipping, cutting fees, and labour are excluded.}\\
+
 \end{longtable}
 
-
-\section{Morphological chart and full decision matrices}
-\label{app:matrix}
-
-\owner{Lead unassigned; Izaac supplies alternatives and Jarryd supplies selection rationale}
-
-\prompt{%
-  \begin{itemize}
-    \item Function and solution combinations.
-    \item Complete scoring, weights, and supporting rationale.
-    \item Sensitivity analysis and selection results.
-  \end{itemize}
-}
-
+\endgroup
 
 \section{Mechanical drawings and assembly package}
 \label{app:drawings}
@@ -114,8 +266,15 @@
   \end{tabularx}
 }
 
+\subsection{Shooter drawings}
+\label{app:shooter-drawings}
 
-\section{Electrical schematics, pinout and harness}
+The drawings below cover the 13 printed shooter parts, one A3 sheet per part, generated from the Fusion model with dimensions in millimetres. Purchased parts such as the bearings, shafts, motors and turntable are bought to their catalogue specifications and are listed in Appendix~\ref{app:bom} instead. All parts are printed in Bambu PLA Basic, and the tolerance of $\pm0.2$~mm applies unless noted, with bearing seats and shaft bores sized from test prints.
+
+\includepdf[pages=-, landscape=false, fitpaper=false, scale=0.9, angle=90, pagecommand={\thispagestyle{plain}}]{figures/shooter_drawings.pdf}
+
+
+\section{Electrical schematics}
 \label{app:electrical}
 
 \input{snippets/appendix_e_diagrams}

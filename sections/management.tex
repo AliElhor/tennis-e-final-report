@@ -163,178 +163,30 @@ The remaining time in March will be used to complete changes, repeat testing, an
 
 \subsection{Budget and expected cost}
 
-Table~\ref{tab:budget} organizes the expected hardware costs by subsystem. Quantities reflect the complete three-launcher system, not one individual shooter. The Raspberry Pi and camera are shared, while each launcher requires its own local controller, motor drivers, battery, and distribution hardware.
+The current cost estimate covers the three-launcher system, including the shared vision hardware, launcher components, electrical systems, and bases. The itemized bill of materials in Appendix~\ref{app:bom}, Table~\ref{tab:bom}, records the specific quantities, prices, and purchasing status of individual parts. Table~\ref{tab:budget} summarizes these costs by subsystem.
 
-All prices are recorded in Canadian dollars. Shipping, applicable taxes, are not included in the calculations budget below.
+\begin{table}[htbp]
+    \centering
+    \caption{Estimated project costs.}
+    \label{tab:budget}
+    \begin{tabular}{@{}lr@{}}
+        \toprule
+        Category & Cost (CAD) \\
+        \midrule
+        Feeder actuation, printed parts, and camera & 618.38 \\
+        Shooter & 1960.44 \\
+        Electronics and control & 1327.30 \\
+        Power, charging, and protection & 1882.20 \\
+        Wiring and electrical assembly hardware & 422.00 \\
+        Bases and enclosure hardware & 1104.67 \\
+        \midrule
+        \textbf{Subtotal of listed components} & \textbf{7314.99} \\
+        \bottomrule
+    \end{tabular}
+    \smallskip
+    \begin{minipage}{0.95\linewidth}
+        \footnotesize All amounts are in Canadian dollars and exclude tax, shipping, and additional fees.
+    \end{minipage}
+\end{table}
 
-{
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.15}
-
-\begin{longtable}{
-    @{}
-    p{0.16\linewidth}
-    p{0.40\linewidth}
-    >{\raggedleft\arraybackslash}p{0.12\linewidth}
-    >{\centering\arraybackslash}p{0.07\linewidth}
-    >{\raggedleft\arraybackslash}p{0.13\linewidth}
-    @{}
-}
-
-\caption{Expected costs (in CAD).}
-\label{tab:budget}\\
-
-\toprule
-Subsystem & Part & Unit price & Qty. & Subtotal \\
-\midrule
-\endfirsthead
-
-\multicolumn{5}{l}{\textit{Table \thetable{} continued}}\\
-\toprule
-Subsystem & Part & Unit price & Qty. & Subtotal \\
-\midrule
-\endhead
-
-\midrule
-\multicolumn{5}{r}{\textit{Continued on next page}}\\
-\endfoot
-
-\bottomrule
-\endlastfoot
-
-Shooter
-& AndyMark 775 RedLine motor, no pinion
-& 35.71 & 6 & 214.26 \\
-
-& RedLine encoder kit, am-3773a
-& 72.00 & 6 & 432.00 \\
-
-& RoboClaw 2$\times$30 A, IMC413
-& 192.79 & 3 & 578.37 \\
-
-& Flywheel materials and contact surfaces
-& TBD & 6 & TBD \\
-
-\midrule
-
-Positioning
-& E-S Motor 5840WG-555PM-17-EN, 12 V
-& 35.75 & 3 & 107.25 \\
-
-& RoboClaw 2$\times$7 A, IMC404
-& 114.21 & 3 & 342.63 \\
-
-& SY42STH47-1684A yaw stepper
-& 26.71 & 3 & 80.13 \\
-
-& DRV8825 driver with heat sink*
-& 5.99 & 3 & 17.97 \\
-
-& Gears, bearings, and shafts
-& TBD & 3 sets & TBD \\
-
-\midrule
-
-Feeder
-& SY42STH47-1684A feeder stepper
-& 26.71 & 3 & 80.13 \\
-
-& DRV8825 driver with heat sink*
-& 5.99 & 3 & 17.97 \\
-
-& FEETECH FT5320M gate servo
-& 22.26 & 6 & 133.56 \\
-
-& Reservoir and feeder materials
-& TBD & 3 sets & TBD \\
-
-\midrule
-
-Control and sensing
-& ESP32-S3 development board,
-Canada Robotix SKU 5218*
-& 17.99 & 3 & 53.97 \\
-
-& MCP23017 expansion board,
-ABRA MOD-MCP23017*
-& 9.75 & 3 & 29.25 \\
-
-& DFRobot SEN0503 break-beam sensor pair*
-& 6.43 & 3 & 19.29 \\
-
-& Pitch-angle sensor
-& TBD & 3 & TBD \\
-
-& Home, limit, and feeder-index sensors
-& TBD & TBD & TBD \\
-
-\midrule
-
-Vision
-& Raspberry Pi 5, 4 GB*
-& 156.85 & 1 & 156.85 \\
-
-& Raspberry Pi Camera Module 3 Wide
-& 50.95 & 1 & 50.95 \\
-
-& Pi 5 Standard--Mini camera cable,
-200 mm
-& 2.95 & 1 & 2.95 \\
-
-& microSD card and active cooling
-& TBD & 1 set & TBD \\
-
-\midrule
-
-Power
-& Gens Ace Bashing Pro,
-3S 15 Ah LiPo, GEA15K3S100E5*
-& 117.99 & 3 & 353.97 \\
-
-& Regulated logic and servo supplies
-& TBD & 3 sets & TBD \\
-
-& Main fuses, holders, and isolators
-& TBD & 3 sets & TBD \\
-
-& Contactors and emergency-stop hardware
-& TBD & 3 sets & TBD \\
-
-& Voltage clamps and braking resistors
-& TBD & 3 sets & TBD \\
-
-& Battery cell monitoring
-& TBD & 3 sets & TBD \\
-
-& Wiring, connectors, and distribution hardware
-& TBD & 3 sets & TBD \\
-
-& Compatible balance charger
-& TBD & TBD & TBD \\
-
-\midrule
-
-Structure
-& Frame and enclosure materials
-& TBD & 3 sets & TBD \\
-
-& Filament for printed parts
-& TBD & TBD & TBD \\
-
-& Fasteners and mounting hardware
-& TBD & 3 sets & TBD \\
-
-\midrule
-
-Testing
-& Test supplies and replacement parts
-& TBD & 1 allowance & TBD \\
-
-\midrule
-\multicolumn{4}{r}{\textbf{Total expected expenditure}} &
-\textbf{TBD} \\
-
-\end{longtable}
-}
-\noindent\textit{* Proposed part used for budgeting; final selection and provider needs to be confirmed.}
+The subtotal of priced items is \$7314.99 CAD, which excludes taxes, shipping, and any other additional fees. The shooter components and power system account for the largest portions of the estimate. To reduce fabrication costs, the bases will use standard 3030 aluminium extrusion with plywood mounting decks and enclosure panels. The Raspberry Pi and camera are shared across the three launchers so count as a single cost. Each launcher requires its own motors, control hardware, and electrical equipment, which consequently triples the cost for this section. 
