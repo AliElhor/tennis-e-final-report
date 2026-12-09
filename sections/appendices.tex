@@ -288,8 +288,6 @@ The drawings below cover the 13 printed shooter parts, one A3 sheet per part, ge
 \section{Test procedures, raw data and software configuration}
 \label{app:test}
 
-\owner{Lead unassigned; Ali supplies verification records and software details}
-
 For each physical trial, retain the shot identifier, CAD and firmware revisions, launcher and ball identifiers, surface material, camera calibration, command and measured angles, encoder speeds, loaded bus voltage and exit speed. Record timestamps for the observation, decision, readiness, gate release and ball clearance using a common time base or a measured clock offset. Preserve failed feeds and missed detections in the trial set so that reliability and region accuracy use the full denominator. The simulation repository supplies a prototype-shot CSV header for paired pre- and post-shot shaft speeds and exit speed. At the time of this analysis it contained no physical shot records.
 
 For vision verification, keep the original clip and its independently assigned return and player labels with the calibration used for the run. Separate calibration recordings from the held-out evaluation set. Report correct classifications over all labelled opportunities and tabulate missed detections separately for each task. Firmware review against the proposed pin allocation should confirm UART routing, stepper enable polarity, digital input levels and the gate-inhibit state at boot before connecting actuators.
