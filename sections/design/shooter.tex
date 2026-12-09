@@ -3,7 +3,7 @@
 
 The shooter takes a ball from the feeder, launches it between two flywheels and aims it using a pitch arm and a yaw turntable. All three launchers use the same shooter, as the stationary concept relies on identical units at the left, centre and right positions. It has to cover $\pm30^\circ$ of yaw and $15^\circ$ to $60^\circ$ of pitch (Table~\ref{tab:constraints}) while holding each axis within $\pm2^\circ$ (Table~\ref{tab:objectives}). The wheel speeds for the 40--80~km/h range are covered in Section~\ref{sec:analysis}.
 
-The assembly is split into three groups based on what moves. The fixed group is the base plate, the bottom race of the turntable and the yaw stepper. The yaw group turns on the turntable and carries the side plates, the feed elbow, the top flywheel and the pitch motor, while the pitch arm pivots inside it and carries the bottom flywheel and the shoe. The shooter connects to the feeder at the elbow, to the frame at the base plate and to the electronics bay below the base plate. Each shooter has 15 printed parts and uses only M3 and M4 fasteners, with the drawings in Appendix~\ref{app:drawings} and the costed parts list in Appendix~\ref{app:bom}.
+The assembly is split into three groups based on what moves. The fixed group is the base plate, the bottom race of the turntable and the yaw stepper. The yaw group turns on the turntable and carries the side plates, the feed elbow, the top flywheel and the pitch motor, while the pitch arm pivots inside it and carries the bottom flywheel and the shoe. The shooter connects to the feeder at the elbow, to the frame at the base plate and to the electronics bay below the base plate. Each shooter has 14 printed parts and uses only M3 and M4 fasteners, with the drawings in Appendix~\ref{app:drawings} and the costed parts list in Appendix~\ref{app:bom}.
 
 % >>> NOTE (George): FIGURE - labelled overview of the shooter (FDP slide 8 render, or a new
 % >>> Fusion screenshot of the rev 2 model). Save as figures/shooter_overview.png, uncomment,
@@ -31,8 +31,9 @@ Table~\ref{tab:shooter-params} lists the main parameters. The masses come from t
     \midrule
     \endhead
     Total mass per shooter & 4.97~kg (7.46~kg with 1.5 margin) \\
-    Fixed / yawing / pitch arm mass & 1.24 / 3.73 / 1.30~kg \\
-    Wheel diameter, width & 101~mm, \field{46}~mm \\
+    Fixed / yawing group mass (arm included) & 1.24 / 3.73~kg \\
+    Pitch arm mass & 1.30~kg \\
+    Wheel diameter, width & 101~mm, 50~mm (46~mm groove) \\
     Wheel contact radius & 41.7~mm \\
     Nip gap (67~mm ball) & 52~mm, 22\% squeeze \\
     Flywheel spin inertia (each) & $2.59\times10^{-4}$~kg\,m$^2$ \\
@@ -64,7 +65,7 @@ The top wheel is fixed and the bottom wheel swings on an arm around the top axle
 
 The top wheel wraps the ball for 85 to $135^\circ$ depending on pitch, while the bottom wheel only joins 25~mm before the nip at every angle. This is consistent with the release model in Section~\ref{sec:analysis}, where the top wheel carried load for 10.66~ms and the bottom wheel for 2.58~ms. Thus, each wheel has its own motor and speed feedback.
 
-Both wheels are 101~mm in diameter and \field{46}~mm wide, with an R36 groove that gives a 41.7~mm contact radius. The groove also centres the ball, so no side rails are needed in the tunnel, and a 2~mm strip of bike inner tube is stretched into it for grip. Each wheel is printed solid (233.8~g) as a solid wheel is easier to balance, and is clamped with set screws onto a 6~mm steel shaft (158~mm top, 138~mm bottom) running in two 696ZZ bearings. An AndyMark RedLine drives each shaft directly through a flexible coupler, the coupler being housed in a vented spacer so the motor can still cool. Each rotating assembly has a spin inertia of $2.59\times10^{-4}$~kg\,m$^2$.
+Both wheels are 101~mm in diameter and 50~mm wide, with a 46~mm wide R36 groove that gives a 41.7~mm contact radius. The groove also centres the ball, so no side rails are needed in the tunnel, and a 2~mm strip of bike inner tube is stretched into it for grip. Each wheel is printed solid (233.8~g) as a solid wheel is easier to balance, and is clamped with set screws onto a 6~mm steel shaft (158~mm top, 138~mm bottom) running in two 696ZZ bearings. An AndyMark RedLine drives each shaft directly through a flexible coupler, the coupler being housed in a vented spacer so the motor can still cool. Each rotating assembly has a spin inertia of $2.59\times10^{-4}$~kg\,m$^2$.
 
 % >>> NOTE (George): FIGURE (optional) - wheel drawing showing the R36 groove and liner. One page
 % >>> from the drawing PDF works:
@@ -76,12 +77,12 @@ Two other layouts were modelled before this one was selected. Swinging the top w
 
 \paragraph{Pitch.} The arm (1.30~kg) pivots on two 6808 bearings concentric with the top axle, so the top wheel stays fixed while the arm swings around it. The launch angle being equal to the arm angle, no conversion is needed between the commanded pitch and the arm position. The arm's centre of gravity is 107.4~mm from the pivot, giving a gravity torque of 0.127 to 0.964~N\,m from $15^\circ$ to $60^\circ$.
 
-The arm is driven by the E-S 5840WG-555PM-17-EN worm gearmotor selected in the electrical design (Section~\ref{sec:Electrical}), which is rated at 230~rpm and 0.981~N\,m~\cite{espitchdatasheet}. A 12-tooth m2.5 pinion drives a sector cut into the right arm plate at a 100~mm pitch radius, a 6.67:1 reduction. Since the pinion needs 0.28~N\,m through 145~rpm (Section~\ref{sec:analysis}), the motor has a speed margin of 1.6 and a torque margin of 3.5. The 555 motor is larger than the motor first modelled, but a CAD check found no collisions over the full yaw travel. A worm gearbox resists back-driving, however at 17:1 this is not guaranteed, so it is checked on the bench and the RoboClaw holds position if the arm slips. Pitch angle is read by a separate angle sensor on the ESP32-S3 and homed against \field{the lower stop / a limit switch}, with mechanical stops at \field{stop angles}.
+The arm is driven by the E-S 5840WG-555PM-17-EN worm gearmotor selected in the electrical design (Section~\ref{sec:Electrical}), which is rated at 230~rpm and 0.981~N\,m~\cite{espitchdatasheet}. A 12-tooth m2.5 pinion drives a sector cut into the right arm plate at a 100~mm pitch radius, a 6.67:1 reduction. Since the pinion needs 0.28~N\,m through 145~rpm (Section~\ref{sec:analysis}), the motor has a speed margin of 1.6 and a torque margin of 3.5. The 555 motor is larger than the motor first modelled, but a CAD check found no collisions over the full yaw travel. A worm gearbox resists back-driving, however at 17:1 this is not guaranteed, so it is checked on the bench and the RoboClaw holds position if the arm slips. Pitch angle is read by a separate angle sensor on the ESP32-S3 and homed against a lever microswitch at the lower end of travel, with a second microswitch at the upper end as a travel limit (Omron SS-5GL, read through the MCP23017 expander in Section~\ref{sec:Electrical}).
 
 % >>> NOTE (George): FIGURE - pitch arm and sector gear at 15 deg and 60 deg pitch (two Fusion
 % >>> screenshots side by side, side view). Shows the arm swinging about the top axle.
 
-\paragraph{Yaw.} The yaw group turns on a 154~mm McMaster 1544T21 turntable rated for 2.2~kN, which is far more than the 3.73~kg it carries and leaves margin for the tipping moment from the shot. A NEMA~17 stepper drives a 20-tooth pinion into a 140-tooth ring gear for a 7:1 reduction, so one full step is $0.26^\circ$ of yaw, well within the $\pm2^\circ$ tolerance. The stepper runs open loop on a DRV8825, so yaw position depends on homing with \field{homing switch type and location} and on no steps being missed. Hard stops in the base plate are at $\pm35^\circ$. There is no slip ring, as the motor wires pass through a tube on the yaw axis where they twist the least.
+\paragraph{Yaw.} The yaw group turns on a 154~mm McMaster 1544T21 turntable rated for 2.2~kN, which is far more than the 3.73~kg it carries and leaves margin for the tipping moment from the shot. A NEMA~17 stepper drives a 20-tooth pinion into a 140-tooth ring gear for a 7:1 reduction, so one full step is $0.26^\circ$ of yaw, well within the $\pm2^\circ$ tolerance. The stepper runs open loop on a DRV8825, so yaw position depends on homing against a lever microswitch at the centre of travel and on no steps being missed. Hard stops in the base plate are at $\pm35^\circ$. There is no slip ring, as the motor wires pass through a tube on the yaw axis where they twist the least.
 
 % >>> NOTE (George): FIGURE (optional) - top view of the ring gear, pinion and turntable.
 
@@ -149,14 +150,14 @@ For lifting the arm the gears have safety factors of 24.5 and 29.6, while the sh
 
 Case~2 is also an upper bound, since backlash and flex in the printed parts absorb some of the 2.58~ms impulse. The pinion being the weakest part, it is checked for tooth damage after a series of shots at the highest wheel speed and replaced with a steel m2.5 pinion if it cracks. The 4.2~N\,m peak is 4.3 times the continuous rating of the gearbox, however the same gearbox is rated at 6.9~N\,m in its 280:1 version, so it is checked for slip and play in the same test.
 
-\paragraph{Shafts and flywheels.} Treating each 6~mm shaft as simply supported under the 300~N squeeze, $\sigma = 32Fab/(\pi d^3 L)$ gives 446~MPa on the top shaft (126.8~mm span) and 367~MPa on the bottom shaft (106.9~mm span), which has to stay under the shaft yield strength \field{check McMaster 4138N72}. The load only lasts about 10~ms per shot, so fatigue is not the limiting case. For the wheels, the hoop stress $\sigma \approx \frac{3+\nu}{4}\rho\omega^2R^2$ is 2.9~MPa at 10\,000~rpm, a safety factor of 13. The wheels are still spin tested behind a guard before the first shot.
+\paragraph{Shafts and flywheels.} Treating each 6~mm shaft as simply supported under the 300~N squeeze, $\sigma = 32Fab/(\pi d^3 L)$ gives 446~MPa on the top shaft (126.8~mm span) and 367~MPa on the bottom shaft (106.9~mm span), against a tensile strength of about 680~MPa for the McMaster 4138N72 shaft, estimated from its Brinell 197 hardness ($\sigma_u \approx 3.45\,HB$). This is a safety factor of about 1.5 on the top shaft and 1.9 on the bottom shaft, which is low for a steel shaft, so the shafts are checked for permanent bending after the first shots and 8~mm shafts are the fallback. The load only lasts about 10~ms per shot, so fatigue is not the limiting case. For the wheels, the hoop stress $\sigma \approx \frac{3+\nu}{4}\rho\omega^2R^2$ is 2.9~MPa at 10\,000~rpm, a safety factor of 13. The wheels are still spin tested behind a guard before the first shot.
 
 \subsubsection{Frame, guarding and assembly}
 \label{sec:shooter-assembly}
 
 Every part fits a 256 by 256~mm print bed. The gears and wheels are printed solid as they carry the highest stresses, while the plates and elbow can be printed at 30\% infill, which lowers the printed mass per shooter from 2.86 to about 1.55~kg (Appendix~\ref{app:bom}). The shot load goes from the wheels through the shafts and bearings into the arm and side plates, then through the turntable into the frame.
 
-The top wheel is exposed where it reaches into the ball tunnel, so a printed guard is required before any powered test, leaving only the ball inlet and outlet open (Table~\ref{tab:constraints}). \field{guard design and status}
+The top wheel is exposed where it reaches into the ball tunnel, so a printed guard is required before any powered test, leaving only the ball inlet and outlet open (Table~\ref{tab:constraints}). The guard is a printed shroud that closes over the top wheel and the ball tunnel, leaving only the inlet from the feed elbow and the outlet at the shoe open. It is fitted to the side plates and is printed and installed before the spin test.
 
 Before the full build, a bench rig with one wheel and swappable 3, 5 and 7~mm shells is used to find the smallest squeeze that never stalls the ball. The assembly order is the turntable and stepper, then the shooter base and ring gear, then the side plates and top wheel, and finally the arm. Following assembly, the pitch and yaw travel, gear backlash, free wheel rotation and feeder clearance are checked.
 
