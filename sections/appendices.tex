@@ -1,23 +1,20 @@
-\section{Detailed calculations and simulation records}
+\section{Flywheel recovery calculation}
 \label{app:calculations}
 
-\owner{Lead unassigned; Ali supplies analysis with subsystem inputs}
+The two wheels begin the simulated shot at the same speed, but the upper wheel engages the ball first and loses more angular momentum. The 7500 rpm case in Table~\ref{tab:shot-speeds} illustrates how this difference translates into a separate recovery torque for each motor. Both wheels coast freely during contact. At ball clearance the upper wheel is turning at 6083 rpm and the lower at 6708 rpm, giving speed losses of 1417 and 792 rpm, respectively.
 
-The coasting-shot series used the November 28 Fusion export identified by 231811.350203Z, the solid-PLA mass sheet, 2 mm mesh clustering, a 0.05 mm contact skin and a 12.5 $\mu$s integration step. To reproduce the 7500 rpm case from the simulation repository, set the shell variable \texttt{cad} to the export directory containing the assembly JSON and meshes, activate the project environment, and run:
-\begin{verbatim}
-python -m validation.launcher_release "$cad" --rpm 7500 \
-    --cell 0.002 --dt 0.0000125 --output /tmp/tennis-release
-\end{verbatim}
-Repeat at 5000 and 10000 rpm with separate output directories. The CSV gives ball position, velocity and signed local shaft speeds. The JSON records contact intervals and clearance time. For the 7500 rpm case, the upper axle lost $0.0002663(7500-6083)2\pi/60=0.0395$ N\,m\,s of angular momentum. Dividing by 0.50 s gives the 0.079 N\,m net recovery torque used in Section~\ref{sec:analysis}.
-
-For the positioning calculation, the November 30 export identified by 054409.720179Z supplies the moving geometry, joint axes and enabled pitch limits. With \texttt{cad} set to that directory, the conservative motion case is:
-\begin{verbatim}
-python -m validation.positioning "$cad/assembly.json" /tmp/tennis-axes \
-    --yaw-span-deg 52 --yaw-mid-from-export-deg -3.5 \
-    --pitch-span-deg 55 --pitch-mid-from-export-deg 17.7 --duration 0.40
-\end{verbatim}
-The output torques are at the stage axes. Applying the appropriate external gear reduction, efficiency, missing-mass allowance and design margin produces the pinion criteria. The independent-axis runs do not measure controller settling time.
-
+For the direct-drive configuration, the estimated wheel-and-shaft inertia is $J=2.663\times10^{-4}\,\mathrm{kg\,m^2}$ per axle. If both wheels return to 7500 rpm in the assumed $T=0.50\,\mathrm{s}$ recovery interval, the mean net shaft torques are
+\[
+  \bar{\tau}_{\mathrm{upper}}=\frac{J}{T}\frac{2\pi}{60}(1417)=0.079\,\mathrm{N\,m},
+  \qquad
+  \bar{\tau}_{\mathrm{lower}}=\frac{J}{T}\frac{2\pi}{60}(792)=0.044\,\mathrm{N\,m}.
+\]
+Here $2\pi/60$ converts rpm to radians per second. The energy that the drives must restore to the two rotating assemblies follows from the difference in kinetic energy before and after the shot:
+\[
+  \Delta E=\frac{J}{2}\left(\frac{2\pi}{60}\right)^2
+  \left[(7500^2-6083^2)+(7500^2-6708^2)\right]\approx44.6\,\mathrm{J}.
+\]
+Restoring this energy in 0.50 s requires approximately 89 W of mean mechanical power across both shafts. The upper drive supplies about 1.8 times the recovery torque of the lower drive in this case. Battery demand also depends on motor and controller efficiency, rotating hardware omitted from the inertia estimate, and mechanical losses. A change in the requested speed between shots imposes a separate acceleration load, evaluated in Section~\ref{sec:analysis}.
 
 \section{Bill of materials}
 \label{app:bom}
@@ -295,11 +292,3 @@ The base drawings cover one launcher base: the assembly with the feeder and shoo
     \bottomrule
   \end{longtable}
 }
-
-
-\section{Test procedures, raw data and software configuration}
-\label{app:test}
-
-For each physical trial, retain the shot identifier, CAD and firmware revisions, launcher and ball identifiers, surface material, camera calibration, command and measured angles, encoder speeds, loaded bus voltage and exit speed. Record timestamps for the observation, decision, readiness, gate release and ball clearance using a common time base or a measured clock offset. Preserve failed feeds and missed detections in the trial set so that reliability and region accuracy use the full denominator. The simulation repository supplies a prototype-shot CSV header for paired pre- and post-shot shaft speeds and exit speed. At the time of this analysis it contained no physical shot records.
-
-For vision verification, keep the original clip and its independently assigned return and player labels with the calibration used for the run. Separate calibration recordings from the held-out evaluation set. Report correct classifications over all labelled opportunities and tabulate missed detections separately for each task. Firmware review against the proposed pin allocation should confirm UART routing, stepper enable polarity, digital input levels and the gate-inhibit state at boot before connecting actuators.
