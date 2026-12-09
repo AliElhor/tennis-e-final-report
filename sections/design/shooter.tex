@@ -3,17 +3,14 @@
 
 The shooter takes a ball from the feeder, launches it between two flywheels and aims it using a pitch arm and a yaw turntable. All three launchers use the same shooter, as the stationary concept relies on identical units at the left, centre and right positions. It has to cover $\pm30^\circ$ of yaw and $15^\circ$ to $60^\circ$ of pitch (Table~\ref{tab:constraints}) while holding each axis within $\pm2^\circ$ (Table~\ref{tab:objectives}). The wheel speeds for the 40--80~km/h range are covered in Section~\ref{sec:analysis}.
 
-The assembly is split into three groups based on what moves. The fixed group is the base plate, the bottom race of the turntable and the yaw stepper. The yaw group turns on the turntable and carries the side plates, the feed elbow, the top flywheel and the pitch motor, while the pitch arm pivots inside it and carries the bottom flywheel and the shoe. The shooter connects to the feeder at the elbow, to the frame at the base plate and to the electronics bay below the base plate. Each shooter has 14 printed parts and uses only M3 and M4 fasteners, with the drawings in Appendix~\ref{app:drawings} and the costed parts list in Appendix~\ref{app:bom}.
+The assembly is split into three groups based on what moves (Figure~\ref{fig:shooter-overview}). The fixed group is the base plate, the bottom race of the turntable and the yaw stepper. The yaw group turns on the turntable and carries the side plates, the feed elbow, the top flywheel and the pitch motor, while the pitch arm pivots inside it and carries the bottom flywheel and the shoe. The shooter connects to the feeder at the elbow, to the frame at the base plate and to the electronics bay below the base plate. Each shooter has 14 printed parts and uses only M3 and M4 fasteners, with the drawings in Appendix~\ref{app:drawings} and the costed parts list in Appendix~\ref{app:bom}.
 
-% >>> NOTE (George): FIGURE - labelled overview of the shooter (FDP slide 8 render, or a new
-% >>> Fusion screenshot of the rev 2 model). Save as figures/shooter_overview.png, uncomment,
-% >>> and mention it above ("...three groups based on what moves (Figure~\ref{fig:shooter-overview})").
-% \begin{figure}[H]
-%   \centering
-%   \includegraphics[width=.75\linewidth]{figures/shooter_overview.png}
-%   \caption{Shooter assembly showing the fixed group, yaw group and pitch arm.}
-%   \label{fig:shooter-overview}
-% \end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.95\linewidth]{figures/shooter_overview.png}
+  \caption{Shooter assembly (Fusion model, rev 2).}
+  \label{fig:shooter-overview}
+\end{figure}
 
 Table~\ref{tab:shooter-params} lists the main parameters. The masses come from the Fusion model with every printed part at 100\% infill, which is the heaviest the shooter can be, and a 1.5 margin is applied wherever they are used to size the motors.
 
@@ -52,16 +49,14 @@ Table~\ref{tab:shooter-params} lists the main parameters. The masses come from t
 
 \subsubsection{Flywheels, nip and ball guidance}
 
-The top wheel is fixed and the bottom wheel swings on an arm around the top axle. The ball drops into the feed elbow and lands on the back of the top wheel, which wraps it under the wheel against a fixed shell with about 0.5~mm of squeeze. The ball then climbs a $10^\circ$ ramp onto the shoe, where the squeeze increases to 4~mm, and the bottom wheel joins about 25~mm before the nip. The nip gap is 52~mm for a 67~mm ball, a 22\% squeeze.
+The top wheel is fixed and the bottom wheel swings on an arm around the top axle (Figure~\ref{fig:shooter-path}). The ball drops into the feed elbow and lands on the back of the top wheel, which wraps it under the wheel against a fixed shell with about 0.5~mm of squeeze. The ball then climbs a $10^\circ$ ramp onto the shoe, where the squeeze increases to 4~mm, and the bottom wheel joins about 25~mm before the nip. The nip gap is 52~mm for a 67~mm ball, a 22\% squeeze.
 
-% >>> NOTE (George): FIGURE - side section of the ball path (FDP slide 9 left image with steps
-% >>> 1-4, or a section view from the drawings). Uncomment and reference it in the paragraph above.
-% \begin{figure}[H]
-%   \centering
-%   \includegraphics[width=.7\linewidth]{figures/shooter_path.png}
-%   \caption{Ball path: drop from the feeder, wrap under the top wheel, shoe, then nip.}
-%   \label{fig:shooter-path}
-% \end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.9\linewidth]{figures/shooter_path.png}
+  \caption{Side view with the near side plate, arm plate and pitch drive hidden, showing the ball path from the feed elbow, under the top wheel and along the shoe to the nip.}
+  \label{fig:shooter-path}
+\end{figure}
 
 The top wheel wraps the ball for 85 to $135^\circ$ depending on pitch, while the bottom wheel only joins 25~mm before the nip at every angle. This is consistent with the release model in Section~\ref{sec:analysis}, where the top wheel carried load for 10.66~ms and the bottom wheel for 2.58~ms. Thus, each wheel has its own motor and speed feedback.
 
@@ -77,7 +72,7 @@ Two other layouts were modelled before this one was selected. Swinging the top w
 
 \paragraph{Pitch} The arm (1.30~kg) pivots on two 6808 bearings concentric with the top axle, so the top wheel stays fixed while the arm swings around it. The launch angle being equal to the arm angle, no conversion is needed between the commanded pitch and the arm position. The arm's centre of gravity is 107.4~mm from the pivot, giving a gravity torque of 0.127 to 0.964~N\,m from $15^\circ$ to $60^\circ$.
 
-The arm is driven by the E-S 5840WG-555PM-17-EN worm gearmotor selected in the electrical design (Section~\ref{sec:Electrical}), which is rated at 230~rpm and 0.981~N\,m~\cite{espitchdatasheet}. A 12-tooth m2.5 pinion drives a sector cut into the right arm plate at a 100~mm pitch radius, a 6.67:1 reduction. Since the pinion needs 0.28~N\,m through 145~rpm (Section~\ref{sec:analysis}), the motor has a speed margin of 1.6 and a torque margin of 3.5. A worm gearbox resists back-driving, however at 17:1 this is not guaranteed, so it is checked on the bench and the RoboClaw holds position if the arm slips. Pitch angle is read by a separate angle sensor on the ESP32-S3 and homed against a lever microswitch at the lower end of travel, with a second microswitch at the upper end as a travel limit (Omron SS-5GL, read through the MCP23017 expander in Section~\ref{sec:Electrical}).
+The arm is driven by the E-S 5840WG-555PM-17-EN worm gearmotor selected in the electrical design (Section~\ref{sec:Electrical}), which is rated at 230~rpm and 0.981~N\,m~\cite{espitchdatasheet}. A 12-tooth m2.5 pinion drives a sector cut into the right arm plate at a 100~mm pitch radius, a 6.67:1 reduction. Since the pinion needs 0.28~N\,m through 145~rpm (Section~\ref{sec:analysis}, sized over a wider $10^\circ$ to $65^\circ$ range), the motor has a speed margin of 1.6 and a torque margin of 3.5. A worm gearbox resists back-driving, however at 17:1 this is not guaranteed, so it will be checked on the bench, with the RoboClaw holding position if the arm slips. Pitch angle is read by a separate angle sensor on the ESP32-S3. The arm homes against a lever microswitch at the bottom of travel, and a second switch at the top acts as a travel limit (Omron SS-5GL, read through the MCP23017 expander in Section~\ref{sec:Electrical}).
 
 % >>> NOTE (George): FIGURE - pitch arm and sector gear at 15 deg and 60 deg pitch (two Fusion
 % >>> screenshots side by side, side view). Shows the arm swinging about the top axle.
@@ -111,7 +106,7 @@ The motor torque over this short interval is small compared with $T_w$ and is ne
 \end{equation}
 The nip squeeze passes through the pivot, so it adds no moment.
 
-\paragraph{Gear FEA} The pinion and the arm plate were each run as a linear static stress study in Fusion with the Bambu PLA Basic properties, the bore fixed and the tooth force applied to one tooth (Figure~\ref{fig:fea-setup}). The shot study uses the 278~N found from the release simulation, and the material, load and mesh are taken from the Fusion study reports in Figure~\ref{fig:fea-report}. Since the study is linear, the lifting case follows directly from the same model at 18.7~N (Table~\ref{tab:shooter-fea}).
+\paragraph{Gear FEA} The pinion and the arm plate were each run as a linear static stress study in Fusion with the Bambu PLA Basic properties, the bore fixed and the tooth force applied to one tooth (Figure~\ref{fig:fea-setup}). The shot study uses the 278~N found from the release simulation, and the material, load and mesh are taken from the Fusion study reports. Since the study is linear, the lifting case follows directly from the same model at 18.7~N (Table~\ref{tab:shooter-fea}).
 
 The load is placed on the flank instead of the tooth tip, as in the real mesh the worst point where a single tooth carries the whole load is close to the pitch circle. For this 12 to 80 tooth pair this point is at 15.2~mm radius on the pinion and 99.8~mm on the sector, so the force is applied to the flank facet covering it.
 
