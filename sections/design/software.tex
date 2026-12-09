@@ -1,6 +1,6 @@
 \subsection{Vision and control software}
 
-Tennis-E is intended to return a shot from the launcher nearest the point where the incoming ball is predicted to cross the baseline. The desired time of ball exit from that launcher is the predicted crossing time. To give the mechanisms time to prepare, the Raspberry Pi begins estimating both quantities from successive camera frames while the incoming ball is still in flight. The first preparation command can therefore precede the bounce, and subsequent observations can refine the selection as the rally develops.
+The system is intended to return a shot from the launcher nearest the point where the incoming ball is predicted to cross the baseline. The desired time of ball exit from that launcher is the predicted crossing time. To give the mechanisms time to prepare, the Raspberry Pi begins estimating both quantities from successive camera frames while the incoming ball is still in flight. The first preparation command can therefore precede the bounce, and subsequent observations can refine the selection as the rally develops.
 
 The Pi runs the shared shot planner, while each launcher's ESP32-S3 coordinates its two wheel speeds, pitch, yaw and ball release. ESP-NOW through the centre controller is the leading candidate for communication with the auxiliary units. A Wi-Fi link through a Pi hotspot remains under consideration.
 

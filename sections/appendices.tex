@@ -3,7 +3,7 @@
 
 \owner{Lead unassigned; Ali supplies analysis with subsystem inputs}
 
-The coasting-shot series used the November 28 Fusion export identified by 231811.350203Z, the solid-PLA mass sheet, 2 mm mesh clustering, a 0.05 mm contact skin and a 12.5 $\mu$s integration step~\cite{tenniseruns}. To reproduce the 7500 rpm case from the simulation repository, set the shell variable \texttt{cad} to the export directory containing the assembly JSON and meshes, activate the project environment, and run:
+The coasting-shot series used the November 28 Fusion export identified by 231811.350203Z, the solid-PLA mass sheet, 2 mm mesh clustering, a 0.05 mm contact skin and a 12.5 $\mu$s integration step. To reproduce the 7500 rpm case from the simulation repository, set the shell variable \texttt{cad} to the export directory containing the assembly JSON and meshes, activate the project environment, and run:
 \begin{verbatim}
 python -m validation.launcher_release "$cad" --rpm 7500 \
     --cell 0.002 --dt 0.0000125 --output /tmp/tennis-release
