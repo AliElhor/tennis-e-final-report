@@ -1,49 +1,32 @@
 \subsection{Vision and control software}
 
-The proposed control architecture assigns vision and shot planning to a Raspberry Pi and local actuation to an ESP32-S3 at each launcher. The Pi selects a launcher and requests a shot. The local controller must coordinate four quantities before releasing the staged ball: upper and lower wheel speeds, pitch position and yaw position. The proposed command sequence is \emph{Prepare, Ready, Fire, Complete}.  The Ready acknowledgement lets the Pi wait for the selected launcher while the wheels keep spinning between shots. Wheel-speed tolerance, pointing tolerance and the time for which both must remain within bounds are commissioning parameters. The team has identified two communication options for the outer launchers: ESP-NOW through the centre controller, or Wi-Fi through a Pi hotspot.
+Tennis-E is intended to return a shot from the launcher nearest the point where the incoming ball is predicted to cross the baseline. The desired time of ball exit from that launcher is the predicted crossing time. To give the mechanisms time to prepare, the Raspberry Pi begins estimating both quantities from successive camera frames while the incoming ball is still in flight. The first preparation command can therefore precede the bounce, and subsequent observations can refine the selection as the rally develops.
+
+The Pi runs the shared shot planner, while each launcher's ESP32-S3 coordinates its two wheel speeds, pitch, yaw and ball release. ESP-NOW through the centre controller is the leading candidate for communication with the auxiliary units. A Wi-Fi link through a Pi hotspot remains under consideration.
 
 Each flywheel has its own brushed motor and encoder. Both encoders connect to the dual-channel RoboClaw so that the drive can regulate the wheel speeds independently. A second RoboClaw drives the pitch gearmotor. The proposed pitch feedback requires an angle reference so that the controller can confirm when the arm has reached its requested position. The yaw and feeder steppers have separate step/direction drivers, and the chute gate servos receive PWM commands. The proposed 3S battery supplies the motor drivers through the switched motor-power path, while regulated rails supply the logic and servos. The release analysis below assumes that a ball is already staged and both wheels have reached their requested speeds.
 
 
 \subsubsection{Vision hardware, calibration and region detection}
 
-\prompt{%
-  \begin{itemize}
-    \item Vision hardware and configuration.
-    \item Calibration, data collection, and detection method.
-    \item Outputs, limitations, and supporting evidence.
-  \end{itemize}
-}
+The preliminary camera trial at 30 frames/s yielded roughly ten frames between racket contact and net crossing. Motion blur near the camera and interference from the net limited the usable observations. These findings motivated an elevated mount, manual exposure and the proposed Arducam B0445 global-shutter camera at $1440\times1080$ and 60 frames/s~\cite{fdp}. The higher frame rate halves the nominal interval between observations to 16.7 ms. Exposure time and lens selection still determine whether the moving ball is distinguishable across the required field of view.
 
+Calibration relates fixed landmarks, including court lines and net corners, to the installed camera. Because the ball travels above the court, a single detection gives its viewing direction but leaves its distance from the camera uncertain. The proposed estimator associates detections across timestamped frames and uses their motion and the court geometry to predict the lateral baseline-crossing position and arrival time, accounting for a possible bounce during the remaining flight. The trajectory model and minimum observation window remain open design choices. At 60 frames/s, four consecutive detections span 50 ms and seven span 100 ms, before image processing and communication. A longer track gives the estimator more motion information at the cost of preparation time.
+
+Evaluation would replay labelled returns using only the frames available at each prediction time. Comparing each prediction with an independently established crossing position and time would show how lateral error, timing error and missed returns vary with the time remaining before interception. Diagonal returns and crossings near launcher boundaries are especially important because even a small lateral error can change which unit prepares.
 
 \subsubsection{Shot planning, user modes and session records}
 
-\prompt{%
-  \begin{itemize}
-    \item Planning logic and user modes.
-    \item Inputs, outputs, and configurable settings.
-    \item Session data and performance measures.
-  \end{itemize}
-}
+In practice mode, the proposed planner advances through a configured drill specifying the speed, target region and sequence length. Competitive mode also uses the detected player region when choosing the next target. The predicted baseline-crossing region identifies the launcher, while the target and speed select a calibrated combination of pitch, yaw and wheel speeds. The release model supplies initial operating points for this mapping. Court trials must establish which commands produce each first-bounce location. A session record should associate each shot identifier with its command, timestamps and detected return so that return rate can be calculated by drill or target region.
 
+
+As the track develops, the planner can update the selected unit, its requested settings and the intended exit time. A change in predicted arrival time alone affects scheduling without requiring new motor setpoints. When uncertainty spans two adjacent launcher regions, preparing both candidates is an option for evaluation. Only one unit may receive release authorization for a given return.
 
 \subsubsection{Local feedback and readiness}
 
-\prompt{%
-  \begin{itemize}
-    \item Feedback signals and control methods.
-    \item Readiness conditions and operating limits.
-    \item Calibration, initialization, and fault handling.
-  \end{itemize}
-}
+At initialization the local controller needs a repeatable yaw home and a calibrated pitch reading. During preparation it compares measured wheel speeds with their setpoints, checks the estimated yaw and measured pitch against the command, and reads the staging sensor. The pointing requirement is $\pm2^\circ$ on each axis. For the open-loop yaw stepper, commanded steps provide a position estimate after homing, while an independent angle measurement is needed to verify that estimate under load. Commissioning must establish the speed tolerance and minimum settling interval used to assert readiness.
 
 
 \subsubsection{Shot protocol and gate sequence}
 
-\prompt{%
-  \begin{itemize}
-    \item Command and status definitions.
-    \item Sequence, transitions, and timing.
-    \item Communication failure and recovery behavior.
-  \end{itemize}
-}
+In the proposed sequence, Prepare carries a shot identifier and setpoints. Ready acknowledges the current settings after the local checks pass. A revised motor command requires the selected unit to establish readiness for the revised settings. Fire fixes the launcher and its setpoints for the return and authorizes a single gate cycle. The drives continue regulating those setpoints during release, and Complete closes the transaction after the sequence finishes. Invalidated readiness, a stale identifier or a communication timeout should inhibit release. After a fault or restart, the controller requires fresh preparation and authorization. The staging sensor can indicate that a ball has left its ready position, but an independent exit timestamp is needed to measure end-to-end latency.

@@ -1,6 +1,10 @@
 \section{Engineering analysis and component selection}
 \label{sec:analysis}
 
+
+The analysis links three quantities that govern operation: the force required to compress the ball, the angular momentum lost by each flywheel during a shot, and the torque needed to prepare the next shot within its timing window. Benchmarks from published ball tests constrain the contact model, while the Fusion geometry and component mass estimates determine the loads applied to the proposed drives.
+
+
 \subsection{Ball characterization and contact model}
 
 The flywheel sizing calculation depends on the angular momentum transferred from each wheel as the ball passes through the launcher. As the wheels squeeze the ball, its resistance to deformation determines the normal force at each contact. Friction can then transmit a tangential force that accelerates the ball and slows the wheel. Using the same ball dimensions, mass and wall properties in the test fixtures and the Fusion launcher model allowed each benchmark to address a different aspect of the shot. Rebound height indicated how much energy the ball returned after impact, while compression between plates more closely represented the opposing loads imposed by the wheels.
@@ -24,10 +28,15 @@ Figure~\ref{fig:ball-plate-cycle} shows why a single stiffness value would be mi
 
 \subsection{Flywheel performance and motor selection}
 
-The first launcher fixture isolated the effect of compression by varying the spacing between two cylindrical wheels whose centres remained fixed during each shot. The subsequent release model incorporated the wheel contact surfaces and seven fixed guide or support surfaces from Fusion, including the feed elbow and shoe. This geometry allowed the upper wheel to engage the ball before it reached the lower wheel. Each run began with the ball at rest in the centre of the inlet and both wheels at the same prescribed speed. Both wheels then coasted freely, so the change in shaft speed reflected the angular momentum lost during contact. The model used a nominal mass of 233.8 g per wheel and an assumed sliding friction coefficient of 0.6 at the wheel and guide contacts~\cite{tenniseruns}.
+Figure~\ref{fig:release-sequence} shows the release sequence in the CAD geometry. The first launcher fixture isolated the effect of compression by varying the spacing between two cylindrical wheels whose centres remained fixed during each shot. The subsequent release model incorporated the wheel contact surfaces and seven fixed guide or support surfaces from Fusion, including the feed elbow and shoe. This geometry allowed the upper wheel to engage the ball before it reached the lower wheel. Each run began with the ball at rest in the centre of the inlet and both wheels at the same prescribed speed. Both wheels then coasted freely, so the change in shaft speed reflected the angular momentum lost during contact. The model used a nominal mass of 233.8 g per wheel and an assumed sliding friction coefficient of 0.6 at the wheel and guide contacts~\cite{tenniseruns}.
 
 The instant the entire ball cleared the downstream edge of the wheels served as a common reference for recording the ball's centre-of-mass velocity and both shaft speeds. At 7500 rpm, the upper wheel carried contact load for a cumulative 10.66 ms, compared with 2.58 ms for the lower wheel. This difference helps explain the unequal speed losses in Table~\ref{tab:shot-speeds} and why the recovery calculation treats each drive separately.
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/launcher-release-sequence.png}
+\caption{Simulation cutaway for the 7500 rpm coasting release. The green shoe guides the ball from the inlet toward the lower wheel. At 144.5 ms the upper wheel has slowed to 6453 rpm while the lower wheel remains at 7500 rpm. The final frame marks complete ball clearance. The replay shows a nominal sphere at the simulated centre of mass.}\label{fig:release-sequence}
+\end{figure}
 \begin{table}[htbp]\centering
 \caption{Single-shot predictions at one fixed pose. All shaft speeds are magnitudes.}\label{tab:shot-speeds}
 \begin{tabular}{rrrrr}\toprule
@@ -57,7 +66,7 @@ The positioning study prescribed a smooth rest-to-rest move from the centre to e
 The yaw ring and pinion give a 7:1 reduction. For a $26^\circ$ move in 0.50 s, raising the fixed pitch angle from $10^\circ$ to $65^\circ$ increases peak modeled yaw-axis torque from 0.290 to 0.542 N\,m. Accounting for unlocated mass, the shorter 0.40 s move, efficiency and margin gives a conservative high-pitch criterion of approximately 0.24 N\,m through 145 rpm at the pinion. The proposed SY42STH47-1684A stepper and DRV8825 must provide running torque at this speed with the selected current limit and supply voltage. Static holding torque alone cannot establish this. Both positioning criteria combine separate speed and torque maxima for screening. The calculations omit simultaneous-axis reactions from spinning flywheels.
 
 
-Feeder indexing is a separate load case. Its required torque under a loaded reservoir and its jam behaviour remain to be measured.
+The feeder has a different duty cycle because the carousel indexes through one pocket and stops. For $N$ equally spaced pockets, each index covers $2\pi/N$ radians. The required carousel torque is $J_c\alpha+\tau_{\rm resistance}$, where $J_c$ includes the loaded carousel and $\tau_{\rm resistance}$ includes bearing friction and interaction with stored balls. A full-reservoir breakaway test and an indexed move under load are needed to compare the proposed stepper's available running torque with this demand. The yaw sizing result cannot establish feeder margin.
 
 \subsection{Electrical power requirements}
 \label{sec:electrical-calculations}
@@ -211,6 +220,8 @@ Table~\ref{tab:converter-sizing} summarizes the load cases. The output current i
   \end{tabularx}
 \end{table}
 
+During repeated-shot testing, the pack voltage and current should be logged alongside the minimum voltage on each regulated rail to distinguish average energy demand from transient voltage drops.
+
 
 \subsubsection{Converter heating and protection}
 
@@ -292,21 +303,11 @@ loaded operation.
 
 \subsection{Regenerative braking}
 
-\prompt{%
-  \begin{itemize}
-    \item Applicable load cases and failure modes.
-    \item Analysis methods and assumptions.
-    \item Results, margins, and design implications.
-  \end{itemize}
-}
+At 10000 rpm the two modeled wheel-and-shaft assemblies store about 292 J in total, from $E=\tfrac12(J_u+J_l)\omega^2$. A commanded slowdown to 5000 rpm removes roughly 219 J. How much reaches the battery depends on controller braking and mechanical losses. Commissioning should record peak bus voltage during simultaneous deceleration, including with a fully charged pack, and establish how interrupting drive power changes coast-down time. The thermal check requires a repeated-shot duty cycle that includes acceleration, steady rotation and pitch holding. Comparing winding and driver temperatures with their specified limits requires the actual hardware and cooling arrangement.
+
+For the printed wheels, the design review must address hub retention, balance and material strength at operating speed. Centrifugal loading scales with the square of angular speed, so doubling the test speed quadruples this load for the same wheel. The contact model treats the wheel surfaces as rigid and provides no allowable speed or structural safety factor. These require the manufactured geometry, print properties and inspection or test evidence before operation at the upper modeled speeds.
 
 
 \subsection{System response time}
 
-\prompt{%
-  \begin{itemize}
-    \item Timing definitions and stage budgets.
-    \item Predicted or measured delays.
-    \item Assumptions, uncertainty, and model limitations.
-  \end{itemize}
-}
+The 200 ms decision target starts when the required observations are available. The 2 s system target spans observation through ball exit. Vision processing, communication, local preparation, gate travel and motion through the launcher therefore need distinct timestamps. Pitch, yaw and wheel acceleration may overlap during preparation, so the relevant delay is the time until the last required readiness condition is satisfied. The modeled 152--173 ms release interval begins with a stationary ball at the inlet and excludes the preceding gate motion. For these runs, even the modeled inlet-to-exit interval exceeds a proposed 50 ms lead between the final release command and the predicted baseline crossing. With the modeled feed path, the gate would therefore need to open earlier to synchronize ball exit with the incoming return. The required command lead must also include communication, gate motion and any travel to the modeled inlet. The signed difference between actual exit time and incoming baseline-crossing time would quantify rally synchronization separately from the overall 2 s response target. Section~\ref{sec:verification} specifies the corresponding system checks.
